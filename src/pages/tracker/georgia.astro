@@ -23,7 +23,7 @@ const seo = getStateSeoProfile(state);
 const title = seo.title;
 const description = seo.description;
 const canonical = `${site.url}/tracker/${state.slug}/`;
-const lastModified = "2026-11-24T00:00:00.000Z";
+const lastModified = "2026-11-30T00:00:00.000Z";
 const currentStatus = await getStateCurrentStatus(code);
 
 const evidence = stateEvidence[code];
@@ -95,6 +95,19 @@ const jsonLd = graph(
       <p class="answer">{intro}</p>
       <StatePreparednessEvidence code={code} name={name} />
       <ContentFigure src="/images/guides/local-check-record-desktop.png" mobileSrc="/images/guides/local-check-record-mobile.png" alt="Four separate local records: exact location, weather message, local instruction, and confirmed travel or care arrangements. No map, current order or zone assignment is shown." caption="Original HurricaneHub planning diagram, not a local map, zone lookup or current order. Keep your exact address, the weather message, the responsible authority’s instruction and confirmed arrangements as separate records. The linked local resources below supply the actual instructions." fullSize={true} />
+
+      <section class="intent-answer" aria-labelledby="georgia-zone-check">
+        <h2 id="georgia-zone-check">Find the Georgia Zone, Then Verify the Local Instruction</h2>
+        <p>GEMA/HS provides an address-searchable evacuation map whose results identify a zone and its county. Start with the actual property address. If you are planning for a relative or a coastal rental while elsewhere, your phone's current location can identify the wrong place. Confirm the returned location before keeping the result.</p>
+        <ol class="check-list">
+          <li><strong>Look up the property:</strong> open the <a href="https://gema.georgia.gov/plan-prepare/hurricane-evacuation-zone">official Georgia hurricane evacuation-zone page</a>. Keep the zone wording, county, source and check date in your private household record. Do not publish the household address in a shared screenshot.</li>
+          <li><strong>Find the responsible county:</strong> use GEMA/HS's <a href="https://gema.georgia.gov/locations">local emergency management directory</a> to find the county's official information. Compare the exact area and any housing conditions named in the current instruction with your record. A zone lookup alone does not announce an evacuation.</li>
+          <li><strong>Resolve a missing or unclear result:</strong> ask the county emergency management agency how to verify that address. Keep it marked unresolved while checking. An unloaded layer, an address match in another town or an empty result does not establish that the property has no risk.</li>
+        </ol>
+        <p><strong>Example:</strong> a person in Atlanta checks a Brunswick rental using “current location.” The result describes the device's location, not the rental. Repeat the lookup with the rental's confirmed street address and county; then check the county's instructions. This is an illustrative lookup mistake, not a verified address or a current order.</p>
+        <p>For an inland home or destination, keep checking local wind, flood and tornado warnings and the travel route even when the coastal zone lookup is not applicable. GEMA/HS notes that hurricane damage can extend hundreds of miles inland. A coastal planning map cannot complete an inland weather check.</p>
+        <details class="source-note"><summary>Source check: November 30, 2026</summary><p>Read GEMA/HS's Hurricane Evacuation Zone page, including its address/current-location search methods, county result description and local-agency directory link. No publication or update date was visible. No specific address, map result, local order, road or destination was verified. The steps above organize a household check; live feeds have their own timestamps.</p></details>
+      </section>
 
       <h2 id="city-trackers">{name} City Hurricane Trackers</h2>
       <p class="source-note">Open city guides for local surge, flooding, evacuation-route, and outage planning notes within {name}.</p>

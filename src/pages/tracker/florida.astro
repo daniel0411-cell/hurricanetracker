@@ -18,7 +18,7 @@ const seo = getStateSeoProfile(state);
 const title = seo.title;
 const description = seo.description;
 const canonical = `${site.url}/tracker/${state.slug}/`;
-const lastModified = "2026-11-04";
+const lastModified = "2026-11-30";
 const currentStatus = await getStateCurrentStatus(code);
 
 const intro = `Florida's Atlantic and Gulf coasts, barrier islands, bays and inland river basins need different hurricane checks. Start with the current storm and alert information, then use the county's address lookup and emergency instructions for the place where you live or are staying. Hurricane Ian illustrates why these steps matter: its September 2022 southwest Florida landfall, coastal inundation and central Florida freshwater flooding describe different hazards in different places. The historical record below explains those differences; current evacuation instructions remain a separate check.`;
@@ -133,6 +133,18 @@ const jsonLd = graph(
           <li><strong>Next check:</strong> record who will monitor updates and what triggers the agreed action. Keep the essential contact and order details offline as well as on a phone.</li>
         </ul>
         <p><a href="https://www.floridadisaster.org/knowyourzone/">Open Florida's official Know Your Zone resource</a> &middot; <a href="/blog/how-to-check-your-hurricane-evacuation-zone/">Work through an evacuation-zone lookup record</a></p>
+      </section>
+
+      <section class="intent-answer" aria-labelledby="florida-map-unavailable">
+        <h2 id="florida-map-unavailable">If Florida's Zone Map Will Not Open</h2>
+        <p>Florida's Know Your Zone page explicitly warns that map improvements can cause access problems or a login prompt, and says to try again later. That notice does not establish that the map is currently unavailable for everyone. If it happens during your check, record the lookup as unfinished; a blank screen is not an “outside the zone” result.</p>
+        <ul class="check-list">
+          <li><strong>Confirm the source:</strong> return to the <a href="https://www.floridadisaster.org/knowyourzone/">official Know Your Zone page</a> and use its current map link. A saved third-party screenshot may omit the address, legend or changes to the map.</li>
+          <li><strong>Use the county's official information:</strong> if the lookup remains unavailable, contact county emergency management for an address check and read its current instructions. Describe the unresolved question precisely: the property address, the zone result you could not obtain, or the area wording in an order you could not match.</li>
+          <li><strong>Keep the checks separate:</strong> a successful map search resolves the lookup, while the county's event instructions determine which directions apply. Follow applicable local instructions without waiting for an interactive map to become convenient.</li>
+        </ul>
+        <p><strong>No colored zone is not a whole-home safety assessment.</strong> Florida also calls attention to low-lying or flood-prone areas, mobile homes and unsafe structures. Its guidance asks residents to know the home's ability to withstand wind and heavy rain. If the map and your building concerns leave the decision unclear, ask the relevant local officials; do not let a map result replace that question.</p>
+        <details class="source-note"><summary>Source check: November 30, 2026</summary><p>Reread Florida's Know Your Zone, Know Your Home page for its map-access notice, address-search instructions, local-order guidance and building considerations. No publication or update date was visible in the main guidance. Its separate weather sidebar showed November 15 and was not used as current weather evidence. No individual address, live map result, order or building was assessed; the earlier Ian report was not reread in this check.</p></details>
       </section>
 
       <section class="intent-answer" aria-labelledby="florida-evacuation-heading">
