@@ -35,3 +35,19 @@ No new routes, dependencies, configuration, imagery or sitemap logic. Existing W
 - Two-page SSR content/canonical/preview/date checks passed. The first ad hoc assertion incorrectly expected Arthur’s page-prop date (Nov24); SEO’s existing centralized revision sets its rendered Article date to Nov11. Corrected the acceptance expectation, preserving the existing date rather than refreshing it for reordering. Wilmington’s new material content renders Nov30.
 - Chrome local QA: Arthur actual desktop 1800×1125 and phone 390×844; Wilmington desktop 1440×900 and phone 390×844. Scroll width equaled document client width in each case (desktop scrollbar excluded). Year comparison jump resolved. Wilmington's desktop 1200×900 and mobile 720×1446 teaching images loaded. Chrome automatically translated some English text; this is browser behavior, not a site-language edit. Raw English SSR was checked separately.
 - Production validation and deployment receipt follow after release.
+
+## Release receipt
+
+Content commit `9dfe5715efee9263653bdd4150af069a9f9cfba8` pushed normally to origin/main. Fresh fetch before deployment showed 0/0 and no tracked modifications. Wrangler deployed it; independent deployments list confirms **100% version `2cb179d8-3917-4305-9065-58c7111ce9f0`**, created `2026-11-30T09:21:44.875Z`, message matching the full content commit.
+
+Production origin https://www.hurricanetracker.cc: both targeted SSR checks passed, project SEO endpoint checks passed, and rendered-image acceptance again passed (29 representative pages, 46 blogs, 23 image resources, preserved 404/preview restrictions). IAB production QA used actual **1440×900 and 390×844** for both pages; document client/scroll widths matched (1425/1425 desktop, 375/375 phone). Wilmington desktop and phone image variants loaded at their true 1200×900 / 720×1446 dimensions. Arthur comparison jump and nearby official archive links rendered. Temporary viewport overrides were reset.
+
+Screenshots retained outside the repository:
+- `/tmp/hurricane-ctr-arthur-production-desktop.jpg`
+- `/tmp/hurricane-ctr-arthur-production-mobile.jpg`
+- `/tmp/hurricane-ctr-wilmington-production-desktop.jpg`
+- `/tmp/hurricane-ctr-wilmington-production-mobile.jpg`
+
+The receipt-only documentation commit does not require redeploying the unchanged application bundle. Existing untracked files remain excluded.
+
+Search submission: existing `npm run indexall` accepted 187 unique URLs via IndexNow (HTTP 200). Google service-account submission skipped because no credential was configured; no credential files were inspected or added. This does not confirm indexing or a Google recrawl.
