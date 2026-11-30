@@ -538,11 +538,11 @@ export const blogPosts: BlogPost[] = [
     title: "Hurricane Emergency Kit Checklist",
     description: "Check hurricane kit supplies against actual needs: count usable water, test food and power, separate carry bags, and track missing essentials before buying.",
     datePublished: "2026-07-29",
-    dateModified: "2026-11-23",
+    dateModified: "2026-11-30",
     review: {
-      date: "2026-11-23",
-      scope: "Reviewed usable stock versus purchases, shared-item counting and the linked inventory record after rereading Ready.gov kit guidance.",
-      correction: "Added a worked inventory table, separated usable from untested or expected supplies, and expanded the printable record to prevent double counting."
+      date: "2026-11-30",
+      scope: "Merged the overlapping preparedness topic into this maintained inventory guide; reviewed ownership, access and change-triggered maintenance against the existing source record. Kit sources were not reread today.",
+      correction: "Kept a single worked water inventory and added named storage owners, review triggers and access checks rather than a second generic checklist."
     },
     image: "/images/blog/hurricane-emergency-kit-checklist.png",
     imageAlt: "A family in a kitchen checks a hurricane emergency kit laid out on a table with water, food, first aid, flashlight, and pet supplies.",
@@ -643,7 +643,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Where to Store It",
         body:
-          "Keep home supplies in a dry, reachable place and evacuation supplies in bags that can leave quickly. Put medication, IDs, contacts, and keys where they are accessible in darkness. Set a household reminder to check batteries, food dates, container condition, prescriptions, and children's changing needs. Repack after using any item; a purchased kit is not necessarily a complete or maintained kit."
+          "Keep home supplies in a dry, reachable place and evacuation supplies in bags that can leave quickly. Put medication, IDs, contacts, and keys where they are accessible in darkness. Set a household reminder to check batteries, food dates, container condition, prescriptions, and children's changing needs. Repack after using any item; a purchased kit is not necessarily a complete or maintained kit. Assign a named person and next review date to each storage location. Recheck after a move, a changed prescription, a new pet, a child's growth or use of the kit, rather than waiting only for an annual reminder. If supplies are split between home, work and a vehicle, record which location is reachable during the planned departure; a full shelf in a locked workplace cannot automatically cover the household at home."
       }
     ],
     faqs: [
@@ -654,20 +654,31 @@ export const blogPosts: BlogPost[] = [
     ]
   },
   {
+    figures: [
+      {
+        "src": "/images/guides/local-check-record-desktop.png",
+        "mobileSrc": "/images/guides/local-check-record-mobile.png",
+        "alt": "Four separate evacuation-planning records: exact location, weather message, current local instruction, and confirmed travel or care arrangements. No zones or current orders are assigned.",
+        "caption": "Original HurricaneHub planning workflow, not a local map, completed address lookup or evacuation order. Record the official zone result and current order separately, then confirm transport and destination with the responsible people or agencies. A blank or failed lookup does not establish safety. Local terminology and instructions take priority.",
+        "sourceUrl": "https://www.ready.gov/evacuation",
+        "sourceLabel": "Ready.gov: local evacuation plans and instructions",
+        "afterSection": "Read the Order Before Choosing a Departure Time"
+      }
+    ],
     slug: "hurricane-evacuation-checklist",
     sourceCheck: {
-      date: "2026-11-23",
-      scope: "Reread Ready.gov Evacuation (updated March 20, 2026): alternative destinations, carry bags, household communication, transport planning, recommended routes and return checks. The confirmation table and change record are editorial; no live order, route, shelter opening, pickup or reentry permission verified."
+      date: "2026-11-30",
+      scope: "Read Ready.gov Evacuation HTML, updated March 20, 2026, for several destinations in different directions, alternative transport, recommended routes and checks at both locations before return. Did not verify a live order, address, center opening, ride, route or care arrangement."
     },
     sources: [{ href: "https://www.ready.gov/evacuation", label: "Ready.gov: before, during and after evacuation (updated March 20, 2026)" }],
     title: "Hurricane Evacuation Checklist",
     description: "Plan a hurricane evacuation with confirmed transport and destinations, official route instructions, passenger assignments, and a record of unresolved needs.",
     datePublished: "2026-07-29",
-    dateModified: "2026-11-23",
+    dateModified: "2026-11-30",
     review: {
-      date: "2026-11-23",
-      scope: "Reviewed departure decisions and booking-versus-request language against Ready.gov Evacuation; revised the linked handoff record.",
-      correction: "Replaced a blanket early-departure group statement with planning questions and added confirmation evidence and explicit change handoffs."
+      date: "2026-11-30",
+      scope: "Merged the overlapping evacuation topic and reviewed destination comparison against Ready.gov Evacuation.",
+      correction: "Added a rejected-options exercise and preserved separate location, order and travel records with the explanatory diagram."
     },
     image: "/images/blog/hurricane-evacuation-checklist.png",
     imageAlt: "A family loads go-bags and a pet carrier into an SUV while preparing to evacuate before a hurricane.",
@@ -698,7 +709,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Confirm the Destination Before Loading the Car",
-        body: "Call the host or read the current official shelter announcement. Confirm opening time, accessibility, pet arrangements, medical-equipment support, parking, and whether the destination is itself under an order. A remembered shelter address may not be open for this event. Households without a vehicle should request help through local emergency management while transport programs are accepting requests, rather than waiting for emergency rescue after winds rise.",
+        body: "Call the host or read the current official shelter announcement. Confirm opening time, accessibility, pet arrangements, medical-equipment support, parking, and whether the destination is itself under an order. A remembered shelter address may not be open for this event. Households without a vehicle should request help through local emergency management while transport programs are accepting requests, rather than waiting for emergency rescue after winds rise. Ready.gov recommends identifying several places in different directions. Compare each receiving address, current local instruction, host or operator confirmation, household suitability, access needs and backup contact. A reservation establishes neither road access nor medical-equipment support. Fictional exercise: the first host is now under an evacuation order and the second has not confirmed the required equipment support. Neither is an established destination yet. Resolve a suitable accepted option and communicate it to the driver and arrival contact; do not count two unconfirmed addresses as two completed backups.",
         bullets: ["Departure trigger: record the official order or agreed earlier safety trigger.", "Driver and passengers: list who is collecting each person and pet.", "Route: check current road closures and save an offline alternative.", "Arrival contact: text the destination and the out-of-area contact when safely parked."]
       },
       {

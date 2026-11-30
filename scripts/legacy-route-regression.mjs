@@ -19,6 +19,8 @@ const assetRedirects = new Map(fs.readFileSync("public/_redirects", "utf8").trim
   return [from, to];
 }));
 const aliases = {
+  "/hurricane-tracker/preparedness-checklist/": "/blog/hurricane-emergency-kit-checklist/",
+  "/hurricane-tracker/evacuation-plan/": "/blog/hurricane-evacuation-checklist/",
   "/hurricane-tracker/": "/tracker/",
   "/city/": "/hurricane-tracker/city/",
   "/state/": "/tracker/",

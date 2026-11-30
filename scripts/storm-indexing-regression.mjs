@@ -36,7 +36,7 @@ assert.match(stormPage, /if \(!feedAvailable\) feed = null;/);
 assert.match(stormPage, /<Layout[^>]*noindex=\{noindex\}/);
 const seo = read("src/components/SEO.astro");
 assert.equal((seo.match(/name="robots"/g) ?? []).length, 1);
-assert.match(seo, /noindex \? "noindex,follow" : "index,follow,/);
+assert.match(seo, /preventIndex \? "noindex,follow" : "index,follow,/);
 assert.match(read("src/layouts/Layout.astro"), /<SEO[\s\S]*?noindex=\{noindex\}/);
 
 const fixed = [{ path: "tracker/florida/" }, { path: "hurricane-tracker/storm/erin/" }];

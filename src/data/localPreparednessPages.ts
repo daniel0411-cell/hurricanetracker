@@ -386,9 +386,45 @@ export const localPreparednessPages: LocalPreparednessPage[] = [
     ]
   },
   {
+    dateModified: "2026-11-30",
+    sourceCheck: {
+      "date": "2026-11-30",
+      "scope": "Read VDEM Know Your Zone and Virginia Beach OEM Evacuating HTML for coastal address zones A–D, actual instructions, the Chesapeake Bay Bridge-Tunnel exclusion and conditional I-64 lane reversal. No visible article revision dates. Virginia Beach route guidance is a local example, not statewide instructions. No address lookup, live order, road, pickup, shelter or care placement verified; historical background not rechecked."
+    },
+    planningRecord: {
+      "title": "Virginia: Resolve the Address, Crossing and Receiving Place",
+      "intro": "A coastal zone letter and a familiar tunnel name are not enough to organize a Hampton Roads evacuation. Make one private record for the exact departure address, responsible locality, applicable instruction, permitted journey and accepted receiving place. VDEM's coastal zone program does not assess every inland flood risk. Keep the local order separate from the standing planning map, and use the locality's current travel directions rather than assuming a remembered crossing or lane reversal will be available.",
+      "steps": [
+        {
+          "name": "Find the coastal address result and its limits",
+          "text": "Enter the physical street address in Virginia's official Know Your Zone service and retain the locality and result. VDEM uses zones A through D in participating coastal localities, including Hampton Roads, the Northern Neck, Middle Peninsula and Eastern Shore. An unrecognized address or failed map request is unresolved, not evidence that evacuation planning is unnecessary. Outside the coastal program, ask the responsible local office about river flooding, housing and access concerns instead of assigning a zone letter yourself."
+        },
+        {
+          "name": "Match the current instruction to the actual household",
+          "text": "State and local agencies publish evacuation directions when a storm threatens. Record the issuing agency, affected area, action and any stated deadline. Do not infer an automatic A-then-B departure schedule or wait for a particular category. A city announcement affecting specified areas does not necessarily order every resident out of the city. If instructions apply, follow them; the record is a planning aid and must not delay an ordered departure while optional property tasks are completed."
+        },
+        {
+          "name": "Identify the crossing rather than saying bridge-tunnel",
+          "text": "The Chesapeake Bay Bridge-Tunnel and the Monitor-Merrimac Memorial Bridge-Tunnel are different facilities. Virginia Beach OEM explicitly says the Chesapeake Bay Bridge-Tunnel is not a designated hurricane evacuation route because of high-wind exposure. Do not turn that exclusion into a blanket claim about every tunnel, or route Eastern Shore residents toward it from this statewide guide. Obtain the event-specific route from the responsible locality and road operator, including a permitted alternative if access changes."
+        },
+        {
+          "name": "Treat lane reversal as an announced operation",
+          "text": "Virginia Beach's standing guidance says only the governor can order I-64 lane reversal. Its mention on a preparedness page does not mean reversal is in force today, that every interchange remains usable or that an ordinary navigation route matches emergency controls. Save the current official travel instruction and check the operator's restriction notices before departure. Never drive against the posted direction, through floodwater or around a barrier because a historical plan describes a different traffic arrangement."
+        },
+        {
+          "name": "Confirm transport and receiving support separately",
+          "text": "Ask who is collecting each person, mobility aid and pet, and obtain the provider's actual pickup and equipment arrangements. Separately confirm that the host or announced receiving facility can accept the household, including essential care and power needs. A destination inland can still have river flooding, outages or inaccessible approaches. Record who confirmed each arrangement and when, plus the unresolved question and next contact. A request to an assistance program is not a confirmed journey or admission."
+        },
+        {
+          "name": "Keep a portable plan and a separate return decision",
+          "text": "Carry the current instruction, provider and host contacts, medicines and essential records in a form usable without mobile service. Tell the arrival contact when safely parked and account for everyone after arrival. Check current official return directions, then confirm property access and essential services separately; a reopened crossing alone does not establish that the home is ready. If the destination or route changes, obtain acknowledgement from the driver and receiving contact rather than merely editing one copy of the plan."
+        }
+      ],
+      "example": "Fictional exercise: a Virginia Beach household has a zone result, an applicable departure instruction and a willing inland host. Its saved navigation screenshot routes it toward the Chesapeake Bay Bridge-Tunnel. The host confirmation does not validate that route; the household still needs the locality's current permitted journey, transport confirmation and a receiving-area hazard check. It must not assume I-64 reversal has been activated. This exercise assigns no real zone, current order, road status, ride or accommodation."
+    },
     kind: "state", slug: "virginia", name: "Virginia", stateName: "Virginia", stateSlug: "virginia",
-    title: "Virginia Hurricane Preparedness 2026: Zones, Kits & Safety",
-    description: "Virginia hurricane preparedness for 2026: Know Your Zone, Hampton Roads evacuation, emergency kits, NWS alerts, tidal flooding, shelters, and safety.",
+    title: "Virginia Hurricane Plan: Zones, Tunnels & Evacuation",
+    description: "Use Virginia zones A–D with the actual local order. Separate Hampton Roads route controls, bridge-tunnel restrictions, transport and receiving arrangements.",
     risk: [
       "Virginia's hurricane risk combines the Atlantic shore, Chesapeake Bay, tidal rivers, and the dense Hampton Roads region. Water can rise through the bay and tributaries while bridges, tunnels, naval facilities, ports, and low roads constrain movement around Norfolk, Virginia Beach, Hampton, Newport News, Portsmouth, and the Eastern Shore.",
       "Many Virginia impacts come from storms that track inland or up the coast rather than make a direct major-hurricane landfall. Tropical rain can produce river flooding in central and western Virginia, while saturated soil and wind bring trees onto roads and power lines far from the shore.",
@@ -407,22 +443,45 @@ export const localPreparednessPages: LocalPreparednessPage[] = [
       { storm: "Irene (2011)", detail: "Tracked through eastern Virginia with coastal flooding, wind, tornadoes, and outages." }
     ],
     evacuation: [
-      "Use Virginia Know Your Zone for participating coastal localities. Zones A through D may be ordered in sequence based on surge, access, and forecast risk; only evacuate under the current local or state instruction.",
-      "Hampton Roads routes include I-64, I-664, US 58, US 460, and local approaches to bridges and tunnels. Eastern Shore residents rely heavily on US 13 and the Chesapeake Bay Bridge-Tunnel, which can restrict traffic in high winds.",
-      "Choose a destination beyond the coastal evacuation area and monitor 511 Virginia. Tunnel flooding, bridge restrictions, crashes, and traffic can change the best route before the weather reaches the neighborhood."
+      "Use VDEM Know Your Zone for the physical address in a participating coastal locality. Keep the A–D result separate from the actual state or local instruction and its deadline; neither a zone letter nor a storm category automatically activates an order.",
+      "Follow the responsible locality's event-specific travel directions. Virginia Beach states that the Chesapeake Bay Bridge-Tunnel is not a designated hurricane evacuation route. This local guidance should not be replaced with a statewide list of highways or a remembered app route.",
+      "I-64 lane reversal requires the governor's order; do not assume it is active. Confirm transport, receiving acceptance and current restrictions separately. Never cross floodwater or a barrier, and obtain current return instructions before heading home."
     ],
     resources: [
-      { label: "Virginia Department of Emergency Management", href: "https://www.vaemergency.gov/" },
-      { label: "Virginia Know Your Zone", href: "https://www.vaemergency.gov/know-your-zone" },
-      { label: "FEMA Region 3", href: "https://www.fema.gov/about/organization/region-3" },
-      { label: "American Red Cross Virginia", href: "https://www.redcross.org/local/virginia.html" }
+      {
+        "label": "VDEM: coastal Know Your Zone address guidance",
+        "href": "https://www.vdem.virginia.gov/know-your-zone"
+      },
+      {
+        "label": "Virginia Beach OEM: local evacuation and crossing guidance",
+        "href": "https://oem.virginiabeach.gov/emergency-preparedness/during/evacuating"
+      },
+      {
+        "label": "Ready.gov: evacuation planning and return checks",
+        "href": "https://www.ready.gov/evacuation"
+      }
     ],
     faqs: [
-      { question: "When is Virginia hurricane season?", answer: "Atlantic season runs June 1 through November 30. Virginia's coastal and inland flood risk is usually greatest from late summer into fall." },
-      { question: "What do Virginia zones A through D mean?", answer: "They are Know Your Zone coastal evacuation designations. Check the address and evacuate only according to the current instruction for that zone." },
-      { question: "Can Hampton Roads bridges close in a hurricane?", answer: "Yes. Wind, water, crashes, or official controls can restrict bridges and tunnels, which is why exposed zones may receive early orders." },
-      { question: "What hurricane is Virginia's planning benchmark?", answer: "Isabel is a key modern Chesapeake surge and outage benchmark, while Camille's remnants demonstrate Virginia's lethal inland flash-flood risk." },
-      { question: "What should a Virginia kit include?", answer: "Store seven days of essentials, medication, documents, weather alerts, pet supplies, safe power options, flood and cold-rain gear, and a portable coastal evacuation kit." }
+      {
+        "question": "Do Virginia zones A–D cover all inland flood risks?",
+        "answer": "No. Know Your Zone is a coastal evacuation program in participating localities. An inland location or failed lookup still needs its local flood, housing and access instructions."
+      },
+      {
+        "question": "Does a zone letter tell me to leave today?",
+        "answer": "No. Match the physical address with the actual state or local instruction, affected area and deadline. Do not assume a fixed zone sequence."
+      },
+      {
+        "question": "Is the Chesapeake Bay Bridge-Tunnel a hurricane evacuation route?",
+        "answer": "Virginia Beach OEM says it is not a designated hurricane evacuation route because of its exposure to high winds. Obtain the appropriate current journey from your locality rather than substituting another crossing yourself."
+      },
+      {
+        "question": "Is I-64 lane reversal automatic?",
+        "answer": "No. Virginia Beach guidance says only the governor orders it. A standing plan is not evidence that reversal is active or an interchange is open."
+      },
+      {
+        "question": "Does a confirmed host complete the evacuation plan?",
+        "answer": "No. Confirm the host's current hazards and household suitability, plus the actual transport and permitted route. Receiving acceptance does not establish access or medical support."
+      }
     ]
   },
   {
@@ -540,9 +599,45 @@ export const localPreparednessPages: LocalPreparednessPage[] = [
     ]
   },
   {
+    dateModified: "2026-11-30",
+    sourceCheck: {
+      "date": "2026-11-30",
+      "scope": "Read NYC Emergency Management Coastal Storms and Hurricanes HTML for zones 1–6 versus insurance flood maps, center activation/accessibility, pet-friendly centers, public-transit timing and basement/high-rise needs. No visible article revision date. These are NYC procedures, not statewide services. No address lookup, current order, center opening, MTA service, ride or care acceptance verified; historical background not rechecked."
+    },
+    planningRecord: {
+      "title": "New York: Connect the Zone, Transit Window and Open Center",
+      "intro": "New York City's coastal storm plan uses six evacuation zones, but a zone result is only the beginning of a household plan. The actual instruction, building access, public transport and receiving location must fit together. NYC procedures below apply to the five boroughs; Long Island and other counties issue their own directions. Keep the departure address and receiving address in a private offline record, with the official information channel and the person responsible for each unfinished arrangement.",
+      "steps": [
+        {
+          "name": "Identify the jurisdiction and the correct map",
+          "text": "For an NYC address, use the city's hurricane evacuation-zone finder or its published assistance channel to identify zones 1 through 6. These coastal storm evacuation zones differ from FEMA flood-insurance mapping; do not translate an insurance letter into a city evacuation number. A Long Island or upstate address needs its own county or local emergency-management information. If a lookup fails, record the uncertainty and seek official clarification rather than treating the empty result as a safety assessment."
+        },
+        {
+          "name": "Read which zones are actually ordered to leave",
+          "text": "The city determines the zones to evacuate from the characteristics of the approaching storm. Save the issuing agency, announcement time, affected zones and instructed action. A hurricane warning, a forecast cone and a planning map do not replace that instruction. NYC says to follow an evacuation order immediately rather than waiting for landfall. Plan the departure and essential packing in advance so checking a list does not become a reason to remain after the instruction applies."
+        },
+        {
+          "name": "Check basement and elevator needs even outside a zone",
+          "text": "NYC warns that basements and below-grade spaces can be vulnerable to flooding even outside hurricane evacuation zones. A high-floor apartment also needs a power-loss plan: elevators may stop, and essential supplies, mobility and care can become difficult. Discuss earlier relocation when the household depends on an elevator or powered equipment. Do not infer that a higher floor resolves access needs, or that no coastal evacuation order means a basement is safe during heavy rainfall."
+        },
+        {
+          "name": "Resolve a car-free journey before service stops",
+          "text": "NYC notes that public transportation can shut down hours before storm conditions arrive. Check the MTA's current service information and the city's current instructions, then confirm which journey is actually available. The usual timetable is not a promised evacuation window. Ask the responsible agency about assistance and accessibility early, including pickup and mobility equipment. A request receipt does not confirm transport, and the city's preparedness information cannot establish that a train, bus or assisted ride is operating now."
+        },
+        {
+          "name": "Confirm the receiving center and household suitability",
+          "text": "NYC describes its evacuation centers as pet-friendly and directs residents to check that a center is open before leaving; activation and accessibility can change. Do not travel solely on the basis of a remembered map marker. Confirm the current opening instructions, access needs, pet supplies and essential equipment or care arrangements. A pet-friendly general center does not by itself establish every household's medical support. A host outside the ordered zone is another option only after confirming acceptance and the receiving location's current hazards."
+        },
+        {
+          "name": "Account for arrival and safe return",
+          "text": "Carry medicines, keys, essential documents and contacts in a manageable go-bag, and keep the destination and transport information available offline. Identify who reports arrival and how to communicate if mobile service fails. Continue following city or local instructions at the receiving location. Before return, check official permission and the condition of the actual home, route and essential services. Reopened transit or an ended evacuation order alone does not confirm that a flooded basement, damaged building or essential elevator is usable."
+        }
+      ],
+      "example": "Fictional exercise: an NYC household has a zone result and saves last year's nearest evacuation-center address. A member uses a wheelchair and the plan relies on the normal subway timetable. Neither the remembered center nor the timetable confirms this storm's journey: the household must verify an open suitable receiving place and current accessible travel arrangements. Moving the planned destination outside a coastal zone does not resolve those tasks. This example verifies no real address, current order, center, train or assistance placement."
+    },
     kind: "state", slug: "new-york", name: "New York", stateName: "New York", stateSlug: "new-york",
-    title: "New York Hurricane Preparedness 2026: Zones, Kits & Safety",
-    description: "New York hurricane preparedness for 2026: NYC evacuation zones, Long Island surge, emergency kits, alerts, transit, flooding, shelters, and safety.",
+    title: "New York Hurricane Plan: NYC Zones & Car-Free Travel",
+    description: "Separate NYC zones 1–6 from flood maps, confirm open evacuation centers and car-free travel, and plan for basement flooding and elevator outages.",
     risk: [
       "New York's hurricane exposure includes New York Harbor, the Hudson estuary, Long Island's south shore and forks, the Rockaways, Staten Island, low subway and tunnel entrances, and dense coastal neighborhoods. A large storm can push water into the harbor and bays while disrupting transit, elevators, utilities, and health services.",
       "Tropical impacts also reach the Hudson Valley, Catskills, Adirondacks, and western New York as flash floods, river floods, landslides, falling trees, and long outages. The storm may be weakening or post-tropical while rainfall and water remain life-threatening.",
@@ -561,22 +656,49 @@ export const localPreparednessPages: LocalPreparednessPage[] = [
       { storm: "Sandy (2012)", detail: "A post-tropical cyclone that produced catastrophic harbor surge, fires, transit flooding, and outages." }
     ],
     evacuation: [
-      "New York City residents should use the official hurricane evacuation-zone finder, which is different from FEMA flood insurance mapping. Local officials announce which numbered zones must leave and where evacuation centers open.",
-      "Long Island and other counties issue their own coastal guidance. Routes may include the Long Island Expressway, parkways, local arterials, bridges, ferries, buses, and rail, but closures and transit shutdown timing are event-specific.",
-      "Plan a car-free option, accessible transportation, and a destination outside the ordered zone. Leave before the MTA or local transit suspends service and never enter a flooded subway, underpass, basement, or roadway."
+      "NYC zones 1–6 describe coastal storm evacuation planning, not FEMA flood-insurance zones. Follow the current instruction for the actual address. Other New York counties have their own local procedures.",
+      "NYC public transportation may stop before storm conditions arrive. Use present MTA and city information rather than normal schedules; resolve accessible travel and essential equipment arrangements early with the responsible provider.",
+      "Check that an announced NYC evacuation center is open and suitable before leaving. NYC centers are pet-friendly, but access, supplies and care still need planning. Basements outside coastal zones and high-rises with elevator dependence need separate flood and outage decisions."
     ],
     resources: [
-      { label: "New York State emergency information", href: "https://www.dhses.ny.gov/safety-and-prevention" },
-      { label: "NYC hurricane evacuation zones", href: "https://www.nyc.gov/site/em/ready/coastal-storms-hurricanes.page" },
-      { label: "FEMA Region 2", href: "https://www.fema.gov/about/organization/region-2" },
-      { label: "American Red Cross Greater New York", href: "https://www.redcross.org/local/new-york/greater-new-york.html" }
+      {
+        "label": "NYC Emergency Management: zones, centers and travel planning",
+        "href": "https://www.nyc.gov/site/em/ready/coastal-storms-hurricanes.page"
+      },
+      {
+        "label": "MTA: check current service, not a standing timetable",
+        "href": "https://www.mta.info/"
+      },
+      {
+        "label": "New York State: local safety and preparedness entry point",
+        "href": "https://www.dhses.ny.gov/safety-and-prevention"
+      },
+      {
+        "label": "Ready.gov: evacuation planning and return checks",
+        "href": "https://www.ready.gov/evacuation"
+      }
     ],
     faqs: [
-      { question: "When is hurricane season in New York?", answer: "Atlantic season runs June 1 through November 30. New York tropical threats are most common from August into October, including transitioning or post-tropical systems." },
-      { question: "How do NYC hurricane evacuation zones work?", answer: "The city maps numbered zones based on coastal storm risk. Officials announce which zones evacuate; the zones are not the same as insurance flood zones." },
-      { question: "Can New York evacuate people without cars?", answer: "Emergency plans can use public transit and accessible services, but service may stop before conditions worsen. Identify the official car-free plan and leave during the announced window." },
-      { question: "Was Sandy a hurricane in New York?", answer: "Sandy transitioned to post-tropical shortly before landfall, but its classification did not reduce the catastrophic surge and infrastructure impacts." },
-      { question: "What should a New York hurricane kit include?", answer: "Prepare seven days of essentials, medicines, documents, batteries, elevator and transit contingencies, pet supplies, flood safety items, and a portable apartment evacuation bag." }
+      {
+        "question": "Are NYC hurricane zones the same as FEMA flood zones?",
+        "answer": "No. NYC uses zones 1–6 for coastal storm evacuation planning. Insurance flood maps serve a different purpose; read the actual city order for the address."
+      },
+      {
+        "question": "Do NYC evacuation-center map markers mean a center is open?",
+        "answer": "No. Check the current official opening information before departure. Activation and accessibility can change."
+      },
+      {
+        "question": "Are NYC evacuation centers pet-friendly?",
+        "answer": "NYC Emergency Management describes all its evacuation centers as pet-friendly. Plan pet supplies and confirm the current receiving instructions and other household needs; this is not a rule for every shelter elsewhere in New York."
+      },
+      {
+        "question": "Can I assume the subway will run until landfall?",
+        "answer": "No. NYC warns that public transportation may stop hours before the storm arrives. Use current MTA service and city instructions and resolve accessible travel early."
+      },
+      {
+        "question": "Does being outside a hurricane zone make a basement safe?",
+        "answer": "No. NYC warns that basements and below-grade areas can flood outside coastal storm evacuation zones. Follow current rainfall and local safety instructions and plan separate building and power needs."
+      }
     ]
   },
   {

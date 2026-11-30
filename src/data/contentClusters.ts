@@ -119,7 +119,6 @@ export const contentClusters: ContentCluster[] = [
       "Prepare supplies, documents, communication plans, and outage arrangements before conditions deteriorate.",
     primaryHref: "/preparedness/",
     links: compact([
-      topicLink("preparedness-checklist"),
       { title: "Hurricane Preparedness Decision Matrix", href: "/preparedness/", description: "Monitor, Prepare, Act, and Leave levels tied to household actions." },
       { title: "Preparedness Checklist Generator", href: "/tools/preparedness-checklist/", description: "Generate a household hurricane kit checklist." },
       { title: "Family Communication Plan", href: "/tools/family-communication-plan/", description: "Build a contact, destination, pet, and medical-needs plan." },

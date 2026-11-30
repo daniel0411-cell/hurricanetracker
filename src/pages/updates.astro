@@ -70,7 +70,7 @@ const topicUpdates = topicPages.map((page) => ({
   date: lastModified,
   type: "Tracker Hub"
 }));
-const freshTopicSlugs = ["live-tracker", "preparedness-checklist", "spaghetti-models", "radar", "storm-surge-map", "evacuation-zones"];
+const freshTopicSlugs = ["live-tracker", "spaghetti-models", "radar", "storm-surge-map", "evacuation-zones"];
 const freshTopicUpdates = freshTopicSlugs
   .map((slug) => topicUpdates.find((item) => item.href === `/hurricane-tracker/${slug}/`))
   .filter((item): item is NonNullable<typeof item> => Boolean(item));

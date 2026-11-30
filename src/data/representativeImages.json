@@ -283,7 +283,7 @@
     "reviewed": "2026-11-27",
     "context": "Original HurricaneHub planning workflow, not a local map, completed address lookup or evacuation order. Record the official zone result and current order separately, then confirm transport and destination with the responsible people or agencies. A blank or failed lookup does not establish safety. Local terminology and instructions take priority."
   },
-  "/hurricane-tracker/evacuation-plan/": {
+  "/blog/how-to-check-your-hurricane-evacuation-zone/": {
     "src": "/images/guides/local-check-record-desktop.png",
     "mobileSrc": "/images/guides/local-check-record-mobile.png",
     "alt": "Four separate evacuation-planning records: exact location, weather message, current local instruction, and confirmed travel or care arrangements. No zones or current orders are assigned.",
@@ -294,7 +294,7 @@
     "reviewed": "2026-11-27",
     "context": "Original HurricaneHub planning workflow, not a local map, completed address lookup or evacuation order. Record the official zone result and current order separately, then confirm transport and destination with the responsible people or agencies. A blank or failed lookup does not establish safety. Local terminology and instructions take priority."
   },
-  "/blog/how-to-check-your-hurricane-evacuation-zone/": {
+  "/blog/hurricane-evacuation-checklist/": {
     "src": "/images/guides/local-check-record-desktop.png",
     "mobileSrc": "/images/guides/local-check-record-mobile.png",
     "alt": "Four separate evacuation-planning records: exact location, weather message, current local instruction, and confirmed travel or care arrangements. No zones or current orders are assigned.",

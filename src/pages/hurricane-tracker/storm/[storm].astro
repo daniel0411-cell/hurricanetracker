@@ -59,6 +59,7 @@ if (!knownPage && !activeStorm && !archivedStorm) return Astro.redirect("/storm-
 const stormRecord = activeStorm ?? archivedStorm;
 // Retained feed observations need an editorial report before becoming indexed archives.
 const noindex = !knownPage?.historicalReport && !activeStorm;
+const isHistorical = !activeStorm && Boolean(knownPage?.historicalReport);
 const isArchived = feedAvailable && !activeStorm && Boolean(archivedStorm);
 const stormName = stormRecord?.name ?? knownPage?.name ?? slug.replace(/(^|-)(\w)/g, (_, space, letter) => `${space}${letter.toUpperCase()}`);
 const basinCode = activeStorm?.id?.slice(0, 2).toLowerCase();
@@ -110,14 +111,17 @@ const riSignal = advisoryHistory.length ? detectRapidIntensification(advisoryHis
 const lastModified = "2026-11-06T00:00:00.000Z";
 const title = activeStorm
   ? isPostTropical ? `${stormName} Post-Tropical Cyclone: Latest Advisory & Track` : `${stormName} ${classification} Tracker: Current Position & NHC Update`
-  : isArchived ? `${stormName}: Last Recorded Status & Official Sources` : `${stormName}: NHC Status & Official Sources`;
+  : isHistorical && knownPage?.title ? knownPage.title : isArchived ? `${stormName}: Last Recorded Status & Official Sources` : `${stormName}: NHC Status & Official Sources`;
 const description = activeStorm
   ? isPostTropical ? `${stormName} is post-tropical. Review its latest reported position, advisory time, rainfall and local alerts; follow official updates for ongoing hazards.` : `${stormName} is a ${classification} at ${activeStorm.latitude ?? "a pending position"}, ${activeStorm.longitude ?? ""}, with ${activeStorm.intensity ? formatWind(Number(activeStorm.intensity)) : "intensity pending"}. See its current path, live map and NHC update from ${activeStorm.lastUpdate ?? "advisory time unavailable"}.`
-  : isArchived
+  : isHistorical && knownPage?.description ? knownPage.description : isArchived
     ? `Review source links and the last recorded status for ${stormName}. Check official archives for a complete track and current alerts for local hazards.`
     : `Check whether ${stormName} appears in the current NHC feed, find official storm records, and review local alerts and preparedness resources.`;
 const url = `${site.url}/hurricane-tracker/storm/${slug}/`;
-const statusFaqs = !feedAvailable ? [
+const statusFaqs = isHistorical && knownPage ? [
+  ...knownPage.faqs,
+  ...(!feedAvailable ? [{ question: `Is ${stormName} active now?`, answer: "The current NHC feed could not be verified. The historical report below cannot establish current storm status; check NHC directly." }] : [])
+] : !feedAvailable ? [
   { question: `Is ${stormName} active now?`, answer: "The current NHC feed could not be verified. Check NHC directly; an unavailable feed cannot establish that a system is inactive or hazards have ended." }
 ] : isPostTropical ? [
   { question: `Is ${stormName} still a tropical cyclone?`, answer: `The current feed classifies ${stormName} as post-tropical. This classification does not mean advisories have ended or hazards have passed. Follow the linked official advisory and local NWS alerts for rain, flooding, wind and surf risks.` },
@@ -151,23 +155,26 @@ const jsonLd = graph(
 <Layout title={title} description={description} canonical={url} jsonLd={jsonLd} lastModified={lastModified} noindex={noindex}>
   <section class="band" aria-labelledby="storm-title">
     <div class="inner">
-      <p class="eyebrow">{basin} storm tracker</p>
+      <p class="eyebrow">{isHistorical ? `${basin} historical storm record · ${knownPage?.historicalReport?.year}` : `${basin} storm tracker`}</p>
       <h1 id="storm-title">{activeStorm ? isPostTropical ? `${stormName} Post-Tropical Cyclone: Latest Track and Advisory` : `${stormName} ${classification} Tracker: Live Map, Path and NHC Updates` : title}</h1>
-      {isArchived && <p class="archive-notice"><strong>{stormName} is not active in the current NHC feed.</strong> This stable archive page preserves the last observed advisory context; use the live tracker for current storms.</p>}
-      <p class="answer">{activeStorm ? isPostTropical ? `${stormName} is post-tropical. The current feed reports ${activeStorm.latitude ?? "pending"}, ${activeStorm.longitude ?? "pending"}, with ${activeStorm.intensity ? formatWind(Number(activeStorm.intensity)) : "intensity pending"}, updated ${activeStorm.lastUpdate ?? "advisory time unavailable"}. Follow the official advisory and local alerts for continuing rainfall, flooding, wind and surf hazards.` : `${stormName} is currently classified as a ${classification}. ${forecastCenter} last reported the system at ${activeStorm.latitude ?? "a pending latitude"}, ${activeStorm.longitude ?? "a pending longitude"}, motion: ${formatStormMotion(activeStorm)}. Updated ${activeStorm.lastUpdate ?? "advisory time unavailable"}. Use the tracker and official forecast path below for current details.` : inactiveOverview}</p>
-      {!activeStorm && <p class="answer">A missing current-feed record is not an all-clear. For historical storms, confirm the year in the <a href="https://www.nhc.noaa.gov/data/">NHC past-season archive</a>. A retained feed observation is not a complete historical track or post-season analysis; any sourced historical excerpt below is a separate, dated record.</p>}
+      {isArchived && !isHistorical && <p class="archive-notice"><strong>{stormName} is not active in the current NHC feed.</strong> This stable archive page preserves the last observed advisory context; use the live tracker for current storms.</p>}
+      <p class="answer">{activeStorm ? isPostTropical ? `${stormName} is post-tropical. The current feed reports ${activeStorm.latitude ?? "pending"}, ${activeStorm.longitude ?? "pending"}, with ${activeStorm.intensity ? formatWind(Number(activeStorm.intensity)) : "intensity pending"}, updated ${activeStorm.lastUpdate ?? "advisory time unavailable"}. Follow the official advisory and local alerts for continuing rainfall, flooding, wind and surf hazards.` : `${stormName} is currently classified as a ${classification}. ${forecastCenter} last reported the system at ${activeStorm.latitude ?? "a pending latitude"}, ${activeStorm.longitude ?? "a pending longitude"}, motion: ${formatStormMotion(activeStorm)}. Updated ${activeStorm.lastUpdate ?? "advisory time unavailable"}. Use the tracker and official forecast path below for current details.` : isHistorical ? knownPage?.historicalReport?.summary : inactiveOverview}</p>
+      {!activeStorm && !isHistorical && <p class="answer">A missing current-feed record is not an all-clear. For historical storms, confirm the year in the <a href="https://www.nhc.noaa.gov/data/">NHC past-season archive</a>. A retained feed observation is not a complete historical track or post-season analysis; any sourced historical excerpt below is a separate, dated record.</p>}
       <p class="section-actions">
         <a class="action-link" href="/hurricane-tracker/live/">Open live hurricane tracker</a>
-        <a class="action-link secondary-action" href={`/embed/radar?layer=radar&theme=dark&view=${mapView}`}>Open {basin} radar and satellite map</a>
+        {isHistorical ? <a class="action-link secondary-action" href={knownPage!.historicalReport!.url}>Read the official {knownPage!.historicalReport!.year} source</a> : <a class="action-link secondary-action" href={`/embed/radar?layer=radar&theme=dark&view=${mapView}`}>Open {basin} radar and satellite map</a>}
       </p>
     </div>
   </section>
 
+  {isHistorical && knownPage?.historicalReport && <HistoricalStormReport name={knownPage.name} report={knownPage.historicalReport} />}
+
   <section class="band" aria-labelledby="live-status">
-    <div class="inner grid-2">
+    <div class:list={["inner", { "grid-2": !isHistorical }]}>
       <article class="panel">
         <p class="eyebrow">Current official status</p>
-        <h2 id="live-status">{!feedAvailable ? "Current NHC status unavailable" : activeStorm ? isPostTropical ? `${stormName} is post-tropical in the current NHC feed` : `${stormName} is active in the current NHC feed` : isArchived ? `${stormName} historical status` : `No active ${stormName} record in the current feed`}</h2>
+        <h2 id="live-status">{!feedAvailable ? "Current NHC status unavailable" : activeStorm ? isPostTropical ? `${stormName} is post-tropical in the current NHC feed` : `${stormName} is active in the current NHC feed` : isHistorical ? `Current-feed check for ${stormName}` : isArchived ? `${stormName} historical status` : `No active ${stormName} record in the current feed`}</h2>
+        {isHistorical && feedAvailable && <p class="source-note">Feed checked: {feed?.fetchedAt} (retrieval time, not a historical advisory time).</p>}
         {activeStorm ? (
           <>
             <p>{summarizeStorm(activeStorm)}</p>
@@ -198,8 +205,8 @@ const jsonLd = graph(
           </>
         ) : (
           <>
-            <p>{!feedAvailable ? "The current feed could not be verified. Check NHC directly before drawing any conclusion about this system." : isArchived ? `The last recorded ${stormName} observation below is historical context, not a final report or current threat signal.` : `No active NHC tropical cyclone named ${stormName} appears in the verified current feed. Check local alerts for continuing hazards.`}</p>
-            {archivedStorm && <table><tbody>
+            <p>{isHistorical && feedAvailable ? `No active ${stormName} record appears in the verified current feed. The ${knownPage?.historicalReport?.year} report above is a separate historical source, not today's forecast.` : !feedAvailable ? "The current feed could not be verified. Check NHC directly before drawing any conclusion about this system." : isArchived ? `The last recorded ${stormName} observation below is historical context, not a final report or current threat signal.` : `No active NHC tropical cyclone named ${stormName} appears in the verified current feed. Check local alerts for continuing hazards.`}</p>
+            {archivedStorm && !isHistorical && <table><tbody>
               <tr><th>Storm identifier</th><td>{archivedStorm.id ?? "Unavailable"}</td></tr>
               <tr><th>Recorded classification</th><td>{archivedStorm.classification ?? "Unavailable"}</td></tr>
               <tr><th>Recorded position</th><td>{archivedStorm.latitude ?? "Unavailable"}, {archivedStorm.longitude ?? "Unavailable"}</td></tr>
@@ -208,7 +215,7 @@ const jsonLd = graph(
           </>
         )}
       </article>
-      <article class="panel">
+      {!isHistorical && <article class="panel">
         <p class="eyebrow">Local decisions</p>
         <h2>Check {stormName} Impacts Near You</h2>
         <p>Storm position alone cannot show local surge, wind, flooding, tornado, road, or evacuation risk. Check the nearest state or city tracker, then verify current NWS and emergency-management instructions.</p>
@@ -218,7 +225,7 @@ const jsonLd = graph(
           <a class="action-link secondary-action" href="/tools/storm-surge-checker/" data-track-event="open_storm_surge">Check storm surge alerts</a>
           <a class="action-link secondary-action" href="/local-hurricane-risk/" data-track-event="open_local_risk">Check local hurricane risk</a>
         </p>
-      </article>
+      </article>}
     </div>
   </section>
 
@@ -283,9 +290,9 @@ const jsonLd = graph(
     </section>
   )}
 
-  {knownPage?.historicalReport && <HistoricalStormReport name={knownPage.name} report={knownPage.historicalReport} />}
+  {!isHistorical && knownPage?.historicalReport && <HistoricalStormReport name={knownPage.name} report={knownPage.historicalReport} />}
 
-  <section class="band" aria-labelledby="tracking-plan">
+  {!isHistorical && <section class="band" aria-labelledby="tracking-plan">
     <div class="inner">
       <p class="eyebrow">How to use this tracker</p>
       <h2 id="tracking-plan">Track {stormName} Without Missing Local Risk</h2>
@@ -311,7 +318,7 @@ const jsonLd = graph(
         </article>
       </div>
     </div>
-  </section>
+  </section>}
 
   <section class="band" aria-labelledby="related-trackers">
     <div class="inner">
@@ -323,7 +330,7 @@ const jsonLd = graph(
           <p>See all active NHC systems and current advisory links.</p>
           <a href="/hurricane-tracker/live/">Open live tracker</a>
         </article>
-        {basin === "Atlantic" ? <article class="state-card">
+        {isHistorical ? <article class="state-card"><h3>Official Historical Source</h3><p>Confirm the year and storm identifier before comparing records or maps.</p><a href={knownPage!.historicalReport!.url}>Read {knownPage!.historicalReport!.year} source</a></article> : basin === "Atlantic" ? <article class="state-card">
           <h3>Florida Hurricane Tracker</h3>
           <p>Florida storm watches, warnings, and local risk resources.</p>
           <a href="/tracker/florida/">Open Florida</a>

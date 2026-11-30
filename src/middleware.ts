@@ -4,6 +4,8 @@ import { TRACKER_SLUG_SET } from "./data/trackerSlugs";
 const canonicalHost = "www.hurricanetracker.cc";
 const localHosts = new Set(["localhost", "127.0.0.1", "::1"]);
 const legacyPaths: Record<string, string> = {
+  "/hurricane-tracker/preparedness-checklist": "/blog/hurricane-emergency-kit-checklist/",
+  "/hurricane-tracker/evacuation-plan": "/blog/hurricane-evacuation-checklist/",
   "/hurricane-tracker": "/tracker/",
   "/city": "/hurricane-tracker/city/",
   "/state": "/tracker/",
