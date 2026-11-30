@@ -34,3 +34,16 @@ No current address lookup, shelter availability, local order or transport arrang
 ## Search follow-up
 
 See `gsc-ctr-action-plan-2026-11-30.md` for the November 22–28 baseline: 11 clicks, about 13.2k impressions, 0.1% CTR, position 14.7. Broad hurricane intent contributes roughly 59% of exposure. Priority is truthful historical-year matching, actual SERP verification before another homepage/live title experiment, and useful local answers. Measure matched query/page/country/device/position groups over 14–28 complete days; no promised CTR or AdSense result.
+
+## Actual production receipt
+
+- Site: https://www.hurricanetracker.cc/ . Content commit `5225c48796242ae57ddf0e583bbd5f3ac82fac54` pushed normally to main after a fresh remote comparison of 0/0.
+- Cloudflare deployment record created **2026-11-30T08:48:44.559Z**, 100% version **2e6d6cc7-e0fb-4c37-95b6-303bc8047fbc**; deployment/version messages contain the full content commit ID. This independently confirms the release, beyond Git state.
+- Production release SSR validator passed all six historical identities/order, two GET/HEAD redirects and destinations, removed sitemap entries and two state records. Cloudflare emits a valid relative Location on the static redirect path; the validator now resolves it by the URL standard before asserting the same expected destination. No website redirect change was required.
+- Production representative-image acceptance passed: 29 representative pages, all 46 blog image layouts, 23 image resources, preview and 404 restrictions.
+- Production SEO endpoints passed homepage, robots, ads.txt, policy/contact and sitemaps, with GET/HEAD and sample User-Agent variations. These are synthetic requests, not evidence of real Google crawling or AdSense progress.
+- Production Chrome: evacuation blog at measured **1440×900** and **389×844**; scrollWidth equals clientWidth, desktop and mobile images loaded. Melissa at **389×844** also has no document overflow and shows the 2025 historical title. Temporary viewport overrides reset. IAB production navigation timed out; actual browser acceptance relies on Chrome.
+- Saved release screenshot: `/tmp/hurricane-nov30-production-melissa.jpg`. Local responsive measurements above remain 1440×900 and 390×844; production dimensions are reported separately rather than rounded to match.
+- This post-release document/test correction does not change the deployed application bundle.
+
+- Search notifications: IndexNow accepted 187 URLs (HTTP 200); Google submission script skipped because no service-account credential was configured. Acceptance is not proof of crawling or indexing.

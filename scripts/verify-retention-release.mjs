@@ -28,7 +28,10 @@ for (const [old,target] of [['preparedness-checklist','hurricane-emergency-kit-c
     const expected = new URL(`https://www.hurricanetracker.cc/blog/${target}/?ref=retention-test`);
     // Middleware preserves a local development port; production has none.
     expected.port = new URL(origin).port;
-    assert.equal(response.headers.get('location'),expected.href);
+    const location = response.headers.get('location');
+    assert.ok(location, '301 must provide a Location header');
+    // Cloudflare static redirects may emit a valid relative Location.
+    assert.equal(new URL(location, response.url).href, expected.href);
   }
   assert.equal((await fetch(new URL(`/blog/${target}/`,origin))).status,200);
 }
