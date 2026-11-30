@@ -1188,19 +1188,20 @@ export const hurricaneCities: HurricaneCity[] = [
   },
   {
     slug: "wilmington",
-    dateModified: "2026-11-24",
+    dateModified: "2026-11-30",
     searchEntry: {
       title: "Wilmington NC Hurricane Tracker: Storms & Alerts",
-      description: "Check Wilmington NC storm tracking and local NWS alerts, then verify New Hanover evacuation instructions, Cape Fear river forecasts and DriveNC road closures.",
+      description: "Track Wilmington NC storms and NWS alerts. Find the official address-based evacuation zone lookup, New Hanover orders, river forecasts and DriveNC road closures.",
       headline: "Wilmington NC Hurricane Tracker: What to Check Today",
       summary: "Is a hurricane coming to Wilmington, NC? Start with the current NHC storm check and local NWS alerts below. The distance screen cannot predict landfall or rule out rain, surge or tornadoes; beach access and Cape Fear flooding need separate checks.",
       actions: [
         { label: "Check Wilmington area alerts", href: "#city-live", detail: "Read the affected area and validity in each NWS product; the city-center lookup does not cover every beach or inland address." },
+        { label: "Find your address-based evacuation zone", href: "https://www.ncdps.gov/our-organization/emergency-management/emergency-preparedness/know-your-zone", detail: "Use NC Emergency Management’s address lookup for your home or rental; then compare the zone with the current local order. A map result is not an evacuation instruction." },
         { label: "Check New Hanover instructions", href: "https://www.nhcgov.com/203/Evacuation-Shelters", detail: "For Wilmington, Wrightsville Beach, Carolina Beach or Kure Beach, confirm the applicable local order and any actual shelter opening." },
         { label: "Check river forecasts and road restrictions", href: "#official-resources", detail: "Use the NWPS Burgaw record for that station and DriveNC for the exact road segment. Falling river levels alone do not reopen a damaged road." }
       ]
     },
-    sourceCheck: { date: "2026-11-06", scope: "Read NWS Wilmington's historical Florence summary (Pender County river/road account), New Hanover's Flooding and Evacuation & Shelters pages, the NWPS Burgaw station identity and DriveNC entry. No live gauge values, current road or shelter status, address zone or individual route were verified." },
+    sourceCheck: { date: "2026-11-30", scope: "November 30: reviewed the NC DPS Know Your Zone address-lookup, outside-zone and map-loading FAQs and New Hanover Evacuation & Shelters HTML. No individual address, active order, map result, route or shelter availability was tested. Retained evidence below was checked November 6: read NWS Wilmington's historical Florence summary (Pender County river/road account), New Hanover's Flooding and Evacuation & Shelters pages, the NWPS Burgaw station identity and DriveNC entry. No live gauge values, current road or shelter status, address zone or individual route were verified." },
     name: "Wilmington",
     stateCode: "NC",
     stateName: "North Carolina",
@@ -1212,6 +1213,10 @@ export const hurricaneCities: HurricaneCity[] = [
     overview:
       "Wilmington hurricane risk includes Atlantic surge near beaches, Cape Fear River flooding, heavy inland rainfall, tree damage, and access issues for barrier communities. Storms like Florence showed that southeast North Carolina can face days of flooding after landfall, so preparedness must extend beyond the first wind forecast.",
     localHazards: [
+      {
+        heading: "Find the Zone for the Home or Rental, Then Read the Order",
+        body: "Use the address entry linked from NC DPS Know Your Zone for the property you are planning for, rather than substituting the Wilmington city-center point on this tracker. Keep the address, county and returned zone with your plan, then read the current local evacuation instruction to see whether it applies. The map locates a planning zone; it does not issue an order, open a shelter or verify a route. If the map cannot load, NC DPS directs readers to local emergency management. A failed lookup is unresolved. Even an address outside a predetermined zone can receive local instructions during a major emergency; continue checking flood and weather warnings. For a trip, repeat the checks for the destination."
+      },
       {
         heading: "Cape Fear River and Rainfall",
         body:
@@ -1283,6 +1288,11 @@ export const hurricaneCities: HurricaneCity[] = [
       }
     ],
     officialResources: [
+      {
+        name: "NC DPS Know Your Zone",
+        description: "Official address-lookup entry and FAQs; compare the returned zone with a separate local evacuation order. Contact local emergency management if the map cannot load.",
+        url: "https://www.ncdps.gov/our-organization/emergency-management/emergency-preparedness/know-your-zone"
+      },
       {
         name: "New Hanover County Emergency Management",
         description: "Official New Hanover County emergency alerts, evacuation, shelter, and preparedness information.",

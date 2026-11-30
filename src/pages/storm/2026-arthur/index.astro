@@ -30,7 +30,8 @@ const jsonLd = graph(
       <h1 id="hero-title">Tropical Storm {s.name} {s.year}: NHC Data, Timeline &amp; History</h1>
       <p class="answer"><strong>This is the 2026 tropical storm record.</strong> Hurricane Arthur in 2014 and Tropical Storm Arthur in 2020 are different systems. Choose the year below before comparing tracks or wind speeds.</p>
       <nav class="arthur-years" aria-label="Choose an Arthur storm record">
-        <a href="#live-title">2026 · This tropical storm archive</a>
+        <a href="#live-title">2026 · Texas tropical storm record</a>
+        <a href="#arthur-history">Compare 2014 and 2020 before choosing an archive</a>
         <a href="https://www.nhc.noaa.gov/archive/2014/ARTHUR.shtml">2014 · NHC hurricane archive</a>
         <a href="https://www.nhc.noaa.gov/archive/2020/ARTHUR.shtml">2020 · NHC tropical storm archive</a>
         <a href="/hurricane-tracker/live/#current-hurricanes">Today · Check all current NHC systems</a>
@@ -45,6 +46,28 @@ const jsonLd = graph(
         <a class="action-link" href="/hurricane-tracker/live/">Open live tracker</a>
         <a class="action-link secondary-action" href={s.live.nhcAdvisoryUrl} rel="noopener nofollow">NHC advisory source</a>
       </p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="arthur-history">
+    <div class="inner">
+      <h2 id="arthur-history">Hurricane Arthur or Tropical Storm Arthur: Which Year?</h2>
+      <p>The same name does not mean the same storm. NHC labels its 2014 archive Hurricane Arthur and its 2020 and 2026 archives Tropical Storm Arthur. Use the year and NHC identifier together; an archived storm does not establish current conditions.</p>
+      <div class="grid-2 section-grid">
+        {s.historical.map((h) => (
+          <article class="panel historical-card">
+            <span class="badge warn">{h.year} · {h.classification}</span>
+            <p>{h.summary}</p>
+            <table>
+              <tbody>
+                {h.stats.map((stat) => (<tr><th>{stat.label}</th><td>{stat.value}</td></tr>))}
+              </tbody>
+            </table>
+            <p class="source-note">{h.comparison}</p>
+          </article>
+        ))}
+      </div>
+      <p class="storm-links"><a href="https://www.nhc.noaa.gov/archive/2014/ARTHUR.shtml">Read the 2014 NHC hurricane advisories</a><a href="https://www.nhc.noaa.gov/archive/2020/ARTHUR.shtml">Read the 2020 NHC tropical storm advisories</a><a href="#live-title">Continue to the 2026 Texas record</a></p>
     </div>
   </section>
 
@@ -98,22 +121,6 @@ const jsonLd = graph(
       <div class="stack section-grid">
         {s.impact.map((section) => (
           <article class="panel"><h3>{section.title}</h3><p>{section.body}</p></article>
-        ))}
-      </div>
-      <h3 class="historical-heading">Hurricane Arthur or Tropical Storm Arthur: Which Year?</h3>
-      <p>The same name does not mean the same storm. NHC labels its 2014 archive Hurricane Arthur and its 2020 and 2026 archives Tropical Storm Arthur. Use the year and NHC identifier together; an archived storm does not establish current conditions.</p>
-      <div class="grid-2 section-grid">
-        {s.historical.map((h) => (
-          <article class="panel historical-card">
-            <span class="badge warn">{h.year} · {h.classification}</span>
-            <p>{h.summary}</p>
-            <table>
-              <tbody>
-                {h.stats.map((stat) => (<tr><th>{stat.label}</th><td>{stat.value}</td></tr>))}
-              </tbody>
-            </table>
-            <p class="source-note">{h.comparison}</p>
-          </article>
         ))}
       </div>
     </div>
@@ -174,7 +181,6 @@ const jsonLd = graph(
   .timeline li::before { content: ""; position: absolute; left: -9px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--ocean); border: 3px solid #fff; }
   .timeline-date { font-weight: 800; color: var(--navy); }
   .timeline-event { color: var(--ink); }
-  .historical-heading { margin-top: 34px; }
   .historical-card .badge { margin-bottom: 10px; display: inline-block; }
   table { width: 100%; border-collapse: collapse; margin: 12px 0; }
   table th, table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
