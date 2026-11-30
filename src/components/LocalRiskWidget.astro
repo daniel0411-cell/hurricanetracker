@@ -2,7 +2,7 @@
 /**
  * LocalRiskWidget — "Get your local hurricane alerts" call to action.
  *
- * Two entry points, both fully client-side (no Worker egress dependency):
+ * Two entry points: browser-direct NWS requests, with a site ZIP lookup:
  *  1. Geolocation: navigator.geolocation -> api.weather.gov/alerts/active?point=lat,lon
  *  2. ZIP fallback: /api/location/zip -> lat/lon + state -> same NWS point lookup
  *
@@ -19,9 +19,9 @@
       <p class="eyebrow">Your local risk</p>
       <h2 id="local-risk-heading">Get your local hurricane alerts</h2>
       <p class="answer">
-        Find active National Weather Service alerts for your exact location. We use your
-        browser location or a US ZIP code — the only external call is the official
-        weather.gov lookup.
+        Check National Weather Service alerts for your device position or a representative
+        point near a US ZIP code. ZIP codes are resolved through our site; alert requests
+        go directly to weather.gov. This lookup does not determine your evacuation zone.
       </p>
 
       <div class="local-risk-actions">
@@ -220,7 +220,7 @@
     }
 
     function sevClass(sev) {
-      sev = (sev || "").toLowerCase();
+      sev = String(sev || "").toLowerCase();
       if (sev === "extreme") return "sev-extreme";
       if (sev === "severe") return "sev-severe";
       if (sev === "moderate") return "sev-moderate";
@@ -239,7 +239,7 @@
           }
         }
       }
-      var areaDesc = (features[0].properties && features[0].properties.areaDesc) || "";
+      var areaDesc = features.length ? String(features[0].properties.areaDesc || "") : "";
       for (var j = 0; j < COASTAL.length; j++) {
         if (areaDesc.indexOf(COASTAL[j].name) !== -1) return COASTAL[j];
       }
@@ -249,13 +249,13 @@
     function renderAlerts(feed, features, stateInfo) {
       if (!features.length) {
         feed.innerHTML =
-          '<p class="local-risk-empty">No active NWS alerts for this location right now. Check back during a storm threat.</p>';
+          '<p class="local-risk-empty">No active NWS alerts were returned for this lookup. This is not an all-clear: check local instructions and weather.gov.</p>';
         return;
       }
       var html = features
         .map(function (f) {
           var p = f.properties || {};
-          var sev = (p.severity || "unknown").toLowerCase();
+          var sev = String(p.severity || "unknown").toLowerCase();
           var expires = p.expires ? new Date(p.expires).toLocaleString() : "";
           var event = p.event || "Alert";
           var headline = p.headline || "";
@@ -278,24 +278,30 @@
       feed.innerHTML = html;
     }
 
-    function fetchAlerts(feed, lat, lon, stateInfo) {
-      feed.innerHTML = '<p class="local-risk-status">Loading live alerts…</p>';
-      var url = "https://api.weather.gov/alerts/active?point=" + lat + "," + lon;
-      fetch(url, { headers: { Accept: "application/geo+json" } })
-        .then(function (r) {
-          if (!r.ok) throw new Error("bad status");
-          return r.json();
-        })
-        .then(function (data) {
-          var features = (data && data.features) || [];
-          var link = stateInfo || deriveState(features);
-          renderAlerts(feed, features, link);
-        })
-        .catch(function () {
-          feed.innerHTML =
-            '<p class="local-risk-error">Live alerts are temporarily unavailable. Check ' +
-            '<a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a> for official alerts.</p>';
-        });
+    function validCoordinates(lat, lon) {
+      return typeof lat === "number" && Number.isFinite(lat) && Math.abs(lat) <= 90 &&
+        typeof lon === "number" && Number.isFinite(lon) && Math.abs(lon) <= 180;
+    }
+
+    async function fetchAlerts(feed, lat, lon, stateInfo, isCurrent, scope) {
+      try {
+        if (!validCoordinates(lat, lon)) throw new Error("Invalid coordinates");
+        feed.innerHTML = '<p class="local-risk-status">Loading live alerts…</p>';
+        var url = "https://api.weather.gov/alerts/active?point=" + lat + "," + lon;
+        var response = await fetch(url, { headers: { Accept: "application/geo+json" }, signal: AbortSignal.timeout(12000) });
+        if (!response.ok) throw new Error("Bad status");
+        var data = await response.json();
+        if (!data || !Array.isArray(data.features) || !data.features.every(function (f) {
+          return f && f.properties && typeof f.properties.event === "string" && f.properties.event.trim();
+        })) throw new Error("Invalid alert feed");
+        if (!isCurrent()) return;
+        renderAlerts(feed, data.features, stateInfo || deriveState(data.features));
+        feed.innerHTML += '<p class="alert-meta">' + escapeHtml(scope) + '. Checked ' + escapeHtml(new Date().toLocaleString()) +
+          '. ZIP searches use a representative point, not a street-address evacuation zone.</p>';
+      } catch (_) {
+        if (!isCurrent()) return;
+        feed.innerHTML = '<p class="local-risk-error">Live alerts are temporarily unavailable. Check <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a> for official alerts.</p>';
+      }
     }
 
     widgets.forEach(function (widget) {
@@ -305,12 +311,20 @@
       var feed = widget.querySelector("[data-local-risk-feed]");
       if (!feed) return;
 
+      var generation = 0;
+      function beginRequest() {
+        var request = ++generation;
+        if (geoBtn) geoBtn.disabled = false;
+        return function () { return request === generation; };
+      }
+
       function setStatus(msg, cls) {
         feed.innerHTML = '<p class="local-risk-status ' + (cls || "") + '">' + msg + "</p>";
       }
 
       if (geoBtn) {
         geoBtn.addEventListener("click", function () {
+          var isCurrent = beginRequest();
           if (!("geolocation" in navigator)) {
             setStatus("Geolocation is not supported by your browser. Enter a ZIP code instead.");
             return;
@@ -319,12 +333,14 @@
           setStatus("Requesting your location…");
           navigator.geolocation.getCurrentPosition(
             function (pos) {
+              if (!isCurrent()) return;
               geoBtn.disabled = false;
-              fetchAlerts(feed, pos.coords.latitude, pos.coords.longitude, null);
+              fetchAlerts(feed, pos.coords.latitude, pos.coords.longitude, null, isCurrent, "Device location");
             },
             function () {
+              if (!isCurrent()) return;
               geoBtn.disabled = false;
-              setStatus("Location permission denied. Enter a ZIP code below instead.");
+              setStatus("Could not obtain your location. Enter a ZIP code below instead.");
             },
             { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
           );
@@ -332,26 +348,33 @@
       }
 
       if (form && zipInput) {
+        zipInput.addEventListener("input", function () {
+          beginRequest();
+          setStatus("Location changed. Submit the ZIP code to check alerts again.");
+        });
         form.addEventListener("submit", function (e) {
           e.preventDefault();
+          var isCurrent = beginRequest();
           var zip = zipInput.value.trim();
           if (!/^\d{5}$/.test(zip)) {
             setStatus("Enter a valid five-digit US ZIP code.");
             return;
           }
           setStatus("Looking up " + zip + "…");
-          fetch("/api/location/zip?zip=" + encodeURIComponent(zip))
+          fetch("/api/location/zip?zip=" + encodeURIComponent(zip), { signal: AbortSignal.timeout(8000) })
             .then(function (r) {
               if (!r.ok) throw new Error("lookup failed");
               return r.json();
             })
             .then(function (loc) {
-              if (!loc.latitude || !loc.longitude) throw new Error("no coordinates");
+              if (!isCurrent()) return;
+              if (!loc || !validCoordinates(loc.latitude, loc.longitude)) throw new Error("no coordinates");
               var match = COASTAL.find(function (c) { return c.name === loc.stateName; });
               var stateInfo = match || null;
-              fetchAlerts(feed, loc.latitude, loc.longitude, stateInfo);
+              return fetchAlerts(feed, loc.latitude, loc.longitude, stateInfo, isCurrent, "ZIP " + zip);
             })
             .catch(function () {
+              if (!isCurrent()) return;
               setStatus("Could not look up that ZIP code. Try again or use your location.");
             });
         });

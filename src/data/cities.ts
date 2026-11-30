@@ -50,11 +50,11 @@ export const hurricaneCities: HurricaneCity[] = [
     planningNote: "Orlando hurricane planning focuses on rainfall flooding, tornadoes, falling trees, heat, and multi-day outages even when the storm center stays near the coast.",
     overview: "An Orlando hurricane tracker should not be used only to look for a landfall point. Central Florida can face long-duration tropical rain, flash flooding, tornadoes in outer bands, blocked roads, and power outages after a coastal storm moves inland. Check the current NHC path, then use Central Florida NWS alerts and Orange County emergency guidance for local decisions.",
     localHazards: [
+      { heading: "Check the County for Shelter Activation", body: "A storm track near Orlando does not establish which shelters are open. Orange County officials select active special-needs sites. Use the county's current announcements or 311 to check a specific destination, and confirm caregiver, transport and pet arrangements separately. The resources below describe the process, not today's available beds or rides." },
+      { heading: "Orlando Reading Task: Is Registration a Confirmed Ride?", body: "Illustrative scenario: a household has saved the special-needs registration entry and plans to request transport for an adult using powered equipment. There is no completed assessment, receiving-site confirmation or pickup instruction. Is transport confirmed? No. A registration lead or request is different from the county's response and event-specific arrangements. Record the needed assistance, request date, response, destination, equipment requirements and pickup instructions separately. Keep private care information off public posts." },
       { heading: "Rain and Freshwater Flooding", body: "Tropical systems can produce heavy rain across Central Florida after landfall. Avoid flooded roads and low-water crossings, and check local flood alerts even when winds are weakening." },
       { heading: "Tornadoes in Outer Bands", body: "Fast-moving rain bands can produce short-fuse tornado warnings far from the storm center. Keep phones charged and use official NWS warnings rather than relying on the hurricane category." },
-      { heading: "Heat and Extended Outages", body: "Power loss after a storm can create dangerous indoor heat and disrupt refrigeration, medication, traffic signals, and communications. If electricity is necessary for care, contact the care or equipment provider early and ask Orange County about suitable assistance; do not assume a household battery or a shelter label establishes adequate power." },
-      { heading: "Check the County for Shelter Activation", body: "A storm track near Orlando does not establish which shelters are open. Orange County officials select active special-needs sites. Use the county's current announcements or 311 to check a specific destination, and confirm caregiver, transport and pet arrangements separately. The resources below describe the process, not today's available beds or rides." },
-      { heading: "Orlando Reading Task: Is Registration a Confirmed Ride?", body: "Illustrative scenario: a household has saved the special-needs registration entry and plans to request transport for an adult using powered equipment. There is no completed assessment, receiving-site confirmation or pickup instruction. Is transport confirmed? No. A registration lead or request is different from the county's response and event-specific arrangements. Record the needed assistance, request date, response, destination, equipment requirements and pickup instructions separately. Keep private care information off public posts." }
+      { heading: "Heat and Extended Outages", body: "Power loss after a storm can create dangerous indoor heat and disrupt refrigeration, medication, traffic signals, and communications. If electricity is necessary for care, contact the care or equipment provider early and ask Orange County about suitable assistance; do not assume a household battery or a shelter label establishes adequate power." }
     ],
     evacuationFocus: [
       "Follow Orange County and local emergency management instructions rather than coastal evacuation assumptions.",
@@ -385,21 +385,6 @@ export const hurricaneCities: HurricaneCity[] = [
       "New Orleans hurricane risk combines Gulf storm surge, levee and drainage considerations, low elevation, parish-by-parish evacuation decisions, and long outbound travel times. The city and nearby parishes can face very different timing for surge, rainfall, road closures, and power loss, so residents need a plan that starts before a warning becomes urgent.",
     localHazards: [
       {
-        heading: "Levees, Surge, and Low Elevation",
-        body:
-          "New Orleans residents should follow official parish guidance because levee-protected areas, outside-levee communities, and low-lying roads do not share the same risk. Storm surge can threaten routes and surrounding parishes before the worst wind arrives."
-      },
-      {
-        heading: "Drainage and Street Flooding",
-        body:
-          "Heavy rain can create street flooding even when surge is not the primary hazard. Parking location, pump conditions, drainage advisories, and road closures should be checked early."
-      },
-      {
-        heading: "Long Evacuation Timing",
-        body:
-          "Evacuating from southeast Louisiana can mean long drives, fuel planning, pets, medical equipment, and hotel or shelter decisions. Waiting for certainty can leave too little time for households that need assistance."
-      },
-      {
         heading: "Plan City-Assisted Evacuation Before Activation",
         body: "If you cannot leave without help, read NOLA Ready's City-Assisted Evacuation section before a storm threatens. Its plan describes transport when the city activates assistance during a mandatory evacuation; it is not a standing ride service. Text EVACNOLA to 77295 for evacuation information as described by the city, and use current official announcements to confirm what has actually opened. Do not travel to a historical Evacuspot or a planned transportation hub based on an old screenshot. Pickup arrangements, operating times and destinations must come from the current city instructions, not this planning page."
       },
@@ -414,6 +399,21 @@ export const hurricaneCities: HurricaneCity[] = [
       {
         heading: "Make an Orleans Parish Decision Record",
         body: "Write the address and parish, official instruction and issue time, who is leaving, transport confirmation, destination contact and next check time. For a family split between Orleans and Jefferson, St. Bernard or Plaquemines, keep a separate instruction line for each parish. A mandatory city evacuation means residents and visitors must leave; do not substitute a neighboring parish's announcement or a forecast category for the applicable order. Recheck the record if transport fails, medical needs change or the destination becomes unavailable. The unresolved item should identify a responsible caller and fallback rather than an assumed service."
+      },
+      {
+        heading: "Levees, Surge, and Low Elevation",
+        body:
+          "New Orleans residents should follow official parish guidance because levee-protected areas, outside-levee communities, and low-lying roads do not share the same risk. Storm surge can threaten routes and surrounding parishes before the worst wind arrives."
+      },
+      {
+        heading: "Drainage and Street Flooding",
+        body:
+          "Heavy rain can create street flooding even when surge is not the primary hazard. Parking location, pump conditions, drainage advisories, and road closures should be checked early."
+      },
+      {
+        heading: "Long Evacuation Timing",
+        body:
+          "Evacuating from southeast Louisiana can mean long drives, fuel planning, pets, medical equipment, and hotel or shelter decisions. Waiting for certainty can leave too little time for households that need assistance."
       }
     ],
     evacuationFocus: [
@@ -785,21 +785,6 @@ export const hurricaneCities: HurricaneCity[] = [
       "Jacksonville hurricane risk includes Atlantic beach surge, St. Johns River flooding, heavy rainfall, tornado warnings, bridge restrictions, and widespread tree-related outages. A storm does not need to make direct landfall in Duval County to push water up the river or create hazardous travel across the metro area.",
     localHazards: [
       {
-        heading: "St. Johns River Flooding",
-        body:
-          "Wind, tide, rain, and river flow can combine to raise water levels along the St. Johns. Riverfront neighborhoods should monitor flood statements and local emergency guidance even after the storm center passes."
-      },
-      {
-        heading: "Beaches and Coastal Surge",
-        body:
-          "Jacksonville Beach, Atlantic Beach, Neptune Beach, and Mayport can face ocean surge, erosion, and road closures during coastal tropical systems."
-      },
-      {
-        heading: "Bridge and Power Disruption",
-        body:
-          "Jacksonville's bridges and tree canopy can turn wind and flooding into transportation and outage problems. Households should prepare for route changes and multi-day power interruptions."
-      },
-      {
         heading: "Look Up the Duval Address Before Reading an Order",
         body: "Use the Jacksonville evacuation-zone address search linked below for the actual home, workplace or care address. Save the returned zone, exact address and date checked, then match it against the zones named in current Duval instructions. A zone lookup is a planning classification, not an active order or a guarantee that nearby streets are dry. Repeat the lookup for a proposed destination rather than assuming another Jacksonville address has the same exposure. If the result is ambiguous, resolve it with local emergency management before the storm; do not guess from a neighboring map pin."
       },
@@ -814,6 +799,21 @@ export const hurricaneCities: HurricaneCity[] = [
       {
         heading: "Keep River Risk Separate From Route Availability",
         body: "For a riverfront household, save the relevant NWS flood statement's location, issue time, forecast period and instructions as well as the Duval evacuation-zone result. Tide, rainfall and flow can sustain St. Johns River impacts after the cyclone center moves away. Do not treat a weakening wind category or an expired coastal warning as proof river flooding has ended. Check current local bridge and road announcements before departure; no address-zone result establishes bridge access. Keep a backup destination and transport contact that do not depend on an unverified crossing, and never drive through standing water to test a route."
+      },
+      {
+        heading: "St. Johns River Flooding",
+        body:
+          "Wind, tide, rain, and river flow can combine to raise water levels along the St. Johns. Riverfront neighborhoods should monitor flood statements and local emergency guidance even after the storm center passes."
+      },
+      {
+        heading: "Beaches and Coastal Surge",
+        body:
+          "Jacksonville Beach, Atlantic Beach, Neptune Beach, and Mayport can face ocean surge, erosion, and road closures during coastal tropical systems."
+      },
+      {
+        heading: "Bridge and Power Disruption",
+        body:
+          "Jacksonville's bridges and tree canopy can turn wind and flooding into transportation and outage problems. Households should prepare for route changes and multi-day power interruptions."
       }
     ],
     evacuationFocus: [
@@ -1087,21 +1087,6 @@ export const hurricaneCities: HurricaneCity[] = [
       "Charleston hurricane risk is driven by the Lowcountry's tidal creeks, marshes, barrier islands, historic flood-prone streets, and evacuation routes toward inland South Carolina. A coastal hurricane or strong tropical storm can combine surge, rain, tide, and river flooding, making water the main decision driver for many neighborhoods.",
     localHazards: [
       {
-        heading: "Lowcountry Surge and Tide",
-        body:
-          "Charleston can flood when storm surge, astronomical tide, and heavy rainfall overlap. Downtown, barrier islands, marsh-edge communities, and low roads should watch coastal flood alerts closely."
-      },
-      {
-        heading: "Barrier Islands and Bridges",
-        body:
-          "Folly Beach, Isle of Palms, Sullivan's Island, and other coastal communities depend on routes that can become limited by wind, flooding, and official evacuation orders."
-      },
-      {
-        heading: "Evacuation Traffic",
-        body:
-          "Charleston evacuations can place pressure on I-26 and inland routes. Households with pets, medical needs, or limited transportation should decide before traffic peaks."
-      },
-      {
         heading: "Read the County's Evacuation Areas Legend",
         body: "The Evacuation Areas PDF linked by Charleston County shows red for A, yellow for B and orange for C. Its text places areas in and around Edisto Island and immediate-coast islands in A; areas in and around Mount Pleasant, James Island and Johns Island in B; and other described inland areas in C. Those broad descriptions are not an address determination: some place names span more than one description. Use SCEMD's exact-address lookup, check the returned location against landmarks, and keep the county and zone with the result. Do not assign a whole island or municipality from its name alone."
       },
@@ -1116,6 +1101,21 @@ export const hurricaneCities: HurricaneCity[] = [
       {
         heading: "Match the Current Order, Not the Map Color Alone",
         body: "After finding the official zone, read the current event's order for named zones, effective time, any housing-specific instructions and return restrictions. A red A on the standing map is not a red warning polygon or a command to drive immediately. Keep road and bridge restrictions in another record from the relevant authority; do not infer an open I-26 route or causeway from the evacuation-zone map. If a result is near a boundary or the address marker is wrong, ask the responsible local agency to resolve it."
+      },
+      {
+        heading: "Lowcountry Surge and Tide",
+        body:
+          "Charleston can flood when storm surge, astronomical tide, and heavy rainfall overlap. Downtown, barrier islands, marsh-edge communities, and low roads should watch coastal flood alerts closely."
+      },
+      {
+        heading: "Barrier Islands and Bridges",
+        body:
+          "Folly Beach, Isle of Palms, Sullivan's Island, and other coastal communities depend on routes that can become limited by wind, flooding, and official evacuation orders."
+      },
+      {
+        heading: "Evacuation Traffic",
+        body:
+          "Charleston evacuations can place pressure on I-26 and inland routes. Households with pets, medical needs, or limited transportation should decide before traffic peaks."
       }
     ],
     evacuationFocus: [
@@ -1449,21 +1449,6 @@ export const hurricaneCities: HurricaneCity[] = [
       "Mobile hurricane risk is shaped by Mobile Bay, nearby barrier communities, heavy Gulf rainfall, tornado-producing rain bands, and a tree canopy that can drive outages. Storms approaching from the central Gulf can push water into the bay while bringing flooding and wind impacts inland across Mobile and Baldwin counties.",
     localHazards: [
       {
-        heading: "Mobile Bay Surge",
-        body:
-          "Coastal and bayfront neighborhoods should compare official surge forecasts and coastal flood alerts with the applicable local evacuation guidance. Conditions around the bay vary with the storm; a general bay description cannot establish flood depth at a home."
-      },
-      {
-        heading: "Rainfall and Tornado Bands",
-        body:
-          "Hurricanes and tropical storms can produce flash flooding and tornado warnings in outer bands. Residents should have wireless alerts enabled and know where to shelter away from windows."
-      },
-      {
-        heading: "Outages and Heat",
-        body:
-          "Power outages after Gulf storms can last beyond the wind event. Mobile households should prepare for charging, cooling, food safety, medical equipment, and generator safety."
-      },
-      {
         heading: "Use Mobile County's Own Lookup and Instruction",
         body: "Mobile County EMA's current evacuation page links a Know Your Zone tool to determine whether an address is in Zone 1. Save the exact address privately, the lookup source, result and date, then keep any current evacuation announcement in a separate field. The state EMA contact directory identifies Mobile and Baldwin as separate county offices. Do not copy Baldwin's numbered zones, transport scenarios or shelter instructions onto a Mobile address because both counties face the bay. If the lookup is unclear, use the responsible county contact to resolve it rather than assigning the nearest mapped result."
       },
@@ -1478,6 +1463,21 @@ export const hurricaneCities: HurricaneCity[] = [
       {
         heading: "Mobile Exercise: Is the Baldwin Plan Transferable?",
         body: "Fictional record: a Mobile resident saves a relative's Baldwin evacuation map and a past shelter address, then calls 211 for information. There is no Mobile address result, active shelter confirmation or pickup instruction. Can the household mark departure ready? No. It needs the applicable Mobile instruction and address result, plus the actual operator's transport and receiving answers. The Baldwin record may help the relative, but does not answer those Mobile questions. After the storm, check official directions at both the receiving location and home before traveling back. No order, ride, shelter or road is verified by this exercise."
+      },
+      {
+        heading: "Mobile Bay Surge",
+        body:
+          "Coastal and bayfront neighborhoods should compare official surge forecasts and coastal flood alerts with the applicable local evacuation guidance. Conditions around the bay vary with the storm; a general bay description cannot establish flood depth at a home."
+      },
+      {
+        heading: "Rainfall and Tornado Bands",
+        body:
+          "Hurricanes and tropical storms can produce flash flooding and tornado warnings in outer bands. Residents should have wireless alerts enabled and know where to shelter away from windows."
+      },
+      {
+        heading: "Outages and Heat",
+        body:
+          "Power outages after Gulf storms can last beyond the wind event. Mobile households should prepare for charging, cooling, food safety, medical equipment, and generator safety."
       }
     ],
     evacuationFocus: [
@@ -2126,21 +2126,6 @@ export const hurricaneCities: HurricaneCity[] = [
       "Pensacola hurricane risk comes from Gulf surge, Escambia Bay and Pensacola Bay water levels, barrier-island exposure, bridge constraints, tornado-producing bands, and outages across the western Panhandle. Storms moving toward the central Gulf can shift local impacts quickly, so households should rely on official county, state, and NWS guidance instead of waiting for the forecast cone to feel certain.",
     localHazards: [
       {
-        heading: "Gulf and Bay Flooding",
-        body:
-          "Pensacola Beach, Perdido Key, bayfront neighborhoods, and low roads can flood when storm surge, tide, rainfall, and drainage limits overlap."
-      },
-      {
-        heading: "Bridge and Island Access",
-        body:
-          "Beach bridges and coastal routes can become restricted by wind, water, traffic, debris, or official emergency operations before the strongest weather arrives."
-      },
-      {
-        heading: "Tornado Bands and Outages",
-        body:
-          "Outer rain bands can produce quick tornado warnings, tree damage, and outages across Escambia and Santa Rosa counties before or after closest approach."
-      },
-      {
         heading: "Verify the Opening Before Traveling to a Listed Shelter",
         body: "Escambia County's Evacuation Shelter List says openings vary with each emergency and explicitly tells residents not to go until they have verified a site is open. Keep the facility name, actual announcement time, intake instructions and receiving contact together. A saved Bay Center or special-needs location is a planning lead, not an operating status. During a threat, use the county's current announcement and contact the responsible operator about access and household needs. A map marker, social post from a previous event or the storm's distance from Pensacola does not complete that opening check."
       },
@@ -2155,6 +2140,21 @@ export const hurricaneCities: HurricaneCity[] = [
       {
         heading: "Pensacola Exercise: What Does the Saved List Prove?",
         body: "Fictional record: a family saves the county shelter list, sees a special-needs facility name and plans to take a relative using powered equipment and a dog. There is no opening announcement, care confirmation, animal arrangement or agreed ride. Can the family mark the destination ready? No. The saved page identifies contacts and planning options; the household still needs the actual operator's event instructions, suitable receiving arrangements and transport. Write each unanswered question beside a person who will resolve it. This exercise verifies no current order, shelter, bridge, treatment, animal admission or pickup."
+      },
+      {
+        heading: "Gulf and Bay Flooding",
+        body:
+          "Pensacola Beach, Perdido Key, bayfront neighborhoods, and low roads can flood when storm surge, tide, rainfall, and drainage limits overlap."
+      },
+      {
+        heading: "Bridge and Island Access",
+        body:
+          "Beach bridges and coastal routes can become restricted by wind, water, traffic, debris, or official emergency operations before the strongest weather arrives."
+      },
+      {
+        heading: "Tornado Bands and Outages",
+        body:
+          "Outer rain bands can produce quick tornado warnings, tree damage, and outages across Escambia and Santa Rosa counties before or after closest approach."
       }
     ],
     evacuationFocus: [

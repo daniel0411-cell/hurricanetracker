@@ -24,7 +24,7 @@ assert.equal(contentModifiedFor("hurricane-tracker/city/orlando/", "2026-11-09")
 assert.equal(contentModifiedFor("hurricane-tracker/city/miami/", "2026-11-02"), "2026-11-04T00:00:00.000Z");
 assert.equal(contentModifiedFor("hurricane-tracker/city/brunswick/", "2026-11-06"), "2026-11-06T00:00:00.000Z");
 assert.equal(contentModifiedFor("hurricane-tracker/path/", site.contentLastModified), "2026-11-06T00:00:00.000Z");
-assert.equal(contentModifiedFor("hurricane-tracker/tropical-disturbances/", "2026-11-10"), "2026-11-09T00:00:00.000Z");
+assert.equal(contentModifiedFor("hurricane-tracker/tropical-disturbances/", "2026-11-10"), "2026-11-24T00:00:00.000Z");
 
 const pages = [
   ...hurricaneCities.map((page) => ({ path: `hurricane-tracker/city/${page.slug}/`, date: page.dateModified })),

@@ -60,7 +60,7 @@ const selectedGuides = [
   if (!post?.figures?.[0]) throw new Error(`Missing sourced figure for ${guide.slug}`);
   return { ...guide, post, figure: post.figures[0] };
 });
-const lastModified = "2026-11-24T00:00:00.000Z";
+const lastModified = "2026-11-30T00:00:00.000Z";
 const atlanticNames = atlanticStorms.map((storm) => storm.name).filter(Boolean);
 const title = atlanticNames.length
   ? `Hurricane Tracker: ${atlanticNames.slice(0, 2).join(", ")} & NHC Map`
@@ -95,6 +95,14 @@ const jsonLd = graph(websiteSchema(), articleSchema({ title, description, url: s
             <a class="hero-secondary-link" href="/radar/"><i class="fa-solid fa-satellite" aria-hidden="true"></i> Compare rain &amp; clouds</a>
             <a class="hero-secondary-link" href="#local-alerts-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Check local alerts</a>
           </div>
+          <nav class="early-planning" aria-label="Household preparation tasks">
+            <p>Prepare when local conditions permit. These planning tools remain available if a live feed cannot load.</p>
+            <ul>
+              <li><a href="/hurricane-tracker/evacuation-zones/">Find and record your address-based evacuation zone</a></li>
+              <li><a href="/tools/family-communication-plan/">Save an offline household contact plan</a></li>
+              <li><a href="/tools/evacuation-decision-helper/">Confirm transport and a destination</a></li>
+            </ul>
+          </nav>
         </div>
 
         <aside class="activity-summary" aria-labelledby="activity-heading">
@@ -501,6 +509,10 @@ const jsonLd = graph(websiteSchema(), articleSchema({ title, description, url: s
     color: #334155;
     font-weight: 500;
   }
+  .early-planning { margin-top: 1.5rem; font-size: .95rem; }
+  .early-planning p { color: var(--muted); }
+  .early-planning ul { padding-left: 1.2rem; display: grid; gap: .5rem; }
+
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
