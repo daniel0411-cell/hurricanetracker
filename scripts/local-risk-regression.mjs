@@ -45,6 +45,12 @@ const edit = harness(async url => url.startsWith('/api/') ? response(location) :
 edit.submit(); await flush(); edit.handlers.input(); const changed = edit.feed.innerHTML;
 resolveEdited(response({ features: [] })); await flush(); assert.equal(edit.feed.innerHTML, changed);
 let alertsRequested = false;
-const invalid = harness(async url => { if (!url.startsWith('/api/')) alertsRequested = true; return response({ latitude: '25', longitude: -80 }); });
+const invalid = harness(async url => { if (!url.startsWith('/api/')) alertsRequested = true; return response({ latitude: 'invalid', longitude: -80 }); });
 invalid.submit(); await flush(); assert.equal(alertsRequested, false); assert.match(invalid.feed.innerHTML, /Could not look up/);
+for (const latitude of [null, '', ' ', true, '25oops', 91]) {
+  const h = harness(async () => response({ latitude, longitude: '-80.1978' }));
+  h.submit(); await flush(); assert.match(h.feed.innerHTML, /Could not look up/);
+}
+const strings = harness(async url => response(url.startsWith('/api/') ? { latitude: '25.7791', longitude: '-80.1978', stateName: 'Florida' } : { features: [] }));
+strings.submit(); await flush(); assert.match(strings.feed.innerHTML, /not an all-clear/); assert.match(strings.feed.innerHTML, /ZIP 33101/);
 console.log('Local risk regression passed: malformed, empty geolocation, timeout, request race, edit invalidation, coordinates, HTML escaping.');

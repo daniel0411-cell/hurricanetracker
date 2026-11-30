@@ -278,6 +278,12 @@
       feed.innerHTML = html;
     }
 
+    function zipCoordinate(value) {
+      if (typeof value === "number") return value;
+      if (typeof value === "string" && /^-?\d+(?:\.\d+)?$/.test(value.trim())) return Number(value);
+      return NaN;
+    }
+
     function validCoordinates(lat, lon) {
       return typeof lat === "number" && Number.isFinite(lat) && Math.abs(lat) <= 90 &&
         typeof lon === "number" && Number.isFinite(lon) && Math.abs(lon) <= 180;
@@ -368,10 +374,13 @@
             })
             .then(function (loc) {
               if (!isCurrent()) return;
-              if (!loc || !validCoordinates(loc.latitude, loc.longitude)) throw new Error("no coordinates");
+              if (!loc) throw new Error("no coordinates");
+              var latitude = zipCoordinate(loc.latitude);
+              var longitude = zipCoordinate(loc.longitude);
+              if (!validCoordinates(latitude, longitude)) throw new Error("no coordinates");
               var match = COASTAL.find(function (c) { return c.name === loc.stateName; });
               var stateInfo = match || null;
-              return fetchAlerts(feed, loc.latitude, loc.longitude, stateInfo, isCurrent, "ZIP " + zip);
+              return fetchAlerts(feed, latitude, longitude, stateInfo, isCurrent, "ZIP " + zip);
             })
             .catch(function () {
               if (!isCurrent()) return;

@@ -71,3 +71,7 @@ Next priorities: (1) verify time-sensitive assistance registration, shelter open
 Final `npm run build` passed. One sandboxed rerun failed on a local-listener permission; the approved final full build completed. Existing duplicate public/route robots build warning persists.
 
 Release and production acceptance pending below.
+
+## ZIP interface compatibility correction
+
+First production browser acceptance exposed an overly strict coordinate type check: the existing ZIP API returns latitude/longitude as decimal strings (verified HTTP 200 for 33101, `25.7791`, `-80.1978`). Added strict decimal-string conversion before numeric range checking; null, blank, boolean, malformed and out-of-range values remain rejected. Added real-shape ZIP response coverage. This corrects a defect introduced in the first release; the original tests used numeric coordinates and missed that contract. Local ZIP upstream availability remains separate from the production result. Full build and local-risk regression passed after correction.
