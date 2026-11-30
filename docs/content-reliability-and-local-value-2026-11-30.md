@@ -70,8 +70,22 @@ Next priorities: (1) verify time-sensitive assistance registration, shelter open
 
 Final `npm run build` passed. One sandboxed rerun failed on a local-listener permission; the approved final full build completed. Existing duplicate public/route robots build warning persists.
 
-Release and production acceptance pending below.
+Release and production acceptance are recorded below.
 
 ## ZIP interface compatibility correction
 
 First production browser acceptance exposed an overly strict coordinate type check: the existing ZIP API returns latitude/longitude as decimal strings (verified HTTP 200 for 33101, `25.7791`, `-80.1978`). Added strict decimal-string conversion before numeric range checking; null, blank, boolean, malformed and out-of-range values remain rejected. Added real-shape ZIP response coverage. This corrects a defect introduced in the first release; the original tests used numeric coordinates and missed that contract. Local ZIP upstream availability remains separate from the production result. Full build and local-risk regression passed after correction.
+
+## Final release acceptance
+
+- App commits: `8a44b5b` plus ZIP contract correction `517831eef395a66d6140cc5108629668744d5299`, pushed normally to origin/main after fresh fetch checks. Existing untracked work preserved.
+- Production origin: https://www.hurricanetracker.cc/
+- Independently retrieved final Cloudflare deployment: `d1b25a55-10c1-4699-ab9f-15adbfb9507b`, created 2026-11-30 11:23:31 UTC (19:23:31 Asia/Shanghai), annotation `Git 517831e: validate ZIP numeric strings and local alert requests`.
+- Worker version: `a3d5be1c-72fb-4d64-bc19-27417852cde1`, 100% traffic.
+- Browser final-production ZIP 33101 completed successfully: returned no active NWS alerts, explicitly said this was not an all-clear, and displayed ZIP scope/check time at approximately 19:24 Asia/Shanghai. Initial post-click loading was observed before the result; not mistaken for completion. Device geolocation was tested in regression fixtures, not with the user's real location.
+- Final-production desktop homepage actual viewport 1365×900, client/scroll widths 1350/1350. Phone homepage and Orlando 390×844, client/scroll widths 375/375. Orlando rendered county shelter and registration-reading tasks before general rain/tornado risks. Screenshot review found no clipping, distortion or horizontal overflow.
+- Temporary screenshots: `/tmp/hurricane-production-home-desktop.jpg`, `/tmp/hurricane-production-home-mobile.jpg`, `/tmp/hurricane-production-alerts-mobile.jpg`. Desktop/mobile homepage captures inspected visually; assets remain governed by the existing image standard.
+- Production SEO endpoint verification passed across host/scheme redirects, ads.txt, robots, policy and sitemap endpoints. User-Agent strings were simulated client requests, not genuine Google network evidence. No conclusion about actual Google crawling or AdSense acceptance follows.
+- Final type check: 0 errors, 0 warnings, 4 hints; complete build passed. City facts/dates invariant, homepage feed, content date and local-risk regressions passed.
+
+Final-deployment rendered image acceptance rerun passed: 29 representative pages, 46 blog layouts, 23 resources, 404 and preview restrictions. The receipt commit only adds this acceptance record; production application remains `517831e`.
