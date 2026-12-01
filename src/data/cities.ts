@@ -39,8 +39,8 @@ export type HurricaneCity = {
 export const hurricaneCities: HurricaneCity[] = [
   {
     slug: "orlando",
-    dateModified: "2026-11-10",
-    sourceCheck: { date: "2026-11-09", scope: "Read Orange County's Shelters and Persons with Special Needs Program HTML pages (no visible revision dates) for official shelter and assistance contacts. No current opening, application, pickup, route or local weather was verified; retained hazard background was not reverified." },
+    dateModified: "2026-12-01",
+    sourceCheck: { date: "2026-12-01", scope: "December 1: read Orange County Persons with Special Needs Program HTML for resident/visitor eligibility, registration channels, keeping information current, caregiver/equipment packing, animal wording and hospital boundary; no visible revision date. No form, individual assessment, opening, ride or admission verified. Shelter-page and hazard background retain the November 9 review scope; not freshly checked." },
     name: "Orlando",
     stateCode: "FL",
     stateName: "Florida",
@@ -50,6 +50,7 @@ export const hurricaneCities: HurricaneCity[] = [
     planningNote: "Orlando hurricane planning focuses on rainfall flooding, tornadoes, falling trees, heat, and multi-day outages even when the storm center stays near the coast.",
     overview: "An Orlando hurricane tracker should not be used only to look for a landfall point. Central Florida can face long-duration tropical rain, flash flooding, tornadoes in outer bands, blocked roads, and power outages after a coastal storm moves inland. Check the current NHC path, then use Central Florida NWS alerts and Orange County emergency guidance for local decisions.",
     localHazards: [
+      { heading: "Register Through Orange County and Pack for the Actual Care Need", body: "Orange County's Persons with Special Needs program accepts registration from residents and visitors who meet its eligibility criteria. Use the official online entry, call 311 or 407-836-3111, or ask a home-health, hospice, medical-equipment or senior-service agency to help register. Keep the county record current when contact details or needs change. Its packing list includes a caregiver if you have one, identification and medical-information cards, medication, equipment and supplies, and special dietary food. A nearby hospital is not a substitute destination: the county says hospitals do not provide shelter. Arrange emergency treatment through the appropriate emergency service when needed." },
       { heading: "Check the County for Shelter Activation", body: "A storm track near Orlando does not establish which shelters are open. Orange County officials select active special-needs sites. Use the county's current announcements or 311 to check a specific destination, and confirm caregiver, transport and pet arrangements separately. The resources below describe the process, not today's available beds or rides." },
       { heading: "Orlando Reading Task: Is Registration a Confirmed Ride?", body: "Illustrative scenario: a household has saved the special-needs registration entry and plans to request transport for an adult using powered equipment. There is no completed assessment, receiving-site confirmation or pickup instruction. Is transport confirmed? No. A registration lead or request is different from the county's response and event-specific arrangements. Record the needed assistance, request date, response, destination, equipment requirements and pickup instructions separately. Keep private care information off public posts." },
       { heading: "Rain and Freshwater Flooding", body: "Tropical systems can produce heavy rain across Central Florida after landfall. Avoid flooded roads and low-water crossings, and check local flood alerts even when winds are weakening." },
@@ -66,10 +67,11 @@ export const hurricaneCities: HurricaneCity[] = [
     ],
     localSearches: ["Orlando hurricane tracker", "is there a hurricane today in Orlando FL", "Orlando hurricane today", "Orlando NWS hurricane alerts", "Orlando hurricane radar"],
     faqs: [
+      { question: "Can visitors register for Orange County's special-needs program?", answer: "The county includes visitors as well as residents who meet its eligibility criteria. Start with the county's registration channels and keep contact information current; registration alone is not a confirmed opening, ride or individual placement. Its special-needs FAQ welcomes service animals and ordinary domestic household pets but excludes reptiles; ask the actual receiving site about the animal and supplies before travel." },
       { question: "Is there a hurricane in Orlando today?", answer: "Check the current NHC storm context and Central Florida NWS alerts. Orlando can face rain, tornadoes, flooding, and outages even when no hurricane center is over the city." },
       { question: "Does Orlando evacuate for hurricanes?", answer: "Evacuation decisions depend on local orders, housing, flooding, medical needs, transportation, and destination. Follow Orange County and local emergency management instructions." },
       { question: "What is the main hurricane risk in Orlando?", answer: "Freshwater flooding, tornadoes in rain bands, falling trees, heat, and extended power outages are often more relevant than storm surge in inland Orlando." },
-      { question: "Does Orange County special-needs registration guarantee a ride?", answer: "Do not treat a registration entry or request as a confirmed booking. The county's program description includes an assessment; confirm the event-specific pickup, destination and individual arrangements with the county and care team." },
+      { question: "Does Orange County special-needs registration guarantee a ride?", answer: "Do not treat a registration entry or request as a confirmed booking. Confirm eligibility, the county's response and event-specific pickup, destination and individual arrangements with the county and care team." },
       { question: "Are pet-friendly and special-needs shelters the same thing?", answer: "They describe different arrangements. Check the specific opened facility and the household's care and animal requirements. Ordinary pet acceptance and service-animal access are also different questions; do not infer either from a generic shelter label." }
     ],
     officialResources: [
@@ -371,8 +373,8 @@ export const hurricaneCities: HurricaneCity[] = [
   },
   {
     slug: "new-orleans",
-    dateModified: "2026-10-27",
-    sourceCheck: { date: "2026-10-27", scope: "NOLA Ready hurricane plan, city-assisted evacuation instructions and flooding guidance. Planning links are not confirmation of an activated service, open shelter, pickup location or current parish order." },
+    dateModified: "2026-12-01",
+    sourceCheck: { date: "2026-12-01", scope: "December 1: read NOLA Ready Hurricane HTML, including City-Assisted Evacuation and Return to New Orleans sections; checked conditional assistance, transit planning and annual business reentry/approval process. No visible revision date. No activation, placard application, pickup, open shelter or return permission checked. October 27 flooding/Streetwise and retained hazard background were not freshly reviewed." },
     name: "New Orleans",
     stateCode: "LA",
     stateName: "Louisiana",
@@ -400,6 +402,7 @@ export const hurricaneCities: HurricaneCity[] = [
         heading: "Make an Orleans Parish Decision Record",
         body: "Write the address and parish, official instruction and issue time, who is leaving, transport confirmation, destination contact and next check time. For a family split between Orleans and Jefferson, St. Bernard or Plaquemines, keep a separate instruction line for each parish. A mandatory city evacuation means residents and visitors must leave; do not substitute a neighboring parish's announcement or a forecast category for the applicable order. Recheck the record if transport fails, medical needs change or the destination becomes unavailable. The unresolved item should identify a responsible caller and fallback rather than an assumed service."
       },
+      { heading: "Keep Business Reentry Separate From the Household Return", body: "NOLA Ready says businesses return before residents after a mandatory evacuation so essential services can restart. Its early business-reentry process requires annual registration through the city's One Stop App, an assigned tier and approval; applying does not itself produce a valid placard. A worker's early-access instruction does not establish that the rest of a household or hotel guests may return. Keep the business authorization, current public-return announcement and actual route controls as three separate checks. Before restarting a household trip, confirm who the announcement covers and whether the home or accommodation can receive you. This planning description grants no access." },
       {
         heading: "Levees, Surge, and Low Elevation",
         body:
@@ -430,6 +433,7 @@ export const hurricaneCities: HurricaneCity[] = [
       "New Orleans power outage hurricane"
     ],
     faqs: [
+      { question: "Does a New Orleans business reentry placard let my household return?", answer: "Do not use a business-access assignment as general public return permission. NOLA Ready separates early business reentry from residents' return and requires annual business registration and approval. Check the current instruction for the people traveling, actual road access and destination readiness separately." },
       {
         question: "When should New Orleans residents evacuate?",
         answer:
@@ -447,6 +451,7 @@ export const hurricaneCities: HurricaneCity[] = [
       }
     ],
     officialResources: [
+      { name: "NOLA Ready return and business reentry", description: "Annual business registration and approved early-access tiers; read public return announcements separately.", url: "https://ready.nola.gov/plan/hurricane/#return" },
       { name: "NOLA Ready city-assisted evacuation plan", description: "Read the CAE section, assistance and transport planning; confirm activation and pickup instructions in current city announcements.", url: "https://ready.nola.gov/plan/hurricane/#cae" },
       { name: "NOLA Ready flooding guidance and Streetwise", description: "Official flooding instructions with the city's Streetwise incident-map link and reporting guidance.", url: "https://ready.nola.gov/plan/flooding/" },
       {
@@ -771,8 +776,8 @@ export const hurricaneCities: HurricaneCity[] = [
   },
   {
     slug: "jacksonville",
-    dateModified: "2026-10-27",
-    sourceCheck: { date: "2026-10-27", scope: "JaxReady evacuation-zone lookup entry, JTA evacuation transport and special-medical-needs registration guidance. No address result, current order, bridge status, active shuttle or shelter availability verified." },
+    dateModified: "2026-12-01",
+    sourceCheck: { date: "2026-12-01", scope: "December 1: read JaxReady JTA Evacuation Information HTML for the two public-shelter transport methods, announced cutoff and special-needs annual preregistration; no visible revision date. No current shuttle, pickup point, service time, address, shelter or ride tested. October 27 medical-registration detail and zone-lookup review retained; not freshly checked." },
     name: "Jacksonville",
     stateCode: "FL",
     stateName: "Florida",
@@ -790,7 +795,7 @@ export const hurricaneCities: HurricaneCity[] = [
       },
       {
         heading: "Check JTA Shelter Transport and Its Cutoff",
-        body: "JaxReady's JTA evacuation plan describes free transportation to open public shelters during an evacuation order, not a general-purpose ride to a hotel or another city. Read current announcements for open shelters, service activation and the announced cutoff before using a bus marked Evacuation Shuttle. A normal route listing does not prove evacuation service is running. Write down your route or pickup method, the current cutoff, essential supplies and what to do if the first option fails. Confirm accessibility and caregiver needs separately; do not wait at a stop after service ends expecting an automatic pickup."
+        body: "JaxReady's JTA evacuation plan describes free transportation to open public shelters during an evacuation order, not a general-purpose ride to a hotel or another city. The standing page describes two ways to board: an Evacuation Shuttle on a regular JTA route before the announced cutoff, or one of its four designated public pickup locations. A designated pickup location is a boarding point, not proof that the building is your receiving shelter. Reopen the official JTA page and current announcements to confirm the selected method, activation, destination and cutoff before leaving. A normal route listing does not prove evacuation service is running. Write down your route or pickup method, the current cutoff, essential supplies and what to do if the first option fails. Confirm accessibility and caregiver needs separately; do not wait at a stop after service ends expecting an automatic pickup."
       },
       {
         heading: "Renew Special Medical Needs Registration Each Year",
@@ -830,6 +835,7 @@ export const hurricaneCities: HurricaneCity[] = [
       "Jacksonville hurricane alerts"
     ],
     faqs: [
+      { question: "Is a designated JTA evacuation pickup point my shelter?", answer: "Not necessarily. JaxReady lists pickup points as a way to board transport to open public shelters. Check the current operating instruction, receiving destination and announced cutoff. Special-needs evacuation requires city preregistration, which the page says does not carry over from year to year; a regular shuttle listing does not replace that process." },
       {
         question: "Can Jacksonville flood from the St. Johns River during a hurricane?",
         answer:
@@ -1073,8 +1079,8 @@ export const hurricaneCities: HurricaneCity[] = [
   },
   {
     slug: "charleston",
-    dateModified: "2026-11-06",
-    sourceCheck: { date: "2026-11-06", scope: "Read Charleston County's hurricane page, its linked Evacuation Areas PDF (including the A/B/C legend and zone-change notice), and SCEMD's address-lookup instructions. The PDF has no visible publication date; access date is not a map edition. No address result, current order, bridge status, shelter or transport service was verified." },
+    dateModified: "2026-12-01",
+    sourceCheck: { date: "2026-12-01", scope: "December 1: read Charleston County hurricane HTML, opened its Shelters tab and checked Hurricane Facts return guidance. Checked inland power-loss warning, packing and pet-friendly/service-animal distinctions; no visible revision date. Did not open the linked active-shelter page or test a current opening, address, order, transport or return permission. November 6 PDF/SCEMD map review retained, not repeated; retained hazard background not reverified." },
     name: "Charleston",
     stateCode: "SC",
     stateName: "South Carolina",
@@ -1102,6 +1108,7 @@ export const hurricaneCities: HurricaneCity[] = [
         heading: "Match the Current Order, Not the Map Color Alone",
         body: "After finding the official zone, read the current event's order for named zones, effective time, any housing-specific instructions and return restrictions. A red A on the standing map is not a red warning polygon or a command to drive immediately. Keep road and bridge restrictions in another record from the relevant authority; do not infer an open I-26 route or causeway from the evacuation-zone map. If a result is near a boundary or the address marker is wrong, ask the responsible local agency to resolve it."
       },
+      { heading: "Check the Receiving Shelter, Power and Animal Arrangements", body: "Charleston County's Shelters tab warns that inland shelters and motels may also lose electricity. Moving inland therefore does not by itself resolve a powered-equipment need: confirm the actual receiving arrangement with the operator and care provider. The county asks travelers to bring identification, medical information, prescriptions, equipment and supplies. It distinguishes pet-friendly shelters from general public shelters, where its guidance excepts service animals; for pets it lists a carrier, medical/vaccination records, food, water and medication. Use current opening announcements to choose a site. The standing tab is a preparation list, not confirmation of an open bed, power supply or ride." },
       {
         heading: "Lowcountry Surge and Tide",
         body:
@@ -1132,6 +1139,7 @@ export const hurricaneCities: HurricaneCity[] = [
       "Charleston tidal flooding"
     ],
     faqs: [
+      { question: "Does an inland Charleston shelter guarantee electricity for medical equipment?", answer: "No power guarantee follows from being inland. The county explicitly warns that inland shelters and motels may lose electricity. Confirm the actual facility's capabilities and your care plan before travel. Afterward, the county says to return only when authorities advise it is safe; a cleared forecast alone does not authorize the return trip." },
       {
         question: "Why does Charleston flood during tropical systems?",
         answer:
@@ -1435,8 +1443,8 @@ export const hurricaneCities: HurricaneCity[] = [
   },
   {
     slug: "mobile",
-    dateModified: "2026-11-11",
-    sourceCheck: { date: "2026-11-11", scope: "Read Alabama EMA's County Contacts row for Mobile and the current Mobile County EMA homepage, Evacuation Routes and Shelters HTML. The former mcema.net returned an error page. No visible article revision dates. Checked the Zone 1 lookup entry, 211 assistance contact and as-needed shelter process; linked maps were not reviewed. No address, current order, transport, shelter opening or individual care was verified; retained hazard background was not reverified." },
+    dateModified: "2026-12-01",
+    sourceCheck: { date: "2026-12-01", scope: "December 1: read Mobile County EMA Shelters HTML, displaying Last updated 11/24/2026 @ 0900 hrs. CT. Checked separate emergency/safer-place/temporary-relief/year-round categories, per-listing hours and entry requirements, transport announcements, possible separate pet location and 211/911 roles. Observed no-additional-locations banner only as a dated website statement, not independent live status. November 11 zone/directory review retained; no current opening, ride, address, order, admission or care arrangement verified." },
     name: "Mobile",
     stateCode: "AL",
     stateName: "Alabama",
@@ -1454,7 +1462,7 @@ export const hurricaneCities: HurricaneCity[] = [
       },
       {
         heading: "A Shelter Page Requires an Opening Check",
-        body: "Mobile County's Shelters page says temporary emergency shelters are coordinated as needed and that additional openings will be listed there. The evacuation page also directs people to ask local officials about available shelter spaces. A school name, last year's location or a bookmarked shelter page is not an accepted destination. Ask about the actual opening, intake instructions, accessibility, caregiver, equipment and animal arrangements with the responsible operator. Keep essential receiving questions beside the journey plan so a driver does not arrive with needs the chosen facility cannot meet."
+        body: "Mobile County's shelter page, marked updated November 24, 2026 at 09:00 CT, now separates emergency shelters, safer places, temporary relief centers and year-round community shelters. These labels do not establish the same service or admission. The county says event listings will include phone, hours, who may use the site and entry requirements, with transportation options posted when sites open. Copy those details for the selected facility and confirm accessibility, caregiver and equipment needs with the operator. Its pet guidance says animals may be cared for at a separate location; do not assume the household and pet will share a room. Recheck the live county page before travel rather than treating this dated description as today's operating status."
       },
       {
         heading: "Turn a 211 Referral Into a Confirmed Journey",
@@ -1494,6 +1502,7 @@ export const hurricaneCities: HurricaneCity[] = [
       "Mobile hurricane power outage"
     ],
     faqs: [
+      { question: "Are Mobile's year-round shelters and emergency relief centers interchangeable?", answer: "No. The county lists different facility types with their own purpose and entry requirements. Check the selected listing's hours, who may use it, transport and pet arrangements. A year-round community listing does not prove an emergency shelter or overnight place has opened for your household. Call 211 for local resource information; use 911 for a life-threatening emergency." },
       {
         question: "Why is Mobile Bay storm surge important?",
         answer:
@@ -1519,7 +1528,7 @@ export const hurricaneCities: HurricaneCity[] = [
         url: "https://www.mobilecountyema.gov/"
       },
       { name: "Mobile County Evacuation Routes", description: "County zone-lookup entry, 211 transport information and local journey planning; check actual orders and controls separately.", url: "https://mobilecountyema.gov/evacuation-routes/" },
-      { name: "Mobile County Shelters", description: "County's as-needed shelter opening information and 211 contact. A planning page alone does not confirm a receiving place.", url: "https://mobilecountyema.gov/shelters/" },
+      { name: "Mobile County Shelters", description: "Separate facility categories, event hours and admission, transport and pet arrangements. Recheck current listings; 211 connects local resources.", url: "https://mobilecountyema.gov/shelters/" },
       { name: "Alabama EMA County Contacts", description: "Find the responsible county office; Mobile and Baldwin have separate directory entries.", url: "https://ema.alabama.gov/contact/county-contacts/" },
       {
         name: "NWS Mobile/Pensacola",
@@ -2112,8 +2121,8 @@ export const hurricaneCities: HurricaneCity[] = [
   },
   {
     slug: "pensacola",
-    dateModified: "2026-11-11",
-    sourceCheck: { date: "2026-11-11", scope: "Read Escambia County's BeReady, Evacuation Shelter List and Pets & Special Needs HTML. Checked event-specific shelter opening and dogs/cats planning wording only. No visible article revision dates. Templates contain old-event banner text and unrelated disability/farm sections; these were not adopted as current orders or specialist guidance. No address, order, bridge, open shelter, pet admission, pickup or clinical placement was verified; retained hazard background was not reverified." },
+    dateModified: "2026-12-01",
+    sourceCheck: { date: "2026-12-01", scope: "December 1: read Escambia Special Needs Shelter HTML for annual registry expiry, no automatic services/reserved spaces, arrival screening, requested ECAT round-trip assistance and care-provider preparation. No visible revision date. Old-event template banner not adopted as a present emergency. No form, eligibility decision, transport, opening, care placement, bridge or return permission tested. November 11 shelter-list/pet and hazard review retained, not repeated." },
     name: "Pensacola",
     stateCode: "FL",
     stateName: "Florida",
@@ -2125,6 +2134,7 @@ export const hurricaneCities: HurricaneCity[] = [
     overview:
       "Pensacola hurricane risk comes from Gulf surge, Escambia Bay and Pensacola Bay water levels, barrier-island exposure, bridge constraints, tornado-producing bands, and outages across the western Panhandle. Storms moving toward the central Gulf can shift local impacts quickly, so households should rely on official county, state, and NWS guidance instead of waiting for the forecast cone to feel certain.",
     localHazards: [
+      { heading: "Renew the Registry and Request the Assistance You Need", body: "Escambia's Special Needs Shelter page says registrations expire after one year and must be updated on the anniversary. It explicitly says the registry is for planning only: it does not initiate automatic services, reserve a space or replace medical screening on arrival. Discuss suitable sheltering with your physician or caregiver, then use the county-linked registry. Its transport FAQ describes possible round-trip ECAT help from home to the shelter only upon request, including a separate accessibility question. Keep that request and the operator's reply alongside the receiving plan; a registration anniversary reminder is not a pickup instruction. Before returning home, confirm equipment supplies with your provider as the county advises." },
       {
         heading: "Verify the Opening Before Traveling to a Listed Shelter",
         body: "Escambia County's Evacuation Shelter List says openings vary with each emergency and explicitly tells residents not to go until they have verified a site is open. Keep the facility name, actual announcement time, intake instructions and receiving contact together. A saved Bay Center or special-needs location is a planning lead, not an operating status. During a threat, use the county's current announcement and contact the responsible operator about access and household needs. A map marker, social post from a previous event or the storm's distance from Pensacola does not complete that opening check."
@@ -2171,6 +2181,7 @@ export const hurricaneCities: HurricaneCity[] = [
       "Pensacola Bay hurricane flooding"
     ],
     faqs: [
+      { question: "Does Escambia special-needs registration reserve a space or automatically send transport?", answer: "No. The county says the registry neither starts automatic services nor saves shelter spaces, and registrations expire after one year. Assistance must be requested when needed under local evacuation instructions. Its ECAT transport description is conditional and upon request; confirm the actual journey and medical placement separately." },
       {
         question: "Is Pensacola vulnerable to both Gulf and bay flooding?",
         answer:
@@ -2190,6 +2201,7 @@ export const hurricaneCities: HurricaneCity[] = [
       { question: "Does pet-friendly mean a Pensacola shelter can provide medical care?", answer: "No. Animal admission and clinical capability are different questions. Confirm the actual opened facility and its arrangements with the responsible operator and care team; a dog-and-cat option is not confirmation of every species, care need or journey." }
     ],
     officialResources: [
+      { name: "Escambia Special Needs Shelter and Registry", description: "Annual renewal, no automatic service or reserved space, care screening and requested transport; use the county-linked application.", url: "https://myescambia.com/our-services/public-safety/beready/hurricane-shelters/special-needs-shelter" },
       {
         name: "Escambia County Evacuation Shelter List",
         description: "County's explicit instruction to verify openings before traveling, plus planning items. Listed facilities are not proof of today's operation or admission.",
