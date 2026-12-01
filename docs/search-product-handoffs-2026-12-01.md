@@ -57,3 +57,11 @@ Astro check: 244 files, 0 errors, 0 warnings, 4 hints. Build passed after granti
 Next priorities: (1) verify actual US search presentation and homepage/live intent for broad hurricane queries before changing their titles; (2) verify Arthur event/year intent against primary records; (3) review season/radar/disturbances declines in Bing by matching queries and rank; (4) evaluate this batch after 14–28 complete days using matched page/query, US/device and position bands. Compare seasonal demand separately. Do not claim guaranteed thumbnails, CTR increases or AdSense approval.
 
 Responsive local acceptance: all five edited guides checked at actual 1440×900 and 390×844 viewports; no horizontal overflow. Images completed on mobile; initial desktop offscreen Joaquin details were pending lazy loading, then all five Joaquin images were confirmed loaded with nonzero natural dimensions. Inspected desktop two-column details and mobile stacked captions visually. No new image-material gaps were introduced or claimed resolved by this batch.
+
+## Production receipt
+
+Application commit 37a8756b8c0044bee1a35666d3f650d1efa35b78 pushed to origin/main after a fresh fetch showed 1 local commit and 0 remote-only commits. A second fetch before deployment confirmed exact equality (0/0).
+
+Deployment 48e3fcb4-e077-4e96-a294-d11e7b39c8ba, created 2026-12-01T09:22:26.389777Z (17:22 China time), independently retrieved from Cloudflare deployments list. Message identifies Git 37a8756; Worker e26e35d7-5d1d-4305-be8a-b20fc5c16b10 serves 100%.
+
+All five canonical production pages visibly show new sections and December 1 revision metadata. Desktop checks at 1440×900 found no horizontal overflow; production path guide additionally checked at 390×844 without overflow. Screenshots saved locally to /tmp/hurricane-search-2026-12-01/desktop.jpg and mobile.jpg (temporary evidence, not committed). Full production image acceptance passed: 29 representative pages, 46 blog layouts, 23 image resources, 404/preview restrictions. Final npm run build passed after the last copy edit. No CTR outcome is inferred from successful deployment.
