@@ -130,19 +130,44 @@ export const topicPages: TopicPage[] = [
     title: "Hurricane Landfall Timing: Read Three Different Clocks",
     shortTitle: "Landfall Forecast",
     description: "Read a historical Ian advisory to separate center landfall, hazardous wind arrival and local departure instructions, with a question and checked answer.",
-    sourceCheck: "Checked November 6, 2026: Ian advisory 32 (September 30, 2022, 1500 UTC) and NHC's wind-arrival product definitions. Historical forecast text, not final landfall verification. No local departure deadline, current warning or address-specific wind arrival was checked.",
-    sources: [{ href: "https://www.nhc.noaa.gov/archive/2022/al09/al092022.public.032.shtml", label: "NHC: Ian public advisory 32, September 30, 2022" }, { href: "https://www.nhc.noaa.gov/aboutnhcgraphics.shtml#TOA", label: "NHC: earliest reasonable and most likely wind-arrival times" }],
+    sourceCheck: "Checked November 6, 2026: Ian advisory 32 (September 30, 2022, 1500 UTC) and NHC's wind-arrival product definitions. Historical forecast text, not final landfall verification. No local departure deadline, current warning or address-specific wind arrival was checked. December 1, 2026: NHC product definitions and active-cyclone navigation checked for the current-product handoff. This does not refresh the historical exercise or certify current local conditions.",
+    sources: [{href: "https://www.nhc.noaa.gov/cyclones/", label: "NHC: current cyclone list and storm-specific products"}, { href: "https://www.nhc.noaa.gov/archive/2022/al09/al092022.public.032.shtml", label: "NHC: Ian public advisory 32, September 30, 2022" }, { href: "https://www.nhc.noaa.gov/aboutnhcgraphics.shtml#TOA", label: "NHC: earliest reasonable and most likely wind-arrival times" }],
     eyebrow: "Forecast interpretation",
     intro: "A center reaching the coast, hazardous winds reaching a location and a local instruction to leave are three different clocks. The historical Ian example below shows why 'landfall later today' did not mean people could wait for the center. Read the original bulletin's timing words and hazard sections before combining them into a household plan.",
     primaryAction: { label: "Check current NHC storms", href: "/hurricane-tracker/live/" },
     secondaryAction: { label: "Read the hurricane path guide", href: "/hurricane-tracker/path/" },
     intent: "hurricane landfall forecast, where will the hurricane make landfall, hurricane arrival time",
     steps: [
-      { title: "Check the Latest Advisory", body: "Start with the advisory time, current position, movement, intensity, and official forecast track. Older screenshots can be misleading after a forecast changes.", href: "/hurricane-tracker/live/", label: "Open live tracker" },
-      { title: "Read the Uncertainty", body: "Use the full cone and forecast discussion instead of treating the center line or one model as an exact landfall location.", href: "/blog/how-to-read-the-hurricane-cone-of-uncertainty/", label: "Understand the cone" },
-      { title: "Translate It Locally", body: "Check NWS alerts, evacuation zones, surge risk, rainfall, and county instructions for the location you care about.", href: "/alerts/", label: "Check local alerts" }
+      {
+        title: "Locate the Storm, Then Choose Arrival Time",
+        body: "Open NHC Active Tropical Cyclones and select the relevant basin and storm. In its products, choose Arrival Time of Tropical-Storm-Force Winds. Read Earliest Reasonable and Most Likely as different wind-onset products, not two predictions of center landfall.",
+        href: "https://www.nhc.noaa.gov/cyclones/",
+        label: "Find storm-specific NHC products"
+      },
+      {
+        title: "Keep Both Timing Values",
+        body: "For the location of interest, write down the displayed time zone, advisory or issue time, and the selected arrival product. The definitions below explain why Most Likely is not a safe deadline to begin work.",
+        href: "https://www.nhc.noaa.gov/aboutnhcgraphics.shtml#TOA",
+        label: "Read NHC wind-arrival definitions"
+      },
+      {
+        title: "Apply the Local Instruction Separately",
+        body: "Record the local order's area, action and deadline. Earlier surge, rainfall or route restrictions can determine what must happen before either wind-arrival value.",
+        href: "/alerts/",
+        label: "Check local alerts"
+      }
     ],
     sections: [
+      {
+        eyebrow: "Read the legend",
+        title: "No Arrival Contour at Your Location Is Not a Safety Clearance",
+        body: "Before reading a time, verify that the map is for the right storm, period and location and that the legend covers the area you selected. If the product does not supply a time for that location, keep the answer unresolved rather than borrowing the nearest city's contour or calculating it from center motion. Read the wind probabilities and official local forecast next. Rain, flooding and travel restrictions can matter even where the wind-arrival map does not answer the question.",
+        bullets: [
+          "A cropped screenshot may omit the product name, time zone or valid period; reopen the complete official graphic.",
+          "Keep an unprovided value as unprovided; do not invent a precise onset time.",
+          "Local orders and immediate shelter warnings still require their own action."
+        ]
+      },
       { eyebrow: "Historical example: Ian 2022", title: "Before Landfall, Some Conditions Were Already Occurring", body: "Ian advisory 32, AL092022, was issued at 11:00 AM EDT / 1500 UTC on September 30, 2022. It placed the center about 60 miles east-southeast of Charleston and forecast the center to reach the South Carolina coast that day. Its WIND section separately said tropical storm conditions were occurring in parts of the warning areas along Georgia and the Carolinas, with hurricane conditions expected soon in the hurricane warning area. Preserve the distinction between that operational forecast and a later report of what actually happened.", bullets: ["Issue time: September 30, 2022, 1500 UTC; this is not the landfall time", "Center forecast: reach the South Carolina coast today; no exact crossing minute is given", "Hazard timing: tropical storm conditions already occurring in parts of the specified warning areas", "Local evacuation or route instruction: not supplied for a household by this bulletin"] },
       { eyebrow: "Reading task", title: "Does 'Later Today' Give You Time To Wait?", body: "Question: can a reader turn the center's forecast landfall later that day into permission to finish outdoor work or start evacuating just before landfall? Answer: no. The same bulletin describes conditions already occurring away from the center. It does not give a safe work window, an address-specific arrival time or a household departure deadline. Copy the hazard area and timing language, then obtain the local instruction for the actual location.", bullets: ["Do not divide the center's distance by its present speed to manufacture a safe departure time", "Do not interpret a radius as uniform weather at every location inside it", "Record issuer, issue time, location, hazard timing, local instruction and the next update separately"] },
       { eyebrow: "Product definitions", title: "Earliest Reasonable Is Not the Same as Most Likely", body: "NHC's earliest reasonable wind-arrival graphic marks a time before which the chance of sustained tropical-storm-force winds beginning is no more than 10%. Its most likely graphic marks a time before or after which onset is equally likely. These refer to wind onset, not the center crossing the coast, and neither guarantees a period free of rain, surge, road closures or other hazards. Earlier local orders and other hazards can control the decision.", bullets: ["Check the selected product, storm, advisory, location and displayed time zone", "Keep the earliest reasonable and most likely values in separate fields", "A most likely arrival time is not a deadline to begin preparation", "The historical advisory above does not supply a specific arrival-graphic value for your address"] },
@@ -169,19 +194,44 @@ export const topicPages: TopicPage[] = [
     title: "Tropical Storm vs Hurricane: Winds & Flood Risk",
     shortTitle: "Tropical Storm vs Hurricane",
     description: "Tropical storm: 39–73 mph. Hurricane: 74 mph or more. Compare sustained winds, flooding and warnings, with a dated NHC example showing why the labels differ.",
-    sourceCheck: "NWS wind thresholds and wind/surge warning definitions rechecked November 24, 2026; its older outlook-period wording was not used. Historical examples checked November 6, 2026: Ian public advisory 28 (September 29, 2022, 1500 UTC) and 32 (September 30, 1500 UTC). The exercise compares operational classifications, forecast wording and warning fields; it is not a best-track intensity comparison or current alert check.",
-    sources: [{ href: "https://www.weather.gov/safety/hurricane-ww", label: "NWS: sustained-wind thresholds and separate wind/water warning definitions" }, { href: "https://www.nhc.noaa.gov/archive/2022/al09/al092022.public.028.shtml", label: "NHC: Tropical Storm Ian advisory 28, September 29, 2022" }, { href: "https://www.nhc.noaa.gov/archive/2022/al09/al092022.public.032.shtml", label: "NHC: Hurricane Ian advisory 32, September 30, 2022" }],
+    sourceCheck: "NWS wind thresholds and wind/surge warning definitions rechecked November 24, 2026; its older outlook-period wording was not used. Historical examples checked November 6, 2026: Ian public advisory 28 (September 29, 2022, 1500 UTC) and 32 (September 30, 1500 UTC). The exercise compares operational classifications, forecast wording and warning fields; it is not a best-track intensity comparison or current alert check. December 1, 2026: NHC product definitions and active-cyclone navigation checked for the current-product handoff. This does not refresh the historical exercise or certify current local conditions.",
+    sources: [{href: "https://www.nhc.noaa.gov/aboutnhcprod.shtml", label: "NHC: Public Advisory and Tropical Cyclone Update definitions"}, { href: "https://www.weather.gov/safety/hurricane-ww", label: "NWS: sustained-wind thresholds and separate wind/water warning definitions" }, { href: "https://www.nhc.noaa.gov/archive/2022/al09/al092022.public.028.shtml", label: "NHC: Tropical Storm Ian advisory 28, September 29, 2022" }, { href: "https://www.nhc.noaa.gov/archive/2022/al09/al092022.public.032.shtml", label: "NHC: Hurricane Ian advisory 32, September 30, 2022" }],
     eyebrow: "Storm classification guide",
     intro: "A tropical storm has maximum sustained winds of 39 to 73 mph, while a hurricane has sustained winds of at least 74 mph. The label describes wind intensity near the circulation, not the full danger: either can cause life-threatening flooding, surge, tornadoes, and outages.",
     primaryAction: { label: "Check current storm classifications", href: "/hurricane-tracker/live/" },
     secondaryAction: { label: "Check active warnings", href: "/alerts/" },
     intent: "tropical storm vs hurricane, difference between hurricane and tropical storm, tropical storm wind speed",
     steps: [
-      { title: "Identify the Classification", body: "Check the latest NHC advisory for the official wind-based classification and advisory time.", href: "/hurricane-tracker/live/", label: "Check current storms" },
-      { title: "Look Beyond the Label", body: "Compare surge, rainfall, tornado, flood, and wind alerts because category alone does not measure every hazard.", href: "/alerts/", label: "Review alerts" },
-      { title: "Match the Local Action", body: "Use state and city trackers plus local emergency management guidance to decide what preparation is needed.", href: "/tracker/", label: "Choose a location" }
+      {
+        title: "Read the Current Public Advisory",
+        body: "Open NHC Active Tropical Cyclones, select the basin and system, then choose Public Advisory. Record the heading, issue time and MAXIMUM SUSTAINED WINDS. A forecast wind later in the bulletin answers a future question.",
+        href: "https://www.nhc.noaa.gov/cyclones/",
+        label: "Find the NHC Public Advisory"
+      },
+      {
+        title: "Compare the Hazard and Warning Fields",
+        body: "Read WATCHES AND WARNINGS separately from the current wind summary, then read HAZARDS AFFECTING LAND. A hurricane warning can concern expected conditions even when the current system is a tropical storm.",
+        href: "https://www.nhc.noaa.gov/aboutnhcprod.shtml",
+        label: "Read NHC advisory-field definitions"
+      },
+      {
+        title: "Match the Local Action",
+        body: "Use the warning's actual affected area and your local emergency-management instruction. A change of wind classification does not by itself cancel a flood warning or evacuation order.",
+        href: "/alerts/",
+        label: "Check local warnings"
+      }
     ],
     sections: [
+      {
+        eyebrow: "Between scheduled advisories",
+        title: "What If a New Update Changes the Classification?",
+        body: "NHC can issue a Tropical Cyclone Update between regularly scheduled public advisories, including to report an upgrade, downgrade or landfall. If two screenshots disagree, compare their product names and full issue times on the official storm page. Retain the newer statement's scope; an intensity update is not automatically a complete new warning list. Check the current advisory and local warnings as well.",
+        bullets: [
+          "Save the storm name, year and identifier so repeated names do not mix different events.",
+          "Record whether the source is a Public Advisory or a Tropical Cyclone Update.",
+          "Do not decide freshness from the advisory number alone or treat a classification change as an all-clear."
+        ]
+      },
       { eyebrow: "Compare the labels", title: "Tropical Storm vs Hurricane: The Wind-Speed Difference", body: "A tropical storm has maximum sustained winds of 39–73 mph; a hurricane begins at 74 mph. Read the current sustained-wind field in the official advisory, not a peak gust, a future forecast row or a warning headline. Both labels describe tropical cyclones.", bullets: ["Tropical storm: sustained winds 39–73 mph; it does not receive a Saffir-Simpson hurricane category", "Hurricane: sustained winds at least 74 mph; Categories 1–5 describe its wind intensity", "Tropical depression: below tropical-storm strength, with sustained winds below 39 mph", "A cyclone's classification is different from the conditions forecast in a watch or warning area"] },
       { eyebrow: "Compare the hazards", title: "Does a Tropical Storm Mean Less Flood Risk?", body: "No. The wind label alone cannot rank rainfall flooding or coastal inundation. Storm size, forward speed, terrain, tides and vulnerability also matter. A weaker-wind, slow-moving system can still produce dangerous water impacts; tornadoes and outages need separate planning. Check the rainfall, river and surge products for the place and time you need instead of waiting for a hurricane label.", bullets: ["For current intensity: read the NHC classification, sustained wind and issue time", "For coastal water: read surge products and local evacuation-zone instructions", "For inland water: read NWS flood warnings and the relevant river forecast", "For action: follow the actual local order or immediate shelter instruction, even if the storm's wind label has changed"] },
       { eyebrow: "Historical example: Ian 2022", title: "A Tropical Storm Bulletin With a Hurricane Warning", body: "At 11:00 AM EDT / 1500 UTC on September 29, 2022, public advisory 28 was headed Tropical Storm Ian and listed maximum sustained winds of 70 mph. It also issued a hurricane warning from the Savannah River to Little River Inlet and forecast Ian to become a hurricane again that evening. The current classification and the expected conditions in a warning area were different fields, not a contradiction.", bullets: ["Current operational classification at issuance: tropical storm", "Current maximum sustained wind: 70 mph; the bulletin says higher gusts", "Forecast change: expected to become a hurricane again that evening", "Hurricane warning area: Savannah River to Little River Inlet, as printed in that historical bulletin"] },
@@ -319,17 +369,42 @@ export const topicPages: TopicPage[] = [
     primaryAction: { label: "Open live hurricane map", href: "/hurricane-tracker/live/" },
     secondaryAction: { label: "Check current disturbances", href: "/hurricane-tracker/tropical-disturbances/" },
     intent: "Gulf hurricane tracker, hurricane in Gulf right now, tropical storm Gulf",
-    sourceCheck: "Checked November 10, 2026: Ian public advisory 22, issued September 28, 2022 at 500 AM EDT / 0900 UTC. Reviewed center position, maximum wind, warning geography and surge forecast wording. This is a historical operational bulletin, not today's Gulf status or final landfall analysis. Current status remains in the live feed and official NHC products.",
-    sources: [
+    sourceCheck: "Checked November 10, 2026: Ian public advisory 22, issued September 28, 2022 at 500 AM EDT / 0900 UTC. Reviewed center position, maximum wind, warning geography and surge forecast wording. This is a historical operational bulletin, not today's Gulf status or final landfall analysis. Current status remains in the live feed and official NHC products. December 1, 2026: NHC product definitions and active-cyclone navigation checked for the current-product handoff. This does not refresh the historical exercise or certify current local conditions.",
+    sources: [{href: "https://www.nhc.noaa.gov/aboutnhcgraphics.shtml", label: "NHC: seven-day outlook symbols, formation areas and text/graphic timing"},
       { href: "https://www.nhc.noaa.gov/archive/2022/al09/al092022.public.022.shtml", label: "NHC: Historical Ian advisory 22, September 28, 2022" },
       { href: "https://www.nhc.noaa.gov/", label: "NHC: Current systems and tropical weather outlooks" }
     ],
     steps: [
-      { title: "Separate Active Cyclones From Development Areas", body: "Check the current cyclone list for named systems and the separate Atlantic outlook for development areas. Read each area's location; an Atlantic probability is not automatically a Gulf probability.", href: "/hurricane-tracker/tropical-disturbances/", label: "Check development areas" },
-      { title: "Compare Track and Radar", body: "Use the official forecast path for broad timing, then compare radar and satellite for rain bands and local weather changes.", href: "/radar/", label: "Open radar" },
-      { title: "Move to Local Gulf Alerts", body: "Open Louisiana for surge and evacuation context, Mississippi for Gulfport and Biloxi flooding, or Texas for Houston, Galveston, and Corpus Christi alerts.", href: "/tracker/louisiana/", label: "Check Louisiana alerts" }
+      {
+        title: "Open the Atlantic Formation Outlook",
+        body: "Use NHC's full Atlantic outlook to read each development area's text, present location, potential formation area and forecast period. A shaded area is a possible formation region, not a cone or landfall forecast.",
+        href: "https://www.nhc.noaa.gov/gtwo.php?basin=atlc&fdays=7",
+        label: "Open the official Atlantic outlook"
+      },
+      {
+        title: "For an Existing Cyclone, Open Its Advisory",
+        body: "Use NHC Active Tropical Cyclones and select the Atlantic system. Read the current advisory, cone and hazard products instead of continuing to treat a formation percentage as the main forecast.",
+        href: "https://www.nhc.noaa.gov/cyclones/",
+        label: "Open current NHC cyclone products"
+      },
+      {
+        title: "Move to the Relevant Gulf Coast State",
+        body: "Choose the state where you need a decision, then check local warnings and county or parish instructions. Use Louisiana for surge and evacuation context; the state links below also cover Texas, Mississippi, Alabama and Florida.",
+        href: "/tracker/louisiana/",
+        label: "Check Louisiana and parish resources"
+      }
     ],
     sections: [
+      {
+        eyebrow: "Outlook reading",
+        title: "The X and Shaded Area Answer Different Location Questions",
+        body: "In NHC's seven-day outlook, an X marks an existing disturbance; the shaded region describes where formation could occur during the stated period. An arrow can connect them if that potential formation area does not include the disturbance's present location. An area without an X or a connecting arrow can describe a disturbance that does not yet exist. Read the accompanying text before deciding whether a region concerns the Gulf.",
+        bullets: [
+          "Present position: look for the X and the text's location description.",
+          "Potential formation: read the shaded region and seven-day probability; do not label it a projected cyclone path.",
+          "Graphic and text can update a few minutes apart; compare their issue times before sharing a screenshot."
+        ]
+      },
       { eyebrow: "Gulf questions", title: "Is There a Hurricane in the Gulf Right Now?", body: "Read the current Gulf check above and verify its timestamp against the NHC. The Atlantic outlook also covers the Caribbean and open Atlantic: a development percentage shown there does not automatically refer to the Gulf. Check the named area's location before interpreting its probability.", bullets: ["Active NHC hurricane and tropical-storm status", "Forecast path and advisory time", "Location of each Atlantic outlook development area", "Florida, Texas, Louisiana, Mississippi, and Alabama alerts"] },
       {
         eyebrow: "Historical Gulf example",
@@ -711,8 +786,8 @@ export const topicPages: TopicPage[] = [
     eyebrow: "Forecast-position reading guide",
     intro:
       "Read a hurricane path as a set of dated predictions. First identify the storm and bulletin; then separate the initial position from each future position and its valid time. Work through the actual Irma forecast below to make a position record. Use the current NHC track and local hazard products for a present threat.",
-    sourceCheck: "Checked November 6, 2026: Irma Discussion 26's forecast table and NHC's cone explanation. The exercise is historical; no current track, local arrival time or road was verified.",
-    sources: [
+    sourceCheck: "Checked November 6, 2026: Irma Discussion 26's forecast table and NHC's cone explanation. The exercise is historical; no current track, local arrival time or road was verified. December 1, 2026: NHC product definitions and active-cyclone navigation checked for the current-product handoff. This does not refresh the historical exercise or certify current local conditions.",
+    sources: [{href: "https://www.nhc.noaa.gov/aboutnhcgraphics.shtml", label: "NHC: forecast cone and wind-arrival graphics explained"},
       { href: "https://www.nhc.noaa.gov/archive/2017/al11/al112017.discus.026.shtml", label: "NHC Irma Discussion 26: original forecast-position table" },
       { href: "https://www.nhc.noaa.gov/aboutcone.shtml", label: "NHC: what the forecast cone represents" }
     ],
@@ -721,16 +796,16 @@ export const topicPages: TopicPage[] = [
     intent: "hurricane path tracker, hurricane storm path, track hurricane path",
     steps: [
       {
-        title: "Identify the Original Table",
-        body: "Open historical Irma Discussion 26, AL112017, issued September 5, 2017 at 1500 UTC. Find FORECAST POSITIONS AND MAX WINDS; keep the storm ID, year and issue time with the rows.",
-        href: "https://www.nhc.noaa.gov/archive/2017/al11/al112017.discus.026.shtml",
-        label: "Open Irma's original table"
+        title: "Choose a Current Track or the Historical Exercise",
+        body: "For today, open NHC Active Tropical Cyclones, select the basin and storm, then open its forecast cone and Forecast Discussion. For the worked example below, use Irma Discussion 26 from 2017. Keep those two purposes separate.",
+        href: "https://www.nhc.noaa.gov/cyclones/",
+        label: "Find a current NHC storm"
       },
       {
-        title: "Separate Initial and Future Positions",
-        body: "The INIT row is the initial estimate. The 24H row is a prediction valid 06/1200Z, not an observed landfall. Use the explicit valid-time column instead of adding the printed horizon to the public issue time.",
-        href: "/hurricane-tracker/why-hurricane-forecasts-change/",
-        label: "Compare forecasts at one valid time"
+        title: "Read the Original Historical Table",
+        body: "Open Irma Discussion 26 and find FORECAST POSITIONS AND MAX WINDS. The INIT row is an initial estimate; future rows are predictions for their printed valid UTC, not observed positions.",
+        href: "https://www.nhc.noaa.gov/archive/2017/al11/al112017.discus.026.shtml",
+        label: "Open Irma's original table"
       },
       {
         title: "Read the Local Instruction",
@@ -740,6 +815,16 @@ export const topicPages: TopicPage[] = [
       }
     ],
     sections: [
+      {
+        eyebrow: "Product selection",
+        title: "A Forecast Point Is Not a Wind-Arrival Time",
+        body: "The point on a forecast track tells you where the center is predicted to be at its valid time. To ask when sustained tropical-storm-force winds could begin at a place, select the separate Arrival Time of Tropical-Storm-Force Winds graphic for that storm. Record whether it is Earliest Reasonable or Most Likely and keep the graphic's time zone. Neither the point nor the arrival layer is a road-opening or evacuation instruction.",
+        bullets: [
+          "Position question: forecast cone and the discussion's position table.",
+          "Wind-onset question: the named arrival-time product and its location/time legend.",
+          "No cyclone listed: check the outlook for formation and local NWS alerts for hazards; do not substitute an archived track."
+        ]
+      },
       {
         eyebrow: "Historical example: Irma 2017",
         title: "Transcribe Three Rows Without Changing Their Meaning",
@@ -990,6 +1075,8 @@ export const topicPages: TopicPage[] = [
     shortTitle: "Spaghetti Models",
     description:
       "Practice reading a real historical Joaquin spaghetti plot: identify model codes, chart time, missing forecast hours, and the limits of model-track comparisons.",
+    sources: [{href: "https://www.nhc.noaa.gov/aboutnhcprod.shtml", label: "NHC: Forecast Discussion and Surface Wind Speed Probabilities definitions"}],
+    sourceCheck: "December 1, 2026: NHC product definitions and active-cyclone navigation checked for the current-product handoff. This does not refresh the historical exercise or certify current local conditions.",
     eyebrow: "Forecast model hub",
     intro:
       "Hurricane spaghetti models plot forecast tracks together to show where guidance agrees and differs. Read the storm, chart cycle, and complete model identifiers first; then match valid times before comparing positions. The historical Joaquin exercise below shows what a real chart supplies and what it leaves out. Use current NHC advisories and local alerts for today's decisions.",
@@ -998,25 +1085,35 @@ export const topicPages: TopicPage[] = [
     intent: "hurricane spaghetti models, GFS vs Euro hurricane model, hurricane model tracks",
     steps: [
       {
-        title: "Start With the Official Forecast",
-        body: "Use NHC advisories and the forecast cone as the official baseline before reacting to individual model lines or social screenshots.",
-        href: "/hurricane-tracker/live/",
-        label: "Open official tracker"
+        title: "Find the Official Forecast Discussion",
+        body: "Open NHC Active Tropical Cyclones, select the correct basin and storm, then choose Forecast Discussion. Read why the forecaster accepts or rejects the guidance before choosing a line from a spaghetti chart. If no cyclone is listed, this guide does not provide an active model forecast.",
+        href: "https://www.nhc.noaa.gov/cyclones/",
+        label: "Find the NHC storm and discussion"
       },
       {
-        title: "Compare Model Spread",
-        body: "Compare positions at the same valid time. A shared chart cycle does not prove all models have the same native initialization: interpolated guidance can start from older runs. Spread describes differing center-track scenarios, not calibrated city probabilities or the full extent of hazards.",
+        title: "Match the Chart and Forecast Times",
+        body: "Keep the chart cycle, full model codes, native initialization details and forecast valid time together. Use the Joaquin exercise on this page to see why a line without labeled forecast hours cannot supply an exact arrival time.",
         href: "/blog/how-to-read-hurricane-spaghetti-models/",
-        label: "Learn model spread"
+        label: "Read the model-chart guide"
       },
       {
-        title: "Move From Track to Location",
-        body: "After reviewing model guidance, check your state, city, evacuation zone, and active NWS alerts before making a household plan.",
-        href: "/hurricane-tracker/city/",
-        label: "Browse city trackers"
+        title: "Check the Local Hazard Product",
+        body: "Use wind probabilities for a wind-threshold question and local warnings for the affected area and action. A count of model lines near a city is not its landfall probability.",
+        href: "/alerts/",
+        label: "Check local warnings"
       }
     ],
     sections: [
+      {
+        eyebrow: "Choose the next product",
+        title: "Need a City Probability? Do Not Count the Lines",
+        body: "A plot with twenty tracks is not twenty equally likely outcomes. Some lines may be related models, different runs or interpolated guidance. For the probability of a sustained-wind threshold at a location, use the storm-specific NHC Wind Speed Probabilities product and retain its threshold and forecast period. The Forecast Discussion answers a different question: why the official track and intensity forecast were chosen.",
+        bullets: [
+          "Forecast Discussion: reasoning, model differences and stated confidence.",
+          "Wind Speed Probabilities: a stated wind threshold at a place over a stated period; not the probability of center landfall.",
+          "No active storm product: retain the historical chart as a reading exercise, without calling it current guidance."
+        ]
+      },
       {
         eyebrow: "Model basics",
         title: "Spaghetti Models Show Possibilities, Not Orders",
