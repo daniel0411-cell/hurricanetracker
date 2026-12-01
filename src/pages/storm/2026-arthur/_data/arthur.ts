@@ -129,27 +129,29 @@ export const arthur: StormArchive = {
       year: 2014,
       classification: "Category 2 Hurricane",
       summary:
-        "The 2014 Arthur was a Category 2 hurricane affecting the North Carolina Outer Banks. It is a separate storm from the 2026 Texas-coast system.",
+        "The 2014 Arthur made landfall over Shackleford Banks between Cape Lookout and Beaufort, North Carolina, at about 11:15 PM EDT July 3. The NHC update issued 15 minutes later listed 100 mph maximum sustained winds. These are the hurricane and Outer Banks landfall records, not the 2026 Texas-coast tropical storm.",
       stats: [
-        { label: "Peak winds", value: "100 mph (Category 2)" },
-        { label: "Min pressure", value: "973 mb" },
+        { label: "Landfall-update wind", value: "100 mph (Category 2)" },
+        { label: "Landfall-update pressure", value: "976 mb (operational estimate)" },
         { label: "Landfall", value: "Shackleford Banks, NC" },
         { label: "NHC identifier", value: "AL012014" }
       ],
       comparison:
-        "Compare the 2014 NHC report with the 2026 advisories rather than transferring wind, surge, or casualty figures between years."
+        "The update is dated July 3 in EDT but July 4 in UTC (0315 UTC landfall). Its Cape Lookout station reading of 77 mph sustained wind and 101 mph gust is a local observation, separate from the cyclone-wide 100 mph maximum sustained wind estimate."
     },
     {
       year: 2020,
       classification: "Tropical Storm",
       summary:
-        "The 2020 Arthur was a May tropical storm near the U.S. Southeast coast. Its offshore track is a different record from Arthur's 2026 Texas-coast advisory history.",
+        "The 2020 Arthur was a May tropical storm. Final Advisory 12, issued at 1500 UTC May 19, classified it as post-tropical about 400 miles east-northeast of Cape Hatteras. It still carried 60 mph maximum sustained winds; the bulletin warned that swells could cause dangerous surf and rip currents along the mid-Atlantic and Southeast coasts.",
       stats: [
         { label: "NHC identifier", value: "AL012020" },
-        { label: "Season", value: "2020 - separate historical storm" }
+        { label: "Final advisory", value: "May 19, 2020 · 1500 UTC · No. 12" },
+        { label: "Final status", value: "Post-tropical; 60 mph winds" },
+        { label: "Final position / pressure", value: "36.8N, 68.6W / 991 mb" }
       ],
       comparison:
-        "Use the 2020 NHC archive for that storm's observations; none of its measurements establish conditions or impacts in 2026."
+        "Post-tropical describes storm structure, not a wind-speed category or an all-clear. The final 2020 bulletin had stronger winds than the final 2026 bulletin (35 mph); this compares two end-of-advisory snapshots, not lifetime peak intensities or total impacts."
     }
   ],
   forecast: [

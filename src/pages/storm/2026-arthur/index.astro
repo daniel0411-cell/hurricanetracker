@@ -9,7 +9,7 @@ const s = arthur;
 const url = `${site.url}/storm/2026-${s.name.toLowerCase()}/`;
 const title = `Arthur 2026: Tropical Storm Track & NHC Archive`;
 const description = `Looking for Arthur? Read the 2026 tropical storm record, distinguish it from Hurricane Arthur 2014, and open NHC archives for each year.`;
-const lastModified = "2026-11-24T00:00:00.000Z";
+const lastModified = "2026-12-01T00:00:00.000Z";
 const datePublished = "2026-06-18T00:00:00.000Z";
 const jsonLd = graph(
   websiteSchema(),
@@ -67,6 +67,15 @@ const jsonLd = graph(
           </article>
         ))}
       </div>
+      <article class="panel source-reading">
+        <h3>Verify the year, time and measurement before comparing</h3>
+        <ol>
+          <li><strong>Choose a record:</strong> use AL012014 for the North Carolina hurricane, AL012020 for the May offshore storm, and AL012026 for the June Texas-coast storm.</li>
+          <li><strong>Read the bulletin timestamp:</strong> a local evening and the next UTC calendar day can refer to the same event. Advisory numbers restart for each storm; No. 12 in 2020 does not follow No. 8 in 2026.</li>
+          <li><strong>Match the measurement:</strong> compare maximum sustained wind with maximum sustained wind. A station gust, a landfall estimate and a lifetime best-track peak describe different things.</li>
+        </ol>
+        <p>Source check, December 1, 2026: <a href="https://www.nhc.noaa.gov/archive/2014/al01/al012014.update.07040328.shtml">2014 landfall update, issued 11:30 PM EDT July 3</a>; <a href="https://www.nhc.noaa.gov/archive/2020/al01/al012020.public.012.shtml">2020 final Advisory 12, May 19</a>; <a href="https://www.nhc.noaa.gov/archive/2026/al01/al012026.public.008.shtml">2026 final Advisory 8, June 18 UTC</a>. These dated operational bulletins support the snapshots above; they are not current forecasts or a replacement for final best-track analysis. The 2026 season-summary figures elsewhere on this page retain their separately stated October 23 source-check date.</p>
+      </article>
       <p class="storm-links"><a href="https://www.nhc.noaa.gov/archive/2014/ARTHUR.shtml">Read the 2014 NHC hurricane advisories</a><a href="https://www.nhc.noaa.gov/archive/2020/ARTHUR.shtml">Read the 2020 NHC tropical storm advisories</a><a href="#live-title">Continue to the 2026 Texas record</a></p>
     </div>
   </section>
@@ -181,6 +190,8 @@ const jsonLd = graph(
   .timeline li::before { content: ""; position: absolute; left: -9px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--ocean); border: 3px solid #fff; }
   .timeline-date { font-weight: 800; color: var(--navy); }
   .timeline-event { color: var(--ink); }
+  .source-reading { margin-top: 20px; }
+  .source-reading li + li { margin-top: 10px; }
   .historical-card .badge { margin-bottom: 10px; display: inline-block; }
   table { width: 100%; border-collapse: collapse; margin: 12px 0; }
   table th, table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
