@@ -46,4 +46,11 @@ No new article or word-count target; additions answer distinct local questions. 
 - Initial image acceptance against Astro dev port 4322 stopped at Georgia (302 to tracker directory). Production baseline image acceptance passed: 29 representative pages, all 46 blog layouts, 23 resources, 404/preview restrictions. Built-Worker local acceptance on port 4323 also passed the same 29-page/46-blog/23-resource checks; the failure was specific to the Astro dev server, not the built application.
 - Existing city images were not changed. No claim of new representative art or search-thumbnail outcome.
 
-Release receipt pending authorized commit, deployment and production content acceptance.
+### Release receipt
+
+- App commit `90483a1` pushed normally to origin/main after fresh fetch (1 ahead / 0 behind); another fresh fetch confirmed equality before deployment.
+- Independently queried Cloudflare deployment `1e7d444e-752e-408b-9cf0-3f809eac23e4`, created `2026-12-01T03:37:26.090607Z`, annotation `Git 90483a1: clarify six city assistance and shelter planning`; Worker version `e79f1094-ac4b-4790-b1ef-6360091f2957`, 100% traffic.
+- Production https://www.hurricanetracker.cc/: all six city guides rendered December 1 guide/source dates; desktop actual 1365×900, no horizontal overflow. Pensacola production mobile actual 390×844, no horizontal overflow, new registry text present; screenshot visually inspected.
+- Post-release production image acceptance passed: 29 representative pages, all 46 blog layouts, 23 resources, 404 and preview restrictions.
+- Screenshots saved outside repository: `/tmp/hurricane-six-city-production-desktop-2026-12-01.jpg`, `/tmp/hurricane-six-city-production-mobile-2026-12-01.jpg`.
+- This receipt-only follow-up does not change application output and needs no redeploy. Existing unrelated untracked files remain excluded.
