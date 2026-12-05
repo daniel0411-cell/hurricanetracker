@@ -28,7 +28,7 @@ const revisions: Record<string, string> = {
   "hurricane-tracker/path/": "2026-12-01T00:00:00.000Z",
   "hurricane-tracker/tropical-disturbances/": "2026-11-24T00:00:00.000Z",
   "hurricane-tracker/hurricane-categories/": "2026-11-10T00:00:00.000Z",
-  "2026-hurricane-season/": "2026-11-09T00:00:00.000Z",
+  "2026-hurricane-season/": "2026-12-05T00:00:00.000Z",
   "newsletter/": "2026-11-09T00:00:00.000Z",
   "privacy/": "2026-11-09T00:00:00.000Z",
   "hurricane-tracker/radar/": "2026-11-06T00:00:00.000Z",

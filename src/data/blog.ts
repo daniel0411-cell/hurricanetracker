@@ -65,8 +65,12 @@ export const blogPosts: BlogPost[] = [
     title: "Official Hurricane Information Sources: How to Verify Storm Updates",
     description: "Find reliable hurricane information from the NHC, local NWS office, emergency management, evacuation officials, and NOAA backups while avoiding storm rumors.",
     datePublished: "2026-09-14",
-    dateModified: "2026-11-10",
-    review: { date: "2026-11-10", scope: "Editorial review of message scope, incomplete verification and corrections, retaining the October 27 historical-image research. External sources were not newly read; no current warning, order or community report was verified.", correction: "Replaced a blanket preference for the most local message with separate checks of hazard, issuer, area and instructions." },
+    dateModified: "2026-12-05",
+    review: {
+      "date": "2026-12-05",
+      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
+      "correction": "Added a specific checklist for record-setting season headlines and next-year claims; distinguishes count, ACE, observations and forecasts without endorsing unverified records."
+    },
     sourceCheck: { date: "2026-10-27", scope: "Historical Helene image labels and NHC product explanation; not a check of current local orders or every linked website." },
     image: "/images/blog/nws-hurricane-alert-meanings.png",
     imageAlt: "A smartphone displays official hurricane alert information beside a weather radio and emergency planning notes.",
@@ -79,6 +83,55 @@ export const blogPosts: BlogPost[] = [
       { heading: "Test a Screenshot Against Its Own Labels", body: "Suppose a post says this image shows a hurricane approaching today. That claim is invented for this exercise; the image itself is a genuine historical NHC example. Read the lower-left box: Hurricane Helene, Wednesday September 25, 2024, 10 AM CDT, advisory 9. That is enough to reject its use as today's forecast, even if it was uploaded today by an account with many followers. It does not establish today's storm activity either way. Open the current NHC page separately before drawing that conclusion.", bullets: ["Compare the graphic's issue date with the post's upload date; reposting does not refresh a forecast.", "Read the product name and legend. A model run, an observed image and an official forecast answer different questions.", "Keep the full image and source URL. A crop that removes the issue label cannot establish freshness.", "If the original source cannot be reached, describe the claim as unverified rather than treating it as confirmed or disproved."], links: [{ href: "https://www.nhc.noaa.gov/aboutcone.shtml", label: "Inspect the historical example on its NHC source page" }, { href: "https://www.nhc.noaa.gov/", label: "Start a separate check of current NHC advisories" }] },
       { heading: "Use YouTube and Reddit for Context, Not Orders", body: "A video can explain how to read a product, and a community discussion can reveal a useful question such as whether a shelter accepts a particular medical device. Neither establishes current shelter capacity, a safe route or an evacuation order. For a YouTube explainer, check the publisher through an official agency website, the publication date and which version of the forecast product it describes. For Reddit, follow any original agency link and check the jurisdiction and timestamp there; votes, moderator labels and firsthand-sounding language are not verification.", bullets: ["Illustrative report: a commenter says a nearby shelter is full. Verify the exact facility and current status with the shelter operator or emergency management; do not send readers to an alternative based only on comments.", "For videos, preserve the title, publisher and original link. Do not quote a transcript you have not checked or present older footage as a current observation.", "A useful correction names the claim, the original source, its issue time and the unresolved part. Avoid reproducing private addresses or medical details from community posts."], links: [{ href: "https://www.nhc.noaa.gov/TCvideos.shtml", label: "Find educational videos through the NHC's own video catalog" }, { href: "/hurricane-tracker/city/", label: "Find local agency resources in an existing city guide" }] },
       { heading: "Common Rumor Patterns", body: "Storm rumors often turn uncertainty into certainty. Be cautious when a post claims an exact landfall days ahead, treats the forecast cone as a damage boundary, calls an Invest a named storm, or says a category alone proves local risk.", bullets: ["Exact landfall claims before the official forecast narrows.", "Old advisories reposted as current news.", "Model spaghetti lines described as the official track.", "A storm name or Invest number used without an NHC advisory.", "Unverified evacuation, shelter, school, or bridge information."] },
+      {
+      "heading": "Verify a “Quietest Season” or “Record Storm” Headline",
+      "body": "Ask what was measured before repeating a record. “Few hurricanes,” “low accumulated cyclone energy” and “late first hurricane” describe different statistics. A record also needs a basin, period of comparison and data source. Do not replace an unspecified “quietest” label with a specific century-long record merely because the wording appears in a widely shared headline. Follow the link to the agency’s dataset or explanation and preserve any preliminary-data caveat.",
+      "table": {
+        "caption": "A record claim needs a defined comparison",
+        "columns": [
+          "Question",
+          "What a supporting source must specify"
+        ],
+        "rows": [
+          [
+            "Which statistic?",
+            "Named storms, hurricanes, major hurricanes, ACE, a date, or a specified impact metric."
+          ],
+          [
+            "Which coverage?",
+            "The basin and season/year; do not merge different ocean basins without an explicit definition."
+          ],
+          [
+            "Compared with what?",
+            "The historical period and the same measurement throughout that comparison."
+          ],
+          [
+            "How settled is it?",
+            "Agency summary versus completed post-season reports, and any revisions or missing observations."
+          ]
+        ]
+      },
+      "links": [
+        {
+          "href": "https://www.cpc.ncep.noaa.gov/products/outlooks/Background.html",
+          "label": "CPC explains seasonal activity and ACE"
+        },
+        {
+          "href": "https://www.nhc.noaa.gov/data/tcr/",
+          "label": "NHC post-season cyclone reports"
+        }
+      ]
+    },
+      {
+      "heading": "Keep a Season Summary Out of a Next-Year Forecast",
+      "body": "If a post links a genuine season summary and then predicts next year’s landfall, audit the two statements separately. The source may support this year’s totals while offering no such forecast. In a correction, say which statement the source establishes and which remains unsupported; do not label the entire official report false because a social caption extends beyond it. A useful next-year forecast citation needs its own issue date, target season, geographic scope and uncertainty.",
+      "links": [
+        {
+          "href": "/blog/how-el-nino-affects-hurricanes/",
+          "label": "Check what ENSO evidence can and cannot say about the following season"
+        }
+      ]
+    },
       { heading: "Keep a Small Verification Record", body: "Record enough detail that another household member can repeat the check without trusting your summary alone. Keep the claim separate from what the source actually establishes. A working source link with an old issue time is historical evidence; a failed link is an access failure. Neither proves the current claim true or false.", bullets: ["Claim: the exact place, event and time asserted, without copying private addresses or medical details.", "Evidence: original agency URL, product name, issue date and time zone, affected area and the instruction actually stated.", "Check: when you opened the source, which part supports or contradicts the claim, and which question remains unresolved.", "Next step: the official channel to check again or the household action required by an applicable instruction. A verification note is not a new official alert."] },
       { heading: "Correct the Claim Without Creating a New Rumor", body: "If you already shared an outdated graphic, correct the same conversation or post so the original audience can see the change. Name the specific error, retain the original source and issue date, and link the relevant official update if you have actually checked it. The historical Helene graphic above supports saying that image is not today's forecast. It does not support saying there is no storm today, that a bridge is open or that an evacuation has ended. When the current source is unavailable, state what remains unverified and use a prepared backup channel rather than promoting an unconfirmed replacement screenshot.", links: [{ href: "/blog/hurricane-family-communication-plan/", label: "Arrange a household relay and acknowledgement when connectivity fails" }] },
       { heading: "Build a Trusted Source List Before the Storm", body: "Save the NHC, your local weather.gov office, county emergency management, state emergency management, utility outage page, and local transportation agency before a storm threatens. HurricaneHub can serve as a navigation layer for the current tracker, radar, alerts, state pages, and preparedness tools, but official agencies remain the authority for warnings and life-safety instructions.", bullets: ["Open the live tracker for current NHC storm context.", "Use the alerts page for state-level NWS products.", "Check your city or state tracker for local planning context.", "Follow evacuation orders from local officials, not a map screenshot."] }
@@ -92,6 +145,10 @@ export const blogPosts: BlogPost[] = [
     ]
   },
   {
+    sourceCheck: {
+      "date": "2026-12-05",
+      "scope": "NOAA November 24, 2026 season wrap-up: dated basin totals and El Niño explanation. This check does not cover current CPC ENSO probabilities, 2027 outlooks or individual final cyclone reports; earlier background sources retain their previously recorded scope."
+    },
     "slug": "how-el-nino-affects-hurricanes",
     "sources": [
       {
@@ -101,17 +158,21 @@ export const blogPosts: BlogPost[] = [
       {
         "href": "https://www.cpc.ncep.noaa.gov/products/outlooks/hurricane.shtml",
         "label": "NOAA Climate Prediction Center: hurricane outlook"
-      }
+      },
+      {
+      "href": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
+      "label": "NOAA November 24, 2026 season summary: Atlantic/Pacific contrast"
+    }
     ],
     "imageCaption": "NOAA/NESDIS ocean-temperature illustration of an El Nino episode; historical background, not a current hurricane or current ENSO analysis.",
     "title": "How El Niño Affects Atlantic Hurricane Activity",
     "description": "Learn how El Niño can change Atlantic and Pacific hurricane patterns, why it does not control one storm, and how to use official forecasts safely.",
     "datePublished": "2026-09-09",
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-12-05",
     "review": {
-      "date": "2026-11-22",
-      "scope": "Editorial restructuring of the retained climate explanation; external browsing was unavailable, so NOAA sources, current ENSO phase and current outlooks were not rechecked.",
-      "correction": "Separated climate assessment, seasonal forecast and storm-advisory questions in a comparison table, removed the duplicate hero figure and consolidated repeated planning cautions."
+      "date": "2026-12-05",
+      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
+      "correction": "Added a dated 2026 basin comparison and a next-season evidence checklist; kept climate observations distinct from a 2027 forecast."
     },
     "image": "/images/blog/external/noaa-el-nino-sst.jpg",
     "imageAlt": "NOAA satellite image showing El Niño sea-surface temperature departure from normal across the Pacific Ocean.",
@@ -145,6 +206,59 @@ export const blogPosts: BlogPost[] = [
         "heading": "The Pacific Response Can Differ",
         "body": "El Niño often supports a more favorable large-scale environment for eastern and central Pacific tropical cyclones than for Atlantic systems, but the result varies by location, month, and other weather patterns. That is why a Pacific storm and an Atlantic outlook should be read separately. Match the basin and season in the outlook before applying its explanation; a statement about Atlantic activity is not a forecast for a Pacific island."
       },
+      {
+      "heading": "What the 2026 Atlantic–Pacific Contrast Shows",
+      "body": "NOAA’s November 24, 2026 summary reports 10 Atlantic named storms, including one hurricane and one major hurricane, versus 20 named storms, 10 hurricanes and eight major hurricanes in the eastern Pacific. NOAA attributes the broad contrast to a very strong El Niño. This is a dated season-summary example of the climate relationship, not proof that El Niño alone determined every storm. The same summary describes damaging impacts from Isaias in Florida, illustrating why a low basin total does not measure the experience of an affected household.",
+      "links": [
+        {
+          "href": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
+          "label": "Read NOAA’s dated season summary and its post-season analysis caveat"
+        },
+        {
+          "href": "/2026-hurricane-season/",
+          "label": "Compare the season summary with the separate live-status panel"
+        }
+      ]
+    },
+      {
+      "heading": "Does a Quiet 2026 Mean a More Active 2027?",
+      "body": "A quiet season does not establish that the next one must compensate with extra storms. The useful question is which conditions are expected during the next hurricane season, with what uncertainty. A forecast of a future ENSO phase also needs its stated target months: conditions expected over winter cannot simply be carried forward to the following August–October. This guide does not provide a 2027 storm-count prediction.",
+      "table": {
+        "caption": "Evidence to request before accepting a next-season claim",
+        "columns": [
+          "Claim you encounter",
+          "What to look for",
+          "What remains unresolved"
+        ],
+        "rows": [
+          [
+            "“This year was quiet, so next year must be busy.”",
+            "A dated forecast for the next season and its stated evidence, not last year’s total alone.",
+            "The proposed rebound is not established by the premise."
+          ],
+          [
+            "“El Niño is ending.”",
+            "The original ENSO assessment or forecast, issue date, target period and probabilities.",
+            "A predicted transition does not specify hurricane counts or landfalls."
+          ],
+          [
+            "“My state is due for a hurricane.”",
+            "A source that actually estimates that geographic risk; a basin outlook is insufficient.",
+            "A seasonal basin count cannot identify the next affected community."
+          ]
+        ]
+      },
+      "links": [
+        {
+          "href": "https://www.climate.gov/enso",
+          "label": "Find NOAA ENSO explanations and dated updates"
+        },
+        {
+          "href": "https://www.cpc.ncep.noaa.gov/products/outlooks/hurricane.shtml",
+          "label": "Check the season and issue date on CPC hurricane outlooks"
+        }
+      ]
+    },
       {
         "heading": "Choose the Product That Answers Your Question",
         "body": "A sea-temperature illustration, an ENSO forecast and a hurricane outlook can appear in the same news story while describing different periods and outcomes. Start with the question you need answered. This guide explains the relationship and does not identify the current ENSO phase. A forecast of a future phase is not evidence that the phase is already established.",
@@ -239,7 +353,11 @@ export const blogPosts: BlogPost[] = [
       {
         "question": "What should I check during an active storm?",
         "answer": "Check the latest NHC advisory and forecast products, local NWS alerts, and emergency-management instructions. Use HurricaneHub's live tracker as an access point to those current sources."
-      }
+      },
+      {
+      "question": "Does a quiet hurricane season mean next year will be worse?",
+      "answer": "That conclusion does not follow from a quiet season alone. Read a dated outlook for the next season and the target months of any ENSO forecast. Neither establishes a landfall at your location; this article supplies no 2027 storm-count forecast."
+    }
     ]
   },
   {
@@ -1659,12 +1777,17 @@ export const blogPosts: BlogPost[] = [
     ]
   },
   {
+    review: {
+      "date": "2026-12-05",
+      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
+      "correction": "Added an event-by-event alert comparison worksheet for situations without a named tropical cyclone, rather than introducing unverified alert thresholds."
+    },
     slug: "nws-hurricane-alert-meanings",
     sources: [{ href: "https://www.weather.gov/safety/hurricane-ww", label: "NWS: separate wind and storm surge products" }, { href: "https://www.weather.gov/safety/flood-watch-warning", label: "NWS: flood, flash flood, watch and advisory distinctions" }, { href: "https://www.weather.gov/safety/tornado-ww", label: "NWS: tornado watches and warnings" }, { href: "https://www.nhc.noaa.gov/archive/2026/al09/al092026.public.015.shtml", label: "Historical NHC Isaias Advisory 15: October 10, 2026, 0900 UTC, cancellations and continuing hazards" }],
     title: "NWS Hurricane Alert Meanings: Watch, Warning, Surge, Flood, Tornado",
     description: "Decode common NWS hurricane-related alerts and learn which ones should trigger monitoring, preparation, action, or evacuation review.",
     datePublished: "2026-08-05",
-    dateModified: "2026-11-08",
+    dateModified: "2026-12-05",
     sourceCheck: { date: "2026-11-08", scope: "Read NWS hurricane warnings/watches, flood alert distinctions and tornado alert guidance, plus historical Isaias Advisory 15 at 0900 UTC October 10, 2026. Checked cancellation scope and continuing rainfall, tornado and surf text. No current local warning, evacuation order, route or shelter was verified." },
     image: "/images/blog/nws-hurricane-alert-meanings.png",
     imageAlt: "Close-up of hands holding a smartphone showing color-coded NWS alert banners for watch, warning, surge, and advisory.",
@@ -1698,6 +1821,52 @@ export const blogPosts: BlogPost[] = [
         body: "Match an update to the same hazard, area and event before treating it as a replacement. A forecast discussion, a canceled coastal warning and a local flood warning can legitimately describe different parts of the situation. Record an explicit cancellation or expiration for the relevant product and reopen the official source for changes. If the feed or map fails, mark current status unconfirmed; missing data is not an all-clear. Never wait to finish this record before following an immediate protective instruction."
       },
       {
+      "heading": "When There Is No Named Hurricane",
+      "body": "Do not wait for a storm name before reading a warning that applies to you. The warning’s hazard, area, valid period and protective instructions determine the question it answers. A coastal wind message does not tell you that rainfall flooding is absent, and a flood message does not establish which beach facilities are open. Use a separate line for access restrictions from local officials or operators. If a tracker covers tropical cyclones, the absence of a marker cannot cancel another agency’s product.",
+      "links": [
+        {
+          "href": "/blog/real-time-hurricane-tracking-2026/",
+          "label": "Run the separate coastal-weather and access checks"
+        }
+      ]
+    },
+      {
+      "heading": "A Worksheet for Overlapping and Changing Messages",
+      "body": "Use this blank format when two headlines seem to conflict. Fill it from the full original messages; the rows below name information to record rather than actual alerts. When a new message arrives, match its event or product identifier where provided, geographic segment and hazard before changing the existing row. An update can change only part of an area. If a cancellation’s scope is unclear, retain that uncertainty instead of announcing that all warnings ended.",
+      "table": {
+        "caption": "Household alert record — complete from official products",
+        "columns": [
+          "Separate record",
+          "Copy from the original",
+          "Recheck when it changes"
+        ],
+        "rows": [
+          [
+            "Wind or marine hazard",
+            "Issuer, event/product identifier, affected land or waters, valid period and instructions.",
+            "Whether the update changes this same area and hazard."
+          ],
+          [
+            "Flooding or surf hazard",
+            "The named hazard and geographic coverage, plus any timing and protective instruction.",
+            "Its own update or cancellation, not another hazard’s headline."
+          ],
+          [
+            "Evacuation or access instruction",
+            "Responsible authority, covered zones/facility, action and deadline if stated.",
+            "The responsible authority’s explicit revision or reopening notice."
+          ]
+        ],
+        "note": "A personal record helps communication; it is not a substitute warning or a rule for resolving conflicting immediate instructions."
+      },
+      "links": [
+        {
+          "href": "/blog/hurricane-family-communication-plan/",
+          "label": "Assign someone to relay changes and confirm they were received"
+        }
+      ]
+    },
+      {
         heading: "Choose the Guide for the Decision You Still Need",
         body: "Use the individual guides for the remaining question rather than repeating the same definitions across every article. HurricaneHub tools organize information; the original official message controls the protective action.",
         links: [{ href: "/blog/what-hurricane-watch-warning-means/", label: "Read one hurricane message's issuer, area and timing" }, { href: "/blog/storm-surge-warning-vs-hurricane-warning/", label: "Compare wind exposure with coastal inundation decisions" }, { href: "/tools/alert-action-decoder/", label: "Organize actions for an alert while retaining official instructions" }]
@@ -1711,7 +1880,11 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Should I only pay attention to hurricane warnings?",
         answer: "No. Storm surge, flood, tornado, tropical storm, and evacuation messages can all require immediate action even when the headline is not simply hurricane warning."
-      }
+      },
+      {
+      "question": "Can weather warnings apply when no named hurricane is active?",
+      "answer": "Yes. Read the actual hazard, area, valid period and instructions of the applicable official product. A tropical-cyclone tracker cannot establish that all other wind, water, surf or flood hazards are absent."
+    }
     ]
   },
   {
@@ -1719,18 +1892,22 @@ export const blogPosts: BlogPost[] = [
     figures: [{"src": "/images/guides/live-snapshot-2026-11-27.jpg", "alt": "Historical HurricaneHub status-panel screenshot from November 27, 2026: zero active NHC systems, a UTC check time, and a warning that this is not a local all-clear.", "caption": "Historical interface example captured November 27, 2026, from HurricaneHub’s public live tracker. The panel displayed 0 active NHC systems and a UTC check time, alongside the limitation about other hazards and failed data. This saved image is not today’s status; use the live panel and official sources for current conditions.", "afterSection": "Choose the Product Before Reading the Number", "sourceUrl": "https://www.hurricanetracker.cc/hurricane-tracker/live/", "sourceLabel": "Open the actual live tracker for current status"}],
     sourceCheck: {date: "2026-11-21",scope: "Read NHC Product Descriptions for advisory issuance, intermediate/special updates and forecast valid times. Previously recorded climatology and local-warning explanations retain their earlier checks. Removed three dated November status snapshots; no current basin status, local warning or tracker-layer freshness newly verified."},
     sources: [{href: "https://www.nhc.noaa.gov/",label: "NHC current tropical cyclone advisories"}, {href: "https://www.weather.gov/",label: "NWS local hazard warnings"}, {href: "https://www.nhc.noaa.gov/climo/",label: "NHC Atlantic season dates and historical activity peak"}, {href: "https://www.nhc.noaa.gov/aboutnhcprod.shtml",label: "NHC Product Descriptions: advisory schedules, special updates and forecast valid times"}],
-    title: "Real-Time Hurricane Tracking: 2026 Late-Season Guide",
-    description: "Track late-season hurricane risks with NHC outlooks, radar, satellite imagery, and local alerts. Learn why low formation odds can still mean coastal danger.",
+    title: "Real-Time Hurricane Tracking: Storm Status and Coastal Risks",
+    description: "Check NHC storm status, source timestamps and local coastal hazards. Learn what an empty tracker means and what to verify before a shoreline trip.",
     datePublished: "2026-08-06",
-    dateModified: "2026-11-21",
-    review: {date: "2026-11-21",scope: "Editorial revision of product selection and the four-clock worked example, with NHC product definitions checked today. The illustrative timestamps are invented; this article does not report today’s weather.",correction: "Replaced consecutive November 8, 14 and 16 status snapshots with a reusable product workflow; kept failed data distinct from no storms and marine/local hazards distinct from formation odds."},
+    dateModified: "2026-12-05",
+    review: {
+      "date": "2026-12-05",
+      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
+      "correction": "Replaced the expired late-season introduction and added an off-season coastal decision example with explicit source and access gaps."
+    },
     image: "/images/blog/real-time-hurricane-tracking-2026.png",
     imageAlt: "A person views a live hurricane tracking dashboard on a large monitor showing satellite, radar, and a forecast cone.",
     sections: [
       {
-        heading: "Direct Answer",
-        body: "Real-time hurricane tracking starts with the latest National Hurricane Center outlook or advisory, then adds radar, satellite imagery, and local National Weather Service alerts. The Atlantic season continues through November 30. Late in the season, check coastal flooding and marine warnings even when no named tropical cyclone appears on the tracker. A low chance of tropical or subtropical development does not mean a low chance of strong winds, dangerous surf, or coastal flooding. Use HurricaneHub to organize the available observations and planning links, and follow official warnings and local evacuation instructions for action."
-      },
+      "heading": "Direct Answer",
+      "body": "Start with the current NHC outlook or advisory for the basin, then check the local NWS products for the place and time relevant to your decision. The Atlantic’s official June 1–November 30 season has ended for 2026; that calendar does not establish today’s conditions or end coastal weather risk. An empty verified cyclone list means the feed lists no systems within its coverage. It does not answer whether a beach, harbor or coastal road is safe, and a failed feed is not an empty verified list."
+    },
       {
         heading: "Choose the Product Before Reading the Number",
         body: "Start with the question you need answered, then open the original agency product. Check the basin, location and time on every product; different panels on a dashboard need not describe the same place or moment. This guide explains a repeatable reading method rather than reporting current storm conditions. A valid empty cyclone list is different from a failed feed, and neither can settle a separate coastal-flood or marine question.",
@@ -1856,9 +2033,45 @@ export const blogPosts: BlogPost[] = [
         ]
       },
       {
-        heading: "A Repeatable Late-Season Coastal Check",
-        body: "Before a coastal trip or a change in household plans, check the same information in the same order. First, open the current outlook and identify whether it describes a disturbance, a non-tropical low, or an established tropical cyclone. Next, read your local forecast office's hazard statements for the shoreline and time period you care about. Then check local road, bridge, and emergency management notices. Write down the next expected official update and keep phone alerts enabled between checks. Repeat the check sooner when a warning or local instruction changes. A quiet active-storm list cannot answer whether a beach, causeway, harbor, or neighborhood is safe that day."
+      "heading": "A Coastal Check After Hurricane Season",
+      "body": "Choose the exact shoreline, travel period and activity before checking a map. A short walk near a seawall, a drive across a causeway and a boat departure are different exposure questions. Read the local NWS forecast and any applicable marine, surf or coastal-flood messages, then check access with the responsible road, park, harbor or emergency-management authority. Save the original links and valid periods, rather than relying on a social post saying the season is over.",
+      "table": {
+        "caption": "Illustrative coastal-trip check — not a forecast or travel clearance",
+        "columns": [
+          "What you know",
+          "What is still missing",
+          "Where to resolve it"
+        ],
+        "rows": [
+          [
+            "A working tracker displays no NHC systems.",
+            "Wind, water and surf conditions for your location and time.",
+            "Local NWS office and the applicable marine or coastal products."
+          ],
+          [
+            "A forecast describes possible coastal flooding.",
+            "Whether your particular access road or facility is restricted.",
+            "Transportation agency, facility operator or local emergency management."
+          ],
+          [
+            "The local warning page fails to load.",
+            "Current warning status; an access error proves neither presence nor absence.",
+            "An official backup channel, NOAA Weather Radio or local authority."
+          ]
+        ],
+        "note": "Follow applicable immediate instructions. This reading example cannot certify any trip as safe."
       },
+      "links": [
+        {
+          "href": "https://www.weather.gov/",
+          "label": "Find local forecasts and complete warning text"
+        },
+        {
+          "href": "/blog/nws-hurricane-alert-meanings/",
+          "label": "Keep each hazard and its cancellation in a separate record"
+        }
+      ]
+    },
       {
         heading: "Use HurricaneHub for the Live Picture",
         body: "HurricaneHub provides storm information, radar and satellite views, and state-level NWS alert summaries across its tracking pages. Use the source timestamps displayed with those feeds, and open the official product when you need its full warning text or forecast. A feed error or missing storm marker does not establish that conditions are safe. The radar page offers GeoColor, infrared, water-vapor, and official NOAA loop views, while local planning pages link to emergency resources. Check the basin as well as the storm name: an eastern Pacific system listed in an all-NHC feed is not automatically an Atlantic or U.S. landfall threat.",
@@ -1869,7 +2082,11 @@ export const blogPosts: BlogPost[] = [
         ]
       }
     ],
-    faqs: [{question: "Which sources should I use for real-time hurricane tracking?",answer: "Use NHC for outlooks and tropical cyclone advisories, your local NWS office for local hazards, and emergency management for evacuation orders. HurricaneHub helps organize storm information, radar, satellite views, alerts, and planning links."}, {question: "How often do hurricane trackers update?",answer: "Regular NHC public advisories are generally issued every six hours. Intermediate public advisories are issued every three hours when coastal watches or warnings are in effect; special advisories can be issued at other times. Check the bulletin's next-advisory instructions and the observation timestamp, not only when a tracker page refreshed."}, {question: "Does a low formation probability mean the coast is safe?",answer: "No. Formation probability describes the chance of tropical or subtropical development within a specified period. A non-tropical low can still bring strong winds, coastal flooding, and dangerous surf. Check local NWS and marine warnings regardless of whether a system receives a name."}, {question: "Is November a peak month for Atlantic hurricanes?",answer: "No. The historical peak is near September 10, with most activity between mid-August and mid-October. November remains part of the official Atlantic season through November 30, and tropical cyclones can occur outside those dates. Follow current forecasts and warnings."}, {question: "Does the Saffir-Simpson scale measure storm surge?",answer: "No. The Saffir-Simpson scale rates hurricanes by wind speed only. Storm surge, rainfall flooding, and tornado risk are separate hazards that can be deadly even in lower-category storms."}, {question: "Can one dashboard update time certify every map layer?",answer: "No. Read each layer's observation or valid time and the bulletin's issue time separately. Page retrieval time does not turn an older image into a new observation or a forecast point into the current position."}]
+    faqs: [{question: "Which sources should I use for real-time hurricane tracking?",answer: "Use NHC for outlooks and tropical cyclone advisories, your local NWS office for local hazards, and emergency management for evacuation orders. HurricaneHub helps organize storm information, radar, satellite views, alerts, and planning links."}, {question: "How often do hurricane trackers update?",answer: "Regular NHC public advisories are generally issued every six hours. Intermediate public advisories are issued every three hours when coastal watches or warnings are in effect; special advisories can be issued at other times. Check the bulletin's next-advisory instructions and the observation timestamp, not only when a tracker page refreshed."}, {question: "Does a low formation probability mean the coast is safe?",answer: "No. Formation probability describes the chance of tropical or subtropical development within a specified period. A non-tropical low can still bring strong winds, coastal flooding, and dangerous surf. Check local NWS and marine warnings regardless of whether a system receives a name."}, {question: "Is November a peak month for Atlantic hurricanes?",answer: "No. The historical peak is near September 10, with most activity between mid-August and mid-October. November remains part of the official Atlantic season through November 30, and tropical cyclones can occur outside those dates. Follow current forecasts and warnings."}, {question: "Does the Saffir-Simpson scale measure storm surge?",answer: "No. The Saffir-Simpson scale rates hurricanes by wind speed only. Storm surge, rainfall flooding, and tornado risk are separate hazards that can be deadly even in lower-category storms."}, {question: "Can one dashboard update time certify every map layer?",answer: "No. Read each layer's observation or valid time and the bulletin's issue time separately. Page retrieval time does not turn an older image into a new observation or a forecast point into the current position."},
+      {
+      "question": "Should I stop checking coastal forecasts after November 30?",
+      "answer": "No. The Atlantic hurricane-season dates do not cover every source of strong wind, heavy rain, dangerous surf or coastal flooding. Use current local NWS and marine products plus official access notices for the specific place and time."
+    }]
   },
   {
     slug: "how-to-read-the-hurricane-cone-of-uncertainty",
@@ -2383,7 +2600,7 @@ export const blogPosts: BlogPost[] = [
     "title": "How to Read Hurricane Spaghetti Models: A Practical Guide",
     "description": "Read hurricane spaghetti plots by checking initialization time, model families and forecast hours. Work through a historical Danny example and separate guidance from warnings.",
     "datePublished": "2026-08-10",
-    "dateModified": "2026-11-10",
+    "dateModified": "2026-12-05",
     "image": "/images/blog/hurricane-spaghetti-models.png",
     "imageAlt": "Editorial illustration of a meteorologist reviewing colorful hurricane model tracks on a monitor.",
     "imageCaption": "AI-generated editorial illustration, not an observed operations-center photograph or current forecast. The worked example links to an original NWS teaching slide.",
@@ -2392,9 +2609,9 @@ export const blogPosts: BlogPost[] = [
       "scope": "NHC model definitions and verification guidance, plus NWS slide 7 showing Danny guidance initialized August 22, 2015. No current storm/model-run comparison or forecast verification was performed."
     },
     "review": {
-      "date": "2026-11-10",
-      "scope": "Editorial review of valid-time arithmetic and displayed-track counts, retaining the October 27 model definitions and historical teaching evidence. Sources were not newly read; no current model run or forecast skill was checked.",
-      "correction": "Added explicit fictional 72-hour versus 60-hour time matching and an eight-of-ten reading exercise. Earlier model-identity and ranking corrections remain; HurricaneHub does not compute its own model consensus."
+      "date": "2026-12-05",
+      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
+      "correction": "Added a worked claim audit distinguishing a pressure-field model screenshot from an official tropical-cyclone forecast, with a compact evidence checklist."
     },
     "sections": [
       {
@@ -2410,6 +2627,54 @@ export const blogPosts: BlogPost[] = [
           "If the screenshot cuts off the title, cycle, legend or forecast hours, find the original before sharing a location-specific interpretation."
         ]
       },
+      {
+      "heading": "A Low on a Model Map Is Not Yet a Named Storm",
+      "body": "A social post may show a future low-pressure center and call it the next hurricane. First identify what the map actually plots. A sea-level-pressure field is not the same product as a storm-center track plot, an intensity forecast or an NHC advisory. Neither a plotted low nor tightly packed contours alone establish that a tropical cyclone will form, receive a name or strike the location in the caption. Do not derive tropical, subtropical or extratropical classification from one cropped field. Check whether NHC is monitoring an area and read the relevant official discussion and local hazards separately.",
+      "table": {
+        "caption": "Audit the claim before interpreting the colors",
+        "columns": [
+          "Part of the claim",
+          "Evidence needed",
+          "If it is absent"
+        ],
+        "rows": [
+          [
+            "“This run shows…”",
+            "Original provider, model, initialization, variable, units and legend.",
+            "The screenshot is not fully identifiable."
+          ],
+          [
+            "“…a hurricane…”",
+            "An applicable official classification or a clearly labeled intensity forecast, with its uncertainty.",
+            "A pressure low alone does not establish hurricane status."
+          ],
+          [
+            "“…here next weekend.”",
+            "Complete valid date/time, location and the relevant official forecast context.",
+            "Do not convert an unlabeled endpoint into a local arrival forecast."
+          ]
+        ]
+      },
+      "links": [
+        {
+          "href": "https://www.nhc.noaa.gov/modelsummary.shtml",
+          "label": "Read NHC’s distinctions among model guidance types"
+        },
+        {
+          "href": "/blog/official-hurricane-information-sources-rumor-verification/",
+          "label": "Separate the social caption from the evidence in the image"
+        }
+      ]
+    },
+      {
+      "heading": "Worked Claim Audit: A “Next Weekend” Screenshot",
+      "body": "Fictional exercise, not an actual social post or forecast: a caption says “a hurricane hits next weekend,” but the crop shows only pressure contours and a 00Z cycle. You cannot identify the run date, full valid time, units or intensity product. The defensible result is “the crop is insufficient to verify this claim,” not “the hurricane is confirmed” or “there can be no danger.” Find the complete original chart. If it identifies a long-range model scenario, describe it as that scenario and check current NHC/local products for the decisions you actually face. A pressure-field animation can illustrate a possibility while still failing to support the certainty in its caption.",
+      "bullets": [
+        "Keep the source graphic separate from the author’s interpretation; a genuine image can carry an unsupported caption.",
+        "Do not create a landfall probability from repeated screenshots of the same model family.",
+        "If a later run changes, record the new initialization and match valid times. A changed forecast is not an observed storm moving."
+      ]
+    },
       {
         "heading": "Practice With the On-Page Joaquin Plot",
         "body": "For an exercise you can read directly on HurricaneHub, open the original NHC Joaquin 2015 chart and its numbered desktop and mobile views. Identify a model ID and the chart-cycle label, then check the supplied answer. This particular original does not give a forecast-hour or symbol-interval key for each point, so it cannot establish the valid time of an individual square. The separate arithmetic exercise is explicitly illustrative. Use the Danny teaching slide below when practicing with its printed forecast-hour labels; the two historical charts have different information and should not be treated as interchangeable evidence.",
@@ -2527,11 +2792,11 @@ export const blogPosts: BlogPost[] = [
     "title": "Hurricane vs Typhoon vs Cyclone: What Is the Difference?",
     "description": "Compare hurricane, typhoon and tropical cyclone terminology, regional wind scales and official bulletins without assuming identical categories or local hazards.",
     "datePublished": "2026-08-10",
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-12-05",
     "review": {
-      "date": "2026-11-22",
-      "scope": "Editorial restructuring of retained regional terminology; external browsing was unavailable. NOAA terminology, regional agency classifications, live bulletins and wind-averaging conversions were not newly verified.",
-      "correction": "Added a regional terminology table and a hypothetical bulletin comparison; replaced the off-topic basin-ranking discussion and retained the distinction between a regional label and a local warning."
+      "date": "2026-12-05",
+      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
+      "correction": "Added a travel-focused basin/time-zone handoff example for December and cross-year Southern Hemisphere labels; no new current global storm claims or numeric regional thresholds."
     },
     "image": "/images/blog/hurricane-typhoon-vs-cyclone.png",
     "imageAlt": "A child stands in a museum in front of a large illuminated globe showing glowing hurricane symbols over different ocean basins.",
@@ -2584,6 +2849,50 @@ export const blogPosts: BlogPost[] = [
         "heading": "Match the Season to the Basin and Hemisphere",
         "body": "The Atlantic's June 1-November 30 season is not a worldwide tropical-cyclone calendar. The Indian Ocean spans both hemispheres, so a Southern Hemisphere season cannot describe all of it. Seasonal peaks and official season dates also answer different questions: a quieter part of a season does not establish that a current storm is harmless. For travel or family planning, check the destination's responsible weather agency and current bulletins rather than applying the Atlantic calendar everywhere. A single sea-temperature threshold is not enough to diagnose whether a system can develop."
       },
+      {
+      "heading": "A December Cyclone Headline May Describe a Different Season",
+      "body": "When the Atlantic calendar ends on November 30, a December cyclone headline can still refer to another basin and hemisphere. Check both the observation date and the source’s season label. A cross-year label can describe a season spanning two calendar years; it is not automatically evidence of an outdated or future bulletin. Conversely, a recent upload does not prove that an embedded storm image is current. Match the basin, storm identifier and full issue time before connecting two reports.",
+      "bullets": [
+        "Record the actual date and time zone separately from the season label.",
+        "Keep the source’s identifier; do not assign an Atlantic name or year solely from a familiar name.",
+        "Do not treat a system listed in a global community thread as a verified threat to the U.S. coast."
+      ]
+    },
+      {
+      "heading": "A Destination Check for Travelers and Family Contacts",
+      "body": "Fictional reading exercise: a U.S. reader sees a December headline about a cyclone near a Pacific island while HurricaneHub lists no NHC systems. Those statements need not conflict: the page and headline can cover different basins. Before changing a trip, find the destination’s official meteorological service and local emergency authority, confirm the island or coastline actually covered, and read the full bulletin’s valid period in its stated time zone. Check transport or facility access with the operator separately. If the responsible local source cannot be reached, report that information gap rather than using a U.S. tracker as a worldwide all-clear.",
+      "table": {
+        "caption": "Carry these details between products",
+        "columns": [
+          "Detail",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Basin, location and storm identifier",
+            "Similar names or regional terminology do not prove the reports describe one system."
+          ],
+          [
+            "Issue date/time and valid period",
+            "Different time zones and cross-year labels can make apparent disagreements."
+          ],
+          [
+            "Agency, classification and wind definition",
+            "A category or numerical wind value must retain its source’s scale and averaging period."
+          ],
+          [
+            "Local warning and required action",
+            "A foreign tracking estimate is not a replacement for the destination’s public instructions."
+          ]
+        ]
+      },
+      "links": [
+        {
+          "href": "/blog/official-hurricane-information-sources-rumor-verification/",
+          "label": "Keep an original-source verification record for a shared headline"
+        }
+      ]
+    },
       {
         "heading": "Intensity Scales Around the World",
         "body": "Category numbers and descriptive grades belong to a named scale. Before comparing two bulletins, record the agency, scale, wind units, averaging period and whether the number describes sustained wind or a gust. Unit conversion alone cannot make estimates with different averaging periods equivalent. This guide supplies no universal conversion factor or claim that one basin's category equals another's.",
