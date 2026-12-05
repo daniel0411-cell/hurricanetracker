@@ -44,3 +44,14 @@ Build preflight: 33 city records across nine states verified; 19 existing SVG so
 Local built Worker ran on http://127.0.0.1:4327 with `--local-upstream localhost` to prevent accidentally testing production redirects. `verify-rendered-images.mjs` passed: 29 representative pages, all 46 blog image layouts, 23 image resources, 404 and preview index restrictions. Targeted seven-page SSR checks passed HTTP 200 without redirects, new content, December 5 schema dates, canonical URLs and rectangular tables. Rendered main word counts: season 1,415; ENSO 1,627; tracking 2,462; alerts 1,581; model guidance 2,488; verification 2,043; basin terminology 1,679. These counts describe rendered content, not newly added word counts. The initial sandbox connection was denied (EPERM); the same local checks succeeded with approved network access.
 
 Fresh pre-publication fetch again completed; commit relationship is checked immediately before selective staging. Browser visual acceptance remains unavailable and is not claimed; no image, CSS or layout-template changes were made in this batch.
+
+## Production receipt
+
+- Application commit: e7cafc6658b25ec7041115af658974c404cfa6b3, pushed to origin/main without force. Fresh fetch immediately before deployment confirmed 0/0 and no tracked worktree changes.
+- Deployment command used the existing Wrangler configuration with an explicit Git message (detached worktree cannot use the main-only ship guard). Cloudflare independently returned deployment `5c9ffc57-75b3-4053-b3c8-b2f00916484a`, created 2026-12-05T03:59:12.719786Z, Worker `6030765c-9b79-4cc6-b6d3-0612084a621d` at 100%. Annotation matches the full application commit above.
+- Formal origin: https://www.hurricanetracker.cc/. All seven targeted production URLs returned HTTP 200, the new headings, correct December 5 schema revision, canonical and table integrity. The season page's dynamic rendered content differs from local feed availability; its static summary and live status remain separate.
+- Production rendered-image acceptance passed all 29 representative pages, 46 blog layouts, 23 resources, 404 and preview restrictions.
+- Existing production SEO endpoint checker passed (including homepage, robots, ads.txt and sitemap endpoints). Its Google user-agent requests are **simulated requests from this test**, not evidence of real Google crawling or AdSense review progress.
+- Existing IndexNow notification completed HTTP 200 for 187 URLs. Acceptance is not proof of indexing or ranking. Google Indexing API was not invoked for these ordinary editorial articles.
+- Fresh desktop/mobile visual checks and screenshots remain uncompleted because browser control was unavailable. No new visual assets, templates or CSS shipped; automated checks are not presented as visual acceptance.
+- Local test Worker stopped after acceptance. Original unrelated untracked notes and node_modules left untouched.
