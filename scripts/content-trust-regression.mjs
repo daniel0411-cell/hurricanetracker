@@ -52,7 +52,7 @@ assert.equal(status.isAlertFeedAvailable({ alerts: [], decisionLevel: "Monitor",
 assert.equal(status.isAlertFeedAvailable({ alerts: [], decisionLevel: "Monitor", fetchedAt: old() }), false);
 assert.equal(status.isOutlookAvailable({ text: "Official outlook", issuedAt: fresh() }), true);
 assert.equal(status.isOutlookAvailable({ text: "Official outlook", issuedAt: "2020-01-01" }), false);
-assert.equal(contentModifiedFor("/", "old"), "2026-11-30T00:00:00.000Z");
+assert.equal(contentModifiedFor("/", "old"), "2026-12-12T00:00:00.000Z");
 assert.equal(contentModifiedFor("/hurricane-tracker/city/miami/", "old"), "2026-11-04T00:00:00.000Z");
 assert.equal(contentModifiedFor("/privacy/", "old"), "2026-11-09T00:00:00.000Z");
 assert.equal(contentModifiedFor("/hurricane-tracker/tropical-disturbances/", "old"), "2026-11-24T00:00:00.000Z");

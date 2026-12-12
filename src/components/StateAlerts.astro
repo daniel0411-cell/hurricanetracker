@@ -26,11 +26,12 @@ const { state } = Astro.props;
     margin-top: 16px;
   }
   .state-alerts :global(.state-alert) {
-    border: 1px solid var(--border, #d7e0ea);
+    border: 1px solid var(--line, #d7e0ea);
     border-left: 5px solid var(--accent, #2b6cb0);
     border-radius: 10px;
     padding: 14px 16px;
-    background: var(--card, #ffffff);
+    background: var(--surface, #ffffff);
+    color: var(--ink, #142228);
   }
   .state-alerts :global(.state-alert-extreme),
   .state-alerts :global(.state-alert-severe) {
@@ -72,45 +73,104 @@ const { state } = Astro.props;
   .state-alerts :global(.state-alert-instruction) {
     margin: 8px 0 0;
     background: #fff6f5;
+    color: #2f1a19;
     border-radius: 8px;
     padding: 8px 10px;
+  }
+  :global([data-theme="dark"]) .state-alerts :global(.state-alert) {
+    background: #111d22;
+    color: #e8eef1;
+    border-color: #263a42;
+  }
+  :global([data-theme="dark"]) .state-alerts :global(.state-alert-area),
+  :global([data-theme="dark"]) .state-alerts :global(.state-alert-meta) {
+    color: #a8bcc4;
+  }
+  :global([data-theme="dark"]) .state-alerts :global(.state-alert-instruction) {
+    background: #231819;
+    color: #f3d7d5;
   }
 </style>
 
 <script>
   // @ts-nocheck
+  function normalizeAlertItem(item) {
+    if (!item || typeof item !== "object") return null;
+    const p = item.properties && typeof item.properties === "object" ? item.properties : item;
+    if (typeof p.event !== "string" || !p.event.trim()) return null;
+    return {
+      event: p.event,
+      severity: p.severity || "",
+      areaDesc: p.areaDesc || "",
+      headline: p.headline || "",
+      sent: p.sent || p.effective || "",
+      expires: p.expires || "",
+      instruction: p.instruction || ""
+    };
+  }
+
+  function escapeAlertHtml(value) {
+    return String(value || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function fetchAlertsWithFallback(state) {
+    const proxyUrl = `/api/nws/alerts.json?area=${encodeURIComponent(state)}`;
+    try {
+      const proxyRes = await fetch(proxyUrl, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(8000)
+      });
+      if (proxyRes.ok) {
+        const proxyData = await proxyRes.json();
+        if (Array.isArray(proxyData?.alerts)) {
+          const items = proxyData.alerts.map(normalizeAlertItem);
+          if (items.every(Boolean)) return items;
+        }
+      }
+    } catch (_) {
+      // Fall back to direct NWS request when the same-origin proxy cannot reach upstream.
+    }
+
+    const res = await fetch(`https://api.weather.gov/alerts/active?area=${encodeURIComponent(state)}`, {
+      headers: { Accept: "application/geo+json" },
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data?.features)) throw new Error("Malformed NWS alerts");
+    const items = data.features.map(normalizeAlertItem);
+    if (!items.every(Boolean)) throw new Error("Malformed NWS alerts");
+    return items;
+  }
+
   async function loadStateAlerts() {
     const root = document.querySelector("[data-state-alerts]");
     if (!root) return;
     const state = root.getAttribute("data-state-alerts");
     if (!state) return;
-    const status = root.querySelector(".state-alerts-status");
     try {
-      const res = await fetch(`https://api.weather.gov/alerts/active?area=${encodeURIComponent(state)}`, {
-        headers: { Accept: "application/geo+json" }, signal: AbortSignal.timeout(12000)
-      });
-      if (!res.ok) throw new Error(`status ${res.status}`);
-      const data = await res.json();
-      if (!Array.isArray(data?.features) || !data.features.every((f) => typeof f?.properties?.event === "string")) throw new Error("Malformed NWS alerts");
-      const features = data.features.slice(0, 12);
-      if (!features.length) {
-        root.innerHTML = `<p class="state-alerts-empty">No active NWS alerts for ${state} right now. Continue to monitor official advisories during hurricane season.</p>`;
+      const items = (await fetchAlertsWithFallback(state)).slice(0, 12);
+      if (!items.length) {
+        root.innerHTML = `<p class="state-alerts-empty">No active NWS alerts for ${escapeAlertHtml(state)} right now. Continue to monitor official advisories for coastal, flood, or tropical hazards.</p>`;
         return;
       }
-      const rows = features.map((f) => {
-        const p = f.properties || {};
-        const sev = (p.severity || "unknown").toLowerCase();
+      const rows = items.map((p) => {
+        const sev = (p.severity || "unknown").toLowerCase().replace(/[^a-z-]/g, "") || "unknown";
         const expires = p.expires ? new Date(p.expires).toUTCString() : "";
         const sent = p.sent ? new Date(p.sent).toUTCString() : "";
         return `<article class="state-alert state-alert-${sev}">
           <header>
-            <span class="state-alert-event">${p.event || "Alert"}</span>
-            <span class="state-alert-sev">${p.severity || ""}</span>
+            <span class="state-alert-event">${escapeAlertHtml(p.event || "Alert")}</span>
+            <span class="state-alert-sev">${escapeAlertHtml(p.severity || "")}</span>
           </header>
-          <p class="state-alert-area">${p.areaDesc || ""}</p>
-          ${p.headline ? `<p class="state-alert-headline">${p.headline}</p>` : ""}
-          <p class="state-alert-meta">Issued ${sent} · Expires ${expires}</p>
-          ${p.instruction ? `<p class="state-alert-instruction">${p.instruction}</p>` : ""}
+          <p class="state-alert-area">${escapeAlertHtml(p.areaDesc || "")}</p>
+          ${p.headline ? `<p class="state-alert-headline">${escapeAlertHtml(p.headline)}</p>` : ""}
+          <p class="state-alert-meta">Issued ${escapeAlertHtml(sent)} · Expires ${escapeAlertHtml(expires)}</p>
+          ${p.instruction ? `<p class="state-alert-instruction">${escapeAlertHtml(p.instruction)}</p>` : ""}
         </article>`;
       }).join("");
       root.innerHTML = `<div class="state-alerts-list">${rows}</div>`;

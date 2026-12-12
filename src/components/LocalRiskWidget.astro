@@ -289,19 +289,44 @@
         typeof lon === "number" && Number.isFinite(lon) && Math.abs(lon) <= 180;
     }
 
+    function normalizeAlertFeatures(data) {
+      if (data && Array.isArray(data.alerts)) {
+        var validProxy = data.alerts.every(function (a) {
+          return a && typeof a.event === "string" && a.event.trim();
+        });
+        if (!validProxy) throw new Error("Invalid proxy alert feed");
+        return data.alerts.map(function (a) { return { properties: a }; });
+      }
+      if (!data || !Array.isArray(data.features) || !data.features.every(function (f) {
+        return f && f.properties && typeof f.properties.event === "string" && f.properties.event.trim();
+      })) throw new Error("Invalid alert feed");
+      return data.features;
+    }
+
     async function fetchAlerts(feed, lat, lon, stateInfo, isCurrent, scope) {
       try {
         if (!validCoordinates(lat, lon)) throw new Error("Invalid coordinates");
         feed.innerHTML = '<p class="local-risk-status">Loading live alerts…</p>';
-        var url = "https://api.weather.gov/alerts/active?point=" + lat + "," + lon;
-        var response = await fetch(url, { headers: { Accept: "application/geo+json" }, signal: AbortSignal.timeout(12000) });
-        if (!response.ok) throw new Error("Bad status");
-        var data = await response.json();
-        if (!data || !Array.isArray(data.features) || !data.features.every(function (f) {
-          return f && f.properties && typeof f.properties.event === "string" && f.properties.event.trim();
-        })) throw new Error("Invalid alert feed");
+        var features = null;
+        var proxyUrl = "/api/nws/alerts.json?point=" + encodeURIComponent(lat + "," + lon);
+        try {
+          var proxyRes = await fetch(proxyUrl, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8000) });
+          if (proxyRes.ok) {
+            var proxyData = await proxyRes.json();
+            features = normalizeAlertFeatures(proxyData);
+          }
+        } catch (_) {
+          // Fall back to direct NWS request if same-origin proxy is unavailable.
+        }
+        if (features === null) {
+          var url = "https://api.weather.gov/alerts/active?point=" + lat + "," + lon;
+          var response = await fetch(url, { headers: { Accept: "application/geo+json" }, signal: AbortSignal.timeout(12000) });
+          if (!response.ok) throw new Error("Bad status");
+          var data = await response.json();
+          features = normalizeAlertFeatures(data);
+        }
         if (!isCurrent()) return;
-        renderAlerts(feed, data.features, stateInfo || deriveState(data.features));
+        renderAlerts(feed, features, stateInfo || deriveState(features));
         feed.innerHTML += '<p class="alert-meta">' + escapeHtml(scope) + '. Checked ' + escapeHtml(new Date().toLocaleString()) +
           '. ZIP searches use a representative point, not a street-address evacuation zone.</p>';
       } catch (_) {

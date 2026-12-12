@@ -168,11 +168,11 @@ export const blogPosts: BlogPost[] = [
     "title": "How El Niño Affects Atlantic Hurricane Activity",
     "description": "Learn how El Niño can change Atlantic and Pacific hurricane patterns, why it does not control one storm, and how to use official forecasts safely.",
     "datePublished": "2026-09-09",
-    "dateModified": "2026-12-05",
+    "dateModified": "2026-12-12",
     "review": {
-      "date": "2026-12-05",
-      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
-      "correction": "Added a dated 2026 basin comparison and a next-season evidence checklist; kept climate observations distinct from a 2027 forecast."
+      "date": "2026-12-12",
+      "scope": "Added December winter southern-storm-track context for Gulf and Florida coastal hazards during the 2026–2027 strong El Niño. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, or a 2027 storm-count forecast.",
+      "correction": "Added dated winter southern storm-track guidance linking strong El Niño conditions to off-season NWS flood and marine alert checks while keeping 2027 hurricane counts unpredicted."
     },
     "image": "/images/blog/external/noaa-el-nino-sst.jpg",
     "imageAlt": "NOAA satellite image showing El Niño sea-surface temperature departure from normal across the Pacific Ocean.",
@@ -208,7 +208,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
       "heading": "What the 2026 Atlantic–Pacific Contrast Shows",
-      "body": "NOAA’s November 24, 2026 summary reports 10 Atlantic named storms, including one hurricane and one major hurricane, versus 20 named storms, 10 hurricanes and eight major hurricanes in the eastern Pacific. NOAA attributes the broad contrast to a very strong El Niño. This is a dated season-summary example of the climate relationship, not proof that El Niño alone determined every storm. The same summary describes damaging impacts from Isaias in Florida, illustrating why a low basin total does not measure the experience of an affected household.",
+      "body": "NOAA’s November 24, 2026 summary reports 10 Atlantic named storms, including one hurricane and one major hurricane, versus 20 named storms, 10 hurricanes and eight major hurricanes in the eastern Pacific. NOAA attributes the broad contrast to a very strong El Niño. Atlantic Accumulated Cyclone Energy (ACE) finished near 20.4 × 10⁴ kt² (roughly 83% below the 1991–2020 average), and NHC issued 108 Atlantic tropical forecasts—its lowest total since consistent tracking began around 1990. This is a dated season-summary example of the climate relationship, not proof that El Niño alone determined every storm. The same summary describes damaging impacts from Isaias in Florida, illustrating why a low basin total does not measure the experience of an affected household.",
       "links": [
         {
           "href": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
@@ -217,6 +217,24 @@ export const blogPosts: BlogPost[] = [
         {
           "href": "/2026-hurricane-season/",
           "label": "Compare the season summary with the separate live-status panel"
+        }
+      ]
+    },
+      {
+      "heading": "Winter Coastal Risk During the 2026–2027 Strong El Niño",
+      "body": "An El Niño that suppressed Atlantic hurricanes in summer and fall does not leave coastal communities hazard-free in winter. NOAA Climate Prediction Center outlooks heading into December 2026 indicate high odds (around 79%–81%) that strong El Niño conditions persist through January–March 2027, supporting an active southern storm track across the Gulf Coast and Florida. Non-tropical winter lows along that track can still produce heavy rain, coastal flooding, gale-force marine winds, and dangerous surf. Check local NWS alerts rather than relying on an empty tropical cyclone map.",
+      "links": [
+        {
+          "href": "/alerts/",
+          "label": "Check active NWS alerts across US coastal areas"
+        },
+        {
+          "href": "/tracker/florida/",
+          "label": "View live Florida NWS alerts and coastal resources"
+        },
+        {
+          "href": "/tracker/louisiana/",
+          "label": "View live Louisiana NWS alerts and flood context"
         }
       ]
     },
@@ -489,7 +507,7 @@ export const blogPosts: BlogPost[] = [
     title: "How to Prepare Your Home for a Hurricane",
     description: "Prioritize safe home preparation before a hurricane: deploy existing protection, keep exits clear, assign unfinished work, and stop before departure is delayed.",
     datePublished: "2025-06-03",
-    dateModified: "2026-11-21",
+    dateModified: "2026-12-07",
     sourceCheck: { date: "2026-11-21", scope: "Read Ready.gov Hurricanes (updated October 16, 2026): drains and gutters, outside furniture, shutters, secure records, charging, supplies and immediate compliance with local evacuation instructions. IBHS retains the November 2 research record and was not newly read. The work-handoff worksheet is editorial; no building, installation, utility, weather or local order was verified." },
     review: { date: "2026-11-21", scope: "Editorial review of near-term property tasks, clear exits and stop-work decisions, with a new Ready.gov check and an unfinished-task handoff worksheet. IBHS retains its earlier research date; no building, product installation, weather condition or local order was checked.", correction: "Removed warning upgrades as a universal work cutoff and separated existing protection from unfinished retrofit projects." },
     image: "/images/blog/how-to-prepare-your-home-for-a-hurricane.jpg",
@@ -527,6 +545,37 @@ export const blogPosts: BlogPost[] = [
         body:
           "Schedule structural improvements and inspection paperwork while conditions are calm. Florida homeowners considering a wind mitigation inspection should ask their insurer which credits are already applied, the annual wind premium before any proposed additional credit, and the additional discount the insurer can confirm. Use those figures to compare annual savings and inspection payback. A savings scenario does not establish eligibility, guarantee a lower renewal bill, or cover the cost of roof or shutter improvements. Home improvements also do not replace local evacuation instructions.",
         links: [{ href: "/tools/wind-mitigation-calculator/", label: "Compare a Florida wind mitigation savings scenario" }]
+      },
+      {
+        heading: "Use the December–May Off-Season for Structural and Insurance Checks",
+        body: "Between December and May, contractor backlogs are typically lighter and underwriting moratoriums from active tropical systems are absent. Use calm months for permanent opening protection, roof maintenance, drainage repairs, and insurance waiting-period checks rather than trying to solve structural or policy gaps inside a 72-hour forecast cone.",
+        table: {
+          caption: "Off-season property tasks vs. pre-storm deployment — planning guide, not an inspection or policy quote",
+          columns: [
+            "Preparedness area",
+            "Best completed off-season (Dec–May)",
+            "Pre-storm safe window only"
+          ],
+          rows: [
+            [
+              "Opening protection",
+              "Replace missing shutter anchors, test panel fit, or schedule rated window upgrades",
+              "Install existing labeled panels while outdoor conditions remain safe"
+            ],
+            [
+              "Roof and drainage",
+              "Hire qualified inspectors for roof-to-wall ties, shingle repairs, and tree trimming",
+              "Clear ground-level drains without climbing ladders or working near power lines"
+            ],
+            [
+              "Flood and wind policies",
+              "Verify separate flood waiting periods, percentage deductibles, and dwelling limits",
+              "Move paper and digital policy declarations into a waterproof portable folder"
+            ]
+          ],
+          note: "Always confirm insurer underwriting rules and state waiting periods directly with your carrier or licensed agent."
+        },
+        links: [{ href: "/blog/hurricane-insurance-deductibles-guide/", label: "Review percentage hurricane deductibles and separate flood coverage" }]
       },
       {
         heading: "Assign the Work Before the Departure Deadline",

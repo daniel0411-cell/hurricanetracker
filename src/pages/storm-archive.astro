@@ -32,7 +32,7 @@ try {
 const feedAvailable = isStormFeedAvailable(feed);
 const storms = feedAvailable ? feed!.storms! : [];
 const registryStorms = await readStormRegistry();
-const lastModified = "2026-11-04T00:00:00.000Z";
+const lastModified = "2026-12-07T00:00:00.000Z";
 const archiveIntents = [
   {
     title: "Find whether a named storm is active",
@@ -109,6 +109,14 @@ const namedStormArchives = [
     status: "Dissipated (August 13, 2026)",
     href: "/storm/2026-cristobal/",
     blurb: "A short-lived open-Atlantic fish storm — NHC data, timeline, and how the 2026 version compares with past Cristobal storms."
+  },
+  {
+    name: "Isaias",
+    code: "AL092026",
+    classification: "Major Hurricane (Cat 3 peak)",
+    status: "2026 Season's Sole Atlantic Hurricane",
+    href: "/hurricane-tracker/storm/isaias/",
+    blurb: "The 2026 Atlantic season's only hurricane, intensifying rapidly to Category 3 before impacting Florida — storm context and historical comparison."
   }
 ];
 const archiveWorkflows = [
@@ -261,9 +269,9 @@ const jsonLd = graph(
 
   <section class="band" aria-labelledby="named-archive-2026">
     <div class="inner">
-      <p class="eyebrow">2026 season archive</p>
+      <p class="eyebrow">2026 season archive (10 named storms · 1 hurricane · 1 major hurricane)</p>
       <h2 id="named-archive-2026">2026 Named Storm Archive Pages</h2>
-      <p class="answer">Final NHC records, timelines, impact summaries, and historical same-name comparisons for the 2026 Atlantic named storms. Each page preserves the storm's last recorded status and official source context.</p>
+      <p class="answer">NOAA's November 24, 2026 season wrap-up recorded 10 Atlantic named storms and a single hurricane (Isaias) under strong El Niño shear. Explore the archived 2026 storm pages below or <a href="/2026-hurricane-season/">review the full 2026 season summary</a>.</p>
       <div class="grid-3 section-grid">
         {namedStormArchives.map((storm) => (
           <article class="panel">

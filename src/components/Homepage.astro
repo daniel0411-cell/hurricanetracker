@@ -60,7 +60,7 @@ const selectedGuides = [
   if (!post?.figures?.[0]) throw new Error(`Missing sourced figure for ${guide.slug}`);
   return { ...guide, post, figure: post.figures[0] };
 });
-const lastModified = "2026-11-30T00:00:00.000Z";
+const lastModified = "2026-12-12T00:00:00.000Z";
 const atlanticNames = atlanticStorms.map((storm) => storm.name).filter(Boolean);
 const title = atlanticNames.length
   ? `Hurricane Tracker: ${atlanticNames.slice(0, 2).join(", ")} & NHC Map`
@@ -146,7 +146,8 @@ const jsonLd = graph(websiteSchema(), articleSchema({ title, description, url: s
             <p class="source-note caution-note">The 7-day percentage describes tropical cyclone formation in a development area. Use local alerts to assess hazards at your location.</p>
             <div class="text-links">
               <a href="https://www.nhc.noaa.gov/text/MIATWOAT.shtml">Read official NHC outlook &rarr;</a>
-              <a href="/hurricane-tracker/tropical-disturbances/">Atlantic disturbances</a>
+              <a href="/2026-hurricane-season/">2026 season wrap-up</a>
+              <a href="/hurricane-tracker/spaghetti-models/">Spaghetti models guide</a>
               <a href="/hurricane-tracker/gulf/">Gulf status</a>
             </div>
           </div>
@@ -185,6 +186,7 @@ const jsonLd = graph(websiteSchema(), articleSchema({ title, description, url: s
                 <a href="/tools/family-communication-plan/">Prepare your contact record &rarr;</a>
               </div>
             </div>
+            <p class="source-note" style="margin-top: 14px;">Off-season &amp; winter checks: <a href="/blog/how-el-nino-affects-hurricanes/">Strong El Niño winter Gulf &amp; Florida storm track</a> · <a href="/tracker/louisiana/">Louisiana NWS alerts</a> · <a href="/tools/wind-mitigation-calculator/">Wind-mitigation &amp; insurance savings check</a></p>
           </div>
         )}
       </div>
