@@ -101,6 +101,16 @@ export const topicPages: TopicPage[] = [
         ]
       },
       {
+        eyebrow: "2026 wrap-up & 2027 preview",
+        title: "2026 Final Sequence and the Official 2027 Atlantic Name List",
+        body: "The quiet 2026 Atlantic season ended on November 30 after reaching its 10th name, Josephine (Arthur through Josephine). Looking ahead, the 2027 Atlantic season rotates to the 2021 list: Ana, Bill, Claudette, Danny, Elsa, Fred, Grace, Henri, Imani, Julian, Kate, Larry, Mindy, Nicholas, Odette, Peter, Rose, Sam, Teresa, Victor, and Wanda. Imani appears for the first time, replacing retired name Ida. The World Meteorological Organization (WMO) Hurricane Committee meets each spring to evaluate whether any recent destructive storm names should be retired (for example, 2025's Melissa was retired in spring 2026 and replaced by Molly for future rotations).",
+        bullets: [
+          "2026 Atlantic season ended at name #10 (Josephine), with Isaias as the sole hurricane.",
+          "2027 Atlantic rotation starts with Ana, Bill, Claudette, Danny, Elsa, and includes new replacement name Imani.",
+          "WMO spring sessions determine any name retirements from the prior season; list placement never predicts storm strength."
+        ]
+      },
+      {
         eyebrow: "Name-list exercise",
         title: "Does a Repeated List Predict the Same Storms?",
         body: "Question: the official page says the Atlantic 2026 list will be used again in 2032. Does that establish that the two seasons will have the same number of storms or similar paths? Answer: no. It describes reuse of a naming list, subject to replacements, not future storm occurrence. The eastern Pacific explanation also describes a six-year rotation, while Central Pacific names appear in their own tables. Check that table's rules rather than applying an Atlantic assumption to every basin worldwide.",
@@ -122,7 +132,8 @@ export const topicPages: TopicPage[] = [
       { question: "Which hurricane basins does the NHC track?", answer: "NHC issues forecasts for the Atlantic and Eastern North Pacific. The Central Pacific Hurricane Center handles the Central North Pacific within its area of responsibility." },
       { question: "Do Atlantic and Pacific hurricanes use the same name list?", answer: "No. Atlantic, Eastern Pacific, and Central Pacific systems use separate naming sequences." },
       { question: "When does a tropical system receive a name?", answer: "A tropical cyclone receives a name when it reaches tropical-storm strength in its basin. A name on a seasonal list does not mean a storm has formed." },
-      { question: "Can a hurricane keep its name after crossing basins?", answer: "A cyclone can retain its identity when crossing a basin boundary, while forecast responsibility and advisory products may change. Check the latest official advisory source." }
+      { question: "Can a hurricane keep its name after crossing basins?", answer: "A cyclone can retain its identity when crossing a basin boundary, while forecast responsibility and advisory products may change. Check the latest official advisory source." },
+      { question: "What are the 2027 Atlantic hurricane names?", answer: "The official 2027 Atlantic rotating list is Ana, Bill, Claudette, Danny, Elsa, Fred, Grace, Henri, Imani (replacing retired Ida), Julian, Kate, Larry, Mindy, Nicholas, Odette, Peter, Rose, Sam, Teresa, Victor, and Wanda." }
     ]
   },
   {

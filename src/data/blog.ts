@@ -162,17 +162,21 @@ export const blogPosts: BlogPost[] = [
       {
       "href": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
       "label": "NOAA November 24, 2026 season summary: Atlantic/Pacific contrast"
+    },
+      {
+      "href": "https://tropical.colostate.edu/",
+      "label": "Colorado State University (CSU) Tropical Meteorology Project: seasonal hurricane discussions"
     }
     ],
     "imageCaption": "NOAA/NESDIS ocean-temperature illustration of an El Nino episode; historical background, not a current hurricane or current ENSO analysis.",
     "title": "How El Niño Affects Atlantic Hurricane Activity",
     "description": "Learn how El Niño can change Atlantic and Pacific hurricane patterns, why it does not control one storm, and how to use official forecasts safely.",
     "datePublished": "2026-09-09",
-    "dateModified": "2026-12-12",
+    "dateModified": "2026-12-19",
     "review": {
-      "date": "2026-12-12",
-      "scope": "Added December winter southern-storm-track context for Gulf and Florida coastal hazards during the 2026–2027 strong El Niño. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, or a 2027 storm-count forecast.",
-      "correction": "Added dated winter southern storm-track guidance linking strong El Niño conditions to off-season NWS flood and marine alert checks while keeping 2027 hurricane counts unpredicted."
+      "date": "2026-12-19",
+      "scope": "Updated with NOAA Climate Prediction Center's December 10, 2026 monthly ENSO diagnostic figures (El Niño Advisory, Niño-3.4 near +2.3°C, >81% Jan–Mar 2027 persistence, spring/summer ENSO-neutral transition) alongside CSU's December 10 early qualitative 2027 discussion. Does not issue a quantitative 2027 storm-count forecast or establish current local warnings.",
+      "correction": "Added exact December 10 NOAA CPC diagnostic metrics while keeping winter southern-storm-track alerts and CSU's qualitative 2027 background separate from April quantitative storm counts."
     },
     "image": "/images/blog/external/noaa-el-nino-sst.jpg",
     "imageAlt": "NOAA satellite image showing El Niño sea-surface temperature departure from normal across the Pacific Ocean.",
@@ -222,7 +226,7 @@ export const blogPosts: BlogPost[] = [
     },
       {
       "heading": "Winter Coastal Risk During the 2026–2027 Strong El Niño",
-      "body": "An El Niño that suppressed Atlantic hurricanes in summer and fall does not leave coastal communities hazard-free in winter. NOAA Climate Prediction Center outlooks heading into December 2026 indicate high odds (around 79%–81%) that strong El Niño conditions persist through January–March 2027, supporting an active southern storm track across the Gulf Coast and Florida. Non-tropical winter lows along that track can still produce heavy rain, coastal flooding, gale-force marine winds, and dangerous surf. Check local NWS alerts rather than relying on an empty tropical cyclone map.",
+      "body": "An El Niño that suppressed Atlantic hurricanes in summer and fall does not leave coastal communities hazard-free in winter. NOAA Climate Prediction Center's December 10, 2026 monthly diagnostic discussion maintains an El Niño Advisory with Niño-3.4 sea-surface temperature anomalies near +2.3°C and a greater than 81% chance that strong-to-very strong El Niño conditions persist through January–March 2027 before transitioning toward ENSO-neutral in April–August 2027 (with a slight lean toward La Niña by July–September 2027). During winter, this strong El Niño supports an active southern storm track across the Gulf Coast and Florida. Non-tropical winter lows along that track can still produce heavy rain, coastal flooding, gale-force marine winds, and dangerous surf. Check local NWS alerts rather than relying on an empty tropical cyclone map.",
       "links": [
         {
           "href": "/alerts/",
@@ -240,7 +244,7 @@ export const blogPosts: BlogPost[] = [
     },
       {
       "heading": "Does a Quiet 2026 Mean a More Active 2027?",
-      "body": "A quiet season does not establish that the next one must compensate with extra storms. The useful question is which conditions are expected during the next hurricane season, with what uncertainty. A forecast of a future ENSO phase also needs its stated target months: conditions expected over winter cannot simply be carried forward to the following August–October. This guide does not provide a 2027 storm-count prediction.",
+      "body": "A quiet season by itself never forces the next season to rebound—what matters is the physical state of the ocean and atmosphere during the upcoming peak months. On December 10, 2026, Colorado State University (CSU) researchers issued a rare early qualitative discussion noting a high likelihood of an above-normal 2027 Atlantic season. CSU highlighted two physical drivers: climate models strongly favor the current strong El Niño fading toward neutral or La Niña conditions by August–October 2027 (reducing wind shear), while tropical Atlantic Main Development Region (MDR) sea surface temperatures remain near record highs for December. Treat this December release as early qualitative background rather than a final storm count—CSU's formal quantitative 2027 forecast arrives in April 2027.",
       "table": {
         "caption": "Evidence to request before accepting a next-season claim",
         "columns": [
@@ -2841,11 +2845,11 @@ export const blogPosts: BlogPost[] = [
     "title": "Hurricane vs Typhoon vs Cyclone: What Is the Difference?",
     "description": "Compare hurricane, typhoon and tropical cyclone terminology, regional wind scales and official bulletins without assuming identical categories or local hazards.",
     "datePublished": "2026-08-10",
-    "dateModified": "2026-12-05",
+    "dateModified": "2026-12-13",
     "review": {
-      "date": "2026-12-05",
-      "scope": "Season-end reading guidance and illustrative verification exercises updated. Earlier source-check dates retain their stated coverage. This revision does not establish current local warnings, travel access, an ENSO outlook or a 2027 storm-count forecast.",
-      "correction": "Added a travel-focused basin/time-zone handoff example for December and cross-year Southern Hemisphere labels; no new current global storm claims or numeric regional thresholds."
+      "date": "2026-12-13",
+      "scope": "Added the early December 2026 cross-equatorial twin cyclone case study (Bertrand in the South-West Indian Ocean and Kaani in the North Indian Ocean) to illustrate hemisphere rotation and off-season global activity.",
+      "correction": "Added a real December 2026 cross-equatorial example alongside the fictional traveler handoff exercise without claiming U.S. coastal impacts or mixing agency wind scales."
     },
     "image": "/images/blog/hurricane-typhoon-vs-cyclone.png",
     "imageAlt": "A child stands in a museum in front of a large illuminated globe showing glowing hurricane symbols over different ocean basins.",
@@ -2905,6 +2909,15 @@ export const blogPosts: BlogPost[] = [
         "Record the actual date and time zone separately from the season label.",
         "Keep the source’s identifier; do not assign an Atlantic name or year solely from a familiar name.",
         "Do not treat a system listed in a global community thread as a verified threat to the U.S. coast."
+      ]
+    },
+      {
+      "heading": "December 2026 Case Study: Twin Cyclones Bertrand and Kaani Across the Equator",
+      "body": "In early December 2026—just days after the Atlantic hurricane season closed—satellite imagery captured a rare mirror-image pair of tropical systems straddling the equator in the Indian Ocean. Severe Tropical Cyclone Bertrand rapidly intensified in the South-West Indian Ocean to major-hurricane-equivalent strength over open water, while Tropical Storm Kaani spun simultaneously about 1,200 km away in the Northern Hemisphere near the Maldives. Because the Coriolis effect deflects air in opposite directions across the equator, Bertrand rotated clockwise in the Southern Hemisphere while Kaani rotated counterclockwise in the Northern Hemisphere. The pair illustrates why an empty North Atlantic tracker in December never means the global tropics are quiet.",
+      "bullets": [
+        "Hemisphere rotation: Southern Hemisphere cyclones spin clockwise; Northern Hemisphere hurricanes, typhoons, and cyclones spin counterclockwise.",
+        "Active December basins: The Australian, South Pacific, and South-West Indian Ocean cyclone seasons run across the Northern Hemisphere winter.",
+        "Separate authorities: Neither Bertrand nor Kaani fell under NHC Miami's advisory area—always read the regional meteorological service responsible for that basin."
       ]
     },
       {
@@ -3954,7 +3967,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Hurricane Home Hardening: Roof, Door and Window Checklist",
     "description": "Plan hurricane upgrades for roofs, garage doors and windows. Check ratings, installation records and contractor questions before a storm threatens your home.",
     "datePublished": "2026-08-14",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-12-19",
     review: {"date": "2026-11-23", "scope": "Replaced the generic closing action paragraph with a fictional enquiry table separating a defect, missing performance evidence, maintenance and a future upgrade. The table organizes household questions; it is not an inspection or engineering priority order.", "correction": "Limited resources do not make every unresolved item a purchase decision. Obtain the relevant professional findings before choosing scope; no universal upgrade ranking, price or return on investment is claimed. Earlier closeout and insurance distinctions remain."},
     sourceCheck: {"date": "2026-11-23", "scope": "Reread IBHS Home Upgrades and Annual Home Prep for professional roof assessment, rating-label and local garage-door requirements, annual servicing and the separate upgrade process. No visible publication or update date was found on either page. Earlier Ready.gov, NHC and pre-event sources were not reread. No building, code, product installation, contractor, cost or insurance incentive was evaluated."},
     "image": "/images/blog/hurricane-home-hardening-checklist.png",
@@ -4012,6 +4025,10 @@ export const blogPosts: BlogPost[] = [
           "FORTIFIED status, if pursued: obtain the designation documentation through the program's evaluation process. Do not relabel an ordinary reroofing invoice as a designation.",
           "Insurance status: submit the evidence requested by the insurer and obtain its decision separately. IBHS says a designation may qualify for an incentive; it does not promise one for every home or policy.",
           "Operating handover: have the installer explain the protection's deployment, storage and maintenance instructions. Identify missing hardware, inaccessible openings or assistance needs while there is time to resolve them."
+        ],
+        "links": [
+          { href: "/tools/wind-mitigation-calculator/", label: "Compare insurer-confirmed wind mitigation credits" },
+          { href: "/blog/hurricane-flood-insurance-guide-nfip/", label: "Pair off-season hardening with a separate flood-policy check" }
         ]
       },
       {
@@ -4225,7 +4242,7 @@ export const blogPosts: BlogPost[] = [
     "title": "Hurricane Flood Insurance: Check Coverage and Claim Evidence",
     "description": "Use an NFIP and private flood policy checklist to record coverage, dates, limits, deductibles and claim evidence, with a worked example and questions for your agent.",
     "datePublished": "2026-08-14",
-    "dateModified": "2026-11-13",
+    "dateModified": "2026-12-19",
     "image": "/images/blog/hurricane-flood-insurance-guide-nfip.png",
     "imageAlt": "A homeowner photographs flood damage and insurance documents with a tablet after a hurricane flooded the ground floor of a house.",
     "sections": [
@@ -4255,6 +4272,39 @@ export const blogPosts: BlogPost[] = [
           "Expired policy or uncertain payment: contact the provider promptly about the policy's status and what is required. Do not assume a late payment restores uninterrupted coverage or protects a loss that has already begun. Private-policy renewal and binding terms need their own review."
         ],
         "links": [{ href: "https://www.floodsmart.gov/get-insured/renew-a-policy", label: "Check FloodSmart's annual renewal and mortgage-payment guidance" }, { href: "https://www.floodsmart.gov/get-insured/buy-a-policy", label: "Read the NFIP waiting-period FAQ and its exceptions" }]
+      },
+      {
+        "heading": "Off-Season Flood Policy Audit (December–February): Why Calm Months Matter",
+        "body": "December through February is often the clearest administrative window to audit flood protection: no active Atlantic tropical cyclone is triggering temporary insurer binding restrictions, and a standard 30-day NFIP waiting period can run its full course months before June 1. Meanwhile, winter heavy-rain systems—especially along an active El Niño southern storm track across the Gulf Coast and Florida—still cause non-tropical street and coastal flooding. Pair your off-season flood review with roof and wind-mitigation documentation rather than waiting for the first named storm.",
+        "table": {
+          "caption": "Off-season flood & wind review tasks (December–February) — planning prompts, not policy quotes",
+          "columns": [
+            "Audit step",
+            "Why do it in winter",
+            "Written confirmation to save"
+          ],
+          "rows": [
+            [
+              "Verify separate flood policy",
+              "Allows the standard 30-day NFIP waiting period to finish well before peak season",
+              "Declarations page showing building/contents limits and effective date"
+            ],
+            [
+              "Check renewal & escrow payment",
+              "Prevents silent lapses when an annual policy does not auto-renew",
+              "Insurer-issued renewal confirmation, not just a mortgage escrow line"
+            ],
+            [
+              "Coordinate wind & flood gaps",
+              "Contractors and wind-mitigation inspectors have lighter off-season backlogs",
+              "Separate wind deductible endorsement and inspection/rating records"
+            ]
+          ]
+        },
+        "links": [
+          { href: "/tools/wind-mitigation-calculator/", label: "Compare a Florida wind-mitigation insurance scenario" },
+          { href: "/blog/hurricane-home-hardening-checklist/", label: "Plan off-season roof, door, and shutter documentation" }
+        ]
       },
       {
         "heading": "Worked Example: A Limit Is Not a Payment Estimate",

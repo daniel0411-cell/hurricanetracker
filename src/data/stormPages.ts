@@ -197,27 +197,27 @@ export const stormTrackerPages: StormTrackerPage[] = [
       {
         question: "Where can I find the latest Isaias position?",
         answer:
-          "The status section shows the latest available feed observation and timestamp. Isaias is post-tropical; follow the Weather Prediction Center for continuing updates and local NWS alerts for immediate hazards."
+          "Isaias dissipated in October 2026 after transitioning into a post-tropical cyclone over Alabama and handing off advisories to WPC. This page preserves the 2026 archive record; use the live hurricane tracker for any current Atlantic systems."
       },
       {
         question: "Did Isaias become a hurricane in 2026?",
         answer:
-          "The source excerpt on this page verifies the post-tropical classification in NHC public Advisory 15, not the storm's peak category or complete intensity history. Use the year-specific NHC archive and post-season report when available before assigning an earlier peak or landfall category."
+          "Yes. NOAA's November 24, 2026 season wrap-up confirms Isaias was the 2026 Atlantic season's sole hurricane and major hurricane, strengthening into a hurricane on October 8 and peaking at Category 3 intensity (120 mph) before impacting the Florida Panhandle. The Advisory 15 excerpt above preserves its later post-tropical handoff over Alabama; final best-track figures await the official NHC Tropical Cyclone Report."
       },
       {
         question: "Are watches or warnings in effect for Isaias?",
         answer:
-          "NHC's final Advisory 15 on October 10 reported no coastal watches or warnings in effect. Local flood warnings and other NWS alerts are separate and may persist after coastal warnings are discontinued."
+          "No. Isaias is a completed 2026 storm, and NHC's final Advisory 15 on October 10 discontinued all coastal watches and warnings. Always check current local NWS alerts separately for today's weather hazards."
       },
       {
-        question: "Which U.S. areas could receive heavy rain from Isaias?",
+        question: "Which U.S. areas received heavy rain from Isaias?",
         answer:
-          "The final NHC discussion highlighted the Tennessee Valley, Southern Appalachians and Southeast, including possible flash flooding and landslides. Follow current WPC rainfall products and local NWS alerts for amounts, timing and warnings in your area."
+          "NHC's final Advisory 15 highlighted heavy rain spreading into the Florida Panhandle, Alabama, Tennessee Valley, Southern Appalachians, and Southeast, with flash-flood and landslide risks. Final verified storm-total rainfall figures are documented in post-season NHC and WPC reports."
       },
       {
-        question: "Does Isaias have the same path as the 2020 storm?",
+        question: "Did 2026 Isaias follow the same path as the 2020 storm?",
         answer:
-          "No. The 2020 Hurricane Isaias track does not predict the 2026 storm. Use only the current 2026 NHC forecast, cone, hazard products, and local alerts for decisions."
+          "No. While 2020 Hurricane Isaias tracked along the U.S. East Coast, 2026 Hurricane Isaias impacted the Florida Panhandle and moved inland across Alabama. Reused storm names never predict a matching track or impact."
       }
     ]
   },

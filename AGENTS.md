@@ -89,6 +89,14 @@
 - **新增可索引页面必须同步** `src/lib/sitemapRoutes.ts`（按 section 分组注册：pages/tools/locations/blog），否则 sitemap 漏收
 - 新增博客文章改 `src/data/blog.ts` 的 `BlogPost[]`，**不要**改 `src/content/blog/*.md`
 
+## 搜索垃圾内容合规红线（2026-12 Google Spam Update）
+- **严控规模化扩页与门页（Scaled Content / Doorway Abuse）**：禁止为了抢词批量新建低差异的城市页、风暴页或模板化博客；优先深化现有高潜力页面，除非具备该地独有的官方疏散入口、本地规则与差异化案例。
+- **禁止纯公共数据搬运（Scraped / Aggregated Content）**：引用 NOAA / NHC / NWS / FEMA 公开信息时，必须叠加原创增量价值（跨洋盆/跨年份对比、读图步骤、核查表或站内工具联动），不得仅做公告复述。
+- **禁止批量刷日期与假更新**：仅在单页发生实质性事实补充、数据校对或指南重构时更新该页 `dateModified` / `contentDates.ts`，严禁为营造活跃感而批量刷新日期。
+- **禁止迎合 AI Overviews 的套话堆砌**：不在多页重复粘贴同质化 `Direct Answer` 或雷同 FAQ；每条 FAQ 须回答该页独有的具体问题。
+- **坚守 YMYL 事实边界**：不虚构专家署名或编造未来风暴个数；严格区分官方定性讨论、历史存档与实时接口状态；接口失败或数据过期时诚实提示，绝不包装成“无警报/安全”。
+- **定期治理重叠薄弱页**：在持续观察 GSC 数据基础上，优先合并低价值重叠页面而非盲目扩增 URL，避免站内自我竞争拉低全站质量分。
+
 ## 禁区（绝对禁止随意修改）
 - 不动 `package.json` 依赖（不加/不删/不升）
 - 不动 `astro.config.mjs` 的 i18n / site 字段（除非明确授权）

@@ -14,7 +14,10 @@ function htmlFor(pathname) {
     : [path.join(dist, pathname, "index.html"), path.join(dist, `${pathname}.html`), path.join(dist, pathname, "index.htm")];
   return candidates.find((file) => fs.existsSync(file)) ?? candidates[0];
 }
-function match(text, regex) { return regex.exec(text)?.[1]?.trim() ?? ""; }
+function match(text, regex) {
+  const m = regex.exec(text);
+  return (m?.[1] ?? m?.[2] ?? "").trim();
+}
 function sourceCandidatesFor(pathname) {
   const segments = pathname.split("/").filter(Boolean);
   const candidates = [];
@@ -38,7 +41,7 @@ const rows = urls.map((pathname) => {
   const sourceFiles = sourceCandidatesFor(pathname);
   const renderMode = html ? "static" : sourceFiles.length ? "server" : "unknown";
   const title = match(html, /<title>(.*?)<\/title>/is);
-  const description = match(html, /<meta\s+name=["']description["']\s+content=["']([^"']+)/i);
+  const description = match(html, /<meta\s+name=["']description["']\s+content=(?:"([^"]*)"|'([^']*)')/i);
   const h1 = match(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const canonical = match(html, /<link\s+rel=["']canonical["']\s+href=["']([^"']+)/i);
   const issues = [];
