@@ -202,7 +202,7 @@ export const stormTrackerPages: StormTrackerPage[] = [
       {
         question: "Did Isaias become a hurricane in 2026?",
         answer:
-          "Yes. NOAA's November 24, 2026 season wrap-up confirms Isaias was the 2026 Atlantic season's sole hurricane and major hurricane, strengthening into a hurricane on October 8 and peaking at Category 3 intensity (120 mph) before impacting the Florida Panhandle. The Advisory 15 excerpt above preserves its later post-tropical handoff over Alabama; final best-track figures await the official NHC Tropical Cyclone Report."
+          "Yes. NOAA's November 24, 2026 season wrap-up and post-season summaries confirm Isaias was the 2026 Atlantic season's sole hurricane and major hurricane—strengthening into a hurricane on October 8 (tying 1905 for the latest first hurricane on record in the Atlantic) and peaking at Category 3 intensity (105 kt / 120 mph, 958–959 mb) before impacting the Florida Panhandle. The Advisory 15 excerpt above preserves its later post-tropical handoff over Alabama; full best-track details are published in NHC's Tropical Cyclone Report archive."
       },
       {
         question: "Are watches or warnings in effect for Isaias?",
@@ -263,7 +263,7 @@ export const stormTrackerPages: StormTrackerPage[] = [
       {
         question: "Is Tropical Storm Dolly active right now?",
         answer:
-          "Check the live status section and official NHC advisory links on this page. If Dolly appears in the current feed, the page shows its latest position and update time; if not, the page clearly marks the storm as no longer active."
+          "No. The 2026 Atlantic hurricane season ended on November 30, and 2026 Dolly is no longer active. This page preserves the historical 2008 NHC intensity comparison and archived lookup context; check the live hurricane tracker for any current NHC systems."
       },
       {
         question: "Where is Tropical Storm Dolly headed?",
@@ -319,7 +319,7 @@ export const stormTrackerPages: StormTrackerPage[] = [
       {
         question: "Is Tropical Storm Edouard active right now?",
         answer:
-          "Check the separately dated current-feed status and official NHC products. The two historical bulletins here cover the naming transition, not the final track or today's activity. An unavailable feed cannot establish inactivity."
+          "No. The 2026 Atlantic hurricane season concluded on November 30, and 2026 Tropical Storm Edouard has long since dissipated. The two archived NHC bulletins below preserve its naming transition as an educational reading record; use the live tracker for current basin status."
       },
       {
         question: "Has Edouard ever hit the United States?",
@@ -373,7 +373,7 @@ export const stormTrackerPages: StormTrackerPage[] = [
       {
         question: "Is Tropical Storm Fay still active?",
         answer:
-          "The September 29, 2026 bulletin identifies Fay as post-tropical and ends NHC public advisories while forecasting later dissipation. It does not verify that later outcome or today's conditions. Check the current-feed status and official sources separately."
+          "No. Fay transitioned to a post-tropical cyclone on September 29, 2026 (NHC Advisory 39) and dissipated shortly afterward, and the 2026 Atlantic season ended on November 30. This page preserves the archived operational bulletin; check the live tracker for current activity."
       },
       {
         question: "Did Fay ever make landfall in the United States?",

@@ -16,6 +16,8 @@ const excludedSourcePatterns = [
   /^rss\.xml\.ts$/,
   /^search-index\.json\.ts$/,
   /^sitemap(?:-[a-z]+)?\.xml\.ts$/,
+  /^city\//,
+  /^state\/(florida|texas|louisiana|north-carolina|south-carolina|georgia|virginia|alabama|mississippi)\//,
   /\/_data\//,
   /\[[^\]]+\]/
 ];
@@ -102,7 +104,9 @@ const dataRoutes = unique([
   ...topicPages.map((page) => `/hurricane-tracker/${page.slug}/`),
   ...hurricaneCities.map((city) => `/hurricane-tracker/city/${city.slug}/`),
   ...stormTrackerPages.map((storm) => `/hurricane-tracker/storm/${storm.slug}/`),
-  ...localPreparednessPages.map((page) => page.kind === "state" ? `/state/${page.slug}/preparedness/` : `/city/${page.slug}/hurricane-tracker/`),
+  ...localPreparednessPages
+    .filter((page) => page.kind === "state" && !coastalStates.some((state) => state.slug === page.slug))
+    .map((page) => `/state/${page.slug}/preparedness/`),
   ...BLOG_CATEGORY_PAGES.map((category) => `/blog/category/${category.slug}/`),
   ...blogPosts.map((post) => `/blog/${post.slug}/`)
 ]);

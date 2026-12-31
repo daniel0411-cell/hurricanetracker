@@ -1036,7 +1036,7 @@ export const blogPosts: BlogPost[] = [
     title: "Hurricane Power Outage Plan for Food, Medicine, and Devices",
     description: "Prepare for a hurricane power outage with a practical plan for food safety, refrigerated medicine, medical equipment, charging, water, generators, and communication.",
     datePublished: "2026-08-04",
-    dateModified: "2026-11-21",
+    dateModified: "2026-12-21",
     sourceCheck: {date: "2026-11-21",scope: "Reread FoodSafety.gov Food Safety During Power Outage (last reviewed August 8, 2024): closed-door holding estimates, refrigerated exposure conditions, food-specific rows, refreezing and the ice-cream exception. Existing Ready.gov water and generator checks retain their prior dates. No medicine product, household temperature history or current service availability checked."},
     image: "/images/blog/hurricane-power-outage-food-medicine-plan.png",
     imageAlt: "A portable generator operates outdoors away from a home while emergency lights and supplies are ready for a power outage.",
@@ -1127,6 +1127,11 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Keep a Paper Copy Without Creating a Shared Medical File",
         body: "The outage planner's record fields hold observations, care-provider instructions, contacts, additional supplies and unresolved decisions. They remain in the open page only, without submission or saved browser storage; leaving or reloading loses them. Print a copy before connectivity fails and protect it as you would other household health information. Keep enough detail to act offline, but do not add account passwords or unnecessary diagnoses. Update the paper record when power returns, when it fails again or when a provider changes instructions. A restored light does not by itself confirm safe food, usable medicine or a cleared evacuation route."
+      },
+      {
+        heading: "Winter Outages: Do Not Store Food in Snow or Freeze Refrigerated Medicine",
+        body: "Power outages are not limited to hurricane season—winter ice storms, nor'easters, and heavy rain systems along an active El Niño southern storm track can knock out service for days. Cold outdoor air does not make food or medication storage automatic. Direct sunlight can warm food sitting in snow above 40°F even when air temperatures feel cold, and animals can contaminate outdoor items. Instead, use snow or outdoor ice inside an insulated cooler with a thermometer. Likewise, refrigerated medications such as insulin generally must be kept cool without freezing; ask your pharmacist for exact cold-weather storage limits.",
+        links: [{ href: "/tools/power-outage-planner/", label: "Organize year-round food, medicine, and backup-power prompts" }]
       },
       {
         heading: "Generator and Charging Safety",
@@ -2843,13 +2848,13 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     "title": "Hurricane vs Typhoon vs Cyclone: What Is the Difference?",
-    "description": "Compare hurricane, typhoon and tropical cyclone terminology, regional wind scales and official bulletins without assuming identical categories or local hazards.",
+    "description": "Compare hurricanes, typhoons, super typhoons, cyclones, and tornadoes by ocean basin, wind thresholds, rotation, and scale in one clear guide.",
     "datePublished": "2026-08-10",
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-30",
     "review": {
-      "date": "2026-12-13",
-      "scope": "Added the early December 2026 cross-equatorial twin cyclone case study (Bertrand in the South-West Indian Ocean and Kaani in the North Indian Ocean) to illustrate hemisphere rotation and off-season global activity.",
-      "correction": "Added a real December 2026 cross-equatorial example alongside the fictional traveler handoff exercise without claiming U.S. coastal impacts or mixing agency wind scales."
+      "date": "2026-12-30",
+      "scope": "Added Super Typhoon wind threshold comparison and a four-column Hurricane vs. Typhoon vs. Cyclone vs. Tornado quick-reference table; simplified readability by removing formulaic fictional exercise phrasing.",
+      "correction": "Replaced the fictional traveler exercise with practical Super Typhoon and Tornado comparisons while keeping agency wind-scale distinctions intact."
     },
     "image": "/images/blog/hurricane-typhoon-vs-cyclone.png",
     "imageAlt": "A child stands in a museum in front of a large illuminated globe showing glowing hurricane symbols over different ocean basins.",
@@ -2921,37 +2926,56 @@ export const blogPosts: BlogPost[] = [
       ]
     },
       {
-      "heading": "A Destination Check for Travelers and Family Contacts",
-      "body": "Fictional reading exercise: a U.S. reader sees a December headline about a cyclone near a Pacific island while HurricaneHub lists no NHC systems. Those statements need not conflict: the page and headline can cover different basins. Before changing a trip, find the destination’s official meteorological service and local emergency authority, confirm the island or coastline actually covered, and read the full bulletin’s valid period in its stated time zone. Check transport or facility access with the operator separately. If the responsible local source cannot be reached, report that information gap rather than using a U.S. tracker as a worldwide all-clear.",
+      "heading": "Typhoon vs. Super Typhoon: When Does a Typhoon Become 'Super'?",
+      "body": "In the western North Pacific, the Joint Typhoon Warning Center (JTWC) designates a system as a Super Typhoon once its 1-minute maximum sustained winds reach at least 150 mph (130 knots / 241 km/h). That threshold roughly corresponds to a high-end Category 4 or Category 5 hurricane on the Atlantic Saffir-Simpson scale. Keep in mind that the Japan Meteorological Agency (JMA)—the official regional warning center for the western North Pacific—uses 10-minute sustained winds and labels top-tier systems 'Violent Typhoons' rather than 'Super Typhoons,' so headlines from different agencies can list slightly different wind numbers for the same storm.",
+      "bullets": [
+        "Standard Typhoon: sustained winds starting at 74 mph (1-minute average, JTWC) or 64 kt (10-minute average, JMA).",
+        "Super Typhoon (JTWC): 1-minute sustained winds of 150 mph (130 kt) or higher—comparable to a high Category 4 or Category 5 Atlantic hurricane.",
+        "Always check whether a bulletin reports 1-minute or 10-minute sustained winds before comparing numbers across agencies."
+      ]
+    },
+      {
+      "heading": "Tornado vs. Hurricane, Typhoon, and Cyclone",
+      "body": "People often confuse tornadoes with typhoons or hurricanes because all of them involve destructive spinning winds. In reality, they are completely different weather systems in size, lifespan, and where they form. Hurricanes, typhoons, and cyclones are massive warm-ocean weather systems hundreds of miles wide that last for days or weeks; tornadoes are compact, violently rotating columns of air that typically form over land from severe thunderstorms (and sometimes inside a hurricane's outer rain bands) and last minutes.",
       "table": {
-        "caption": "Carry these details between products",
+        "caption": "Quick comparison: Hurricane vs. Typhoon vs. Cyclone vs. Tornado",
         "columns": [
-          "Detail",
-          "Why it matters"
+          "Storm type",
+          "Where it forms",
+          "Typical width & lifespan",
+          "Primary hazards"
         ],
         "rows": [
           [
-            "Basin, location and storm identifier",
-            "Similar names or regional terminology do not prove the reports describe one system."
+            "Hurricane",
+            "North Atlantic & Eastern/Central North Pacific (warm ocean)",
+            "100–600+ miles wide; lasts days to weeks",
+            "Storm surge, extreme wind, inland flooding, embedded tornadoes"
           ],
           [
-            "Issue date/time and valid period",
-            "Different time zones and cross-year labels can make apparent disagreements."
+            "Typhoon / Super Typhoon",
+            "Western North Pacific (warm ocean)",
+            "100–600+ miles wide; lasts days to weeks",
+            "Storm surge, extreme wind, torrential rain, landslides"
           ],
           [
-            "Agency, classification and wind definition",
-            "A category or numerical wind value must retain its source’s scale and averaging period."
+            "Tropical Cyclone",
+            "Indian Ocean, Australian region & South Pacific (warm ocean)",
+            "100–600+ miles wide; lasts days to weeks",
+            "Storm surge, destructive wind, coastal & river flooding"
           ],
           [
-            "Local warning and required action",
-            "A foreign tracking estimate is not a replacement for the destination’s public instructions."
+            "Tornado",
+            "Mostly over land from severe thunderstorms (or hurricane rain bands)",
+            "Yards to ~1–2 miles wide; usually lasts seconds to minutes",
+            "Extreme localized wind shear and flying debris"
           ]
         ]
       },
       "links": [
         {
-          "href": "/blog/official-hurricane-information-sources-rumor-verification/",
-          "label": "Keep an original-source verification record for a shared headline"
+          "href": "/blog/saffir-simpson-hurricane-wind-scale-explained/",
+          "label": "Compare Atlantic Category 1–5 hurricane wind thresholds"
         }
       ]
     },
@@ -4417,7 +4441,7 @@ export const blogPosts: BlogPost[] = [
     title: "Hurricane Generator Safety: How to Avoid Carbon Monoxide Poisoning",
     description: "Use portable generators safely during hurricane outages: outdoor placement, CO alarms, fuel handling, extension cords, and medical-device planning.",
     datePublished: "2026-08-16",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-21",
     review: { date: "2026-11-10", scope: "Editorial review of setup readiness, connection limits and alternatives when a location is unusable, retaining the October 27 CDC/CPSC research and illustration. Sources were not newly read; no generator, installation, load calculation or medical-device compatibility was inspected.", correction: "Distinguished owning equipment from a usable power plan and a transfer switch from a source of electricity." },
     sourceCheck: { date: "2026-10-27", scope: "CDC and CPSC generator placement, CO alarms and emergency response, plus the unaltered CDC illustration. Not a product-manual, site-specific electrical or current local emergency-order review." },
     image: "/images/blog/hurricane-power-outage-food-medicine-plan.png",
@@ -4475,6 +4499,15 @@ export const blogPosts: BlogPost[] = [
             "href": "/blog/hurricane-safety-seniors-children-disability/",
             "label": "Plan accessible transport, equipment support and a suitable receiving destination"
           }
+        ]
+      },
+      {
+        heading: "Winter Storm & Cold-Weather Outage Precautions",
+        body: "Carbon monoxide poisoning spikes during winter power outages as well as after hurricanes. Freezing rain, snow, or cold wind often tempt households to pull a portable generator into a partially open garage, onto a covered porch, or inside a shed to keep it dry—none of those spaces is safe. Keep the generator outdoors more than 20 feet from doors, windows, and vents, and never use a gas oven, stovetop, charcoal grill, or camping stove to heat an indoor room. If heavy snow or ice prevents safe outdoor placement, rely on battery backup or relocate to a heated destination rather than compromising ventilation.",
+        bullets: [
+          "Never heat a home with a gas stove, oven, charcoal grill, or outdoor camp heater.",
+          "Keep outdoor exhaust vents and furnace flues clear of snowdrifts and ice during winter storms.",
+          "Use only a manufacturer-approved open-sided canopy designed for wet-weather generator operation—never an enclosed tent or shed."
         ]
       },
       {

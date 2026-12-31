@@ -102,13 +102,15 @@ const stormEntries: Entry[] = stormTrackerPages.map((storm) => ({
   body: [storm.name, storm.basin, storm.primaryKeywords.join(" "), storm.trackerFocus.join(" ")].join(" ")
 }));
 
-const localPreparednessEntries: Entry[] = localPreparednessPages.map((page) => ({
-  title: page.title,
-  url: page.kind === "state" ? `/state/${page.slug}/preparedness/` : `/city/${page.slug}/hurricane-tracker/`,
-  description: page.description,
-  category: "Preparedness",
-  body: [page.name, page.stateName, page.risk.join(" "), page.evacuation.join(" "), page.faqs.map((faq) => `${faq.question} ${faq.answer}`).join(" ")].join(" ")
-}));
+const localPreparednessEntries: Entry[] = localPreparednessPages
+  .filter((page) => page.kind === "state" && !coastalStates.some((state) => state.slug === page.slug))
+  .map((page) => ({
+    title: page.title,
+    url: `/state/${page.slug}/preparedness/`,
+    description: page.description,
+    category: "Preparedness",
+    body: [page.name, page.stateName, page.risk.join(" "), page.evacuation.join(" "), page.faqs.map((faq) => `${faq.question} ${faq.answer}`).join(" ")].join(" ")
+  }));
 
 const stormArchiveEntries: Entry[] = stormArchivePages.map((archive) => ({
   title: archive.title,

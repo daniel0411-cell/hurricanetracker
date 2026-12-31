@@ -653,14 +653,13 @@ export const topicPages: TopicPage[] = [
         ]
       },
       {
-        eyebrow: "Image-reading task",
-        title: "Can You Recover a Wind Speed From the Left Panel?",
-        body: "Question: a reader points at a bright color in the left Michael panel and calls it a 120-knot wind. What must be corrected? Answer: that panel is labeled DBZ, a reflectivity product, so its color cannot be read as knots. The right panel has a KTS velocity legend, but even that product does not by itself certify sustained wind at a property. A useful caption names the storm, year, panel, product, legend and source, then describes only what those fields support.",
+        eyebrow: "Three perspectives",
+        title: "What a Hurricane Looks Like From Space, Radar, and the Ground",
+        body: "A hurricane looks dramatically different depending on how you observe it. From weather satellites in space, mature hurricanes form a bright white spiral of clouds 200 to 600+ miles wide with a dark, clear circular eye at the center. On Doppler radar near the coast, you see concentric rings of heavy rain (yellows, reds, and purples) wrapping around the eyewall, while velocity radar maps show opposing inbound and outbound wind bands. From the ground, you rarely see a neat spiral—instead, you experience darkening low clouds, sheets of horizontal rain, howling gusts, and sudden eerie calm if the eye passes overhead before the opposite eyewall strikes from the reverse direction.",
         bullets: [
-          "Your observation can say that the historical reflectivity image shows an eye and surrounding precipitation structure.",
-          "It cannot assign a household wind speed, evacuation zone or road condition from that appearance.",
-          "If a shared image lacks its product label or time, mark those fields missing and open the original source before interpreting it.",
-          "During a real event, use current warnings and local instructions; a clear-looking eye or a break in rain is not an all-clear."
+          "From satellite (visible & infrared): broad white cloud canopy, spiral outflow feathers, and a distinct circular eye in strong hurricanes.",
+          "From Doppler radar: reflectivity (dBZ) highlights heavy rain bands and the eyewall ring; radial velocity (knots) tracks wind direction toward and away from the radar.",
+          "From the ground: thick gray overcast, driving rain squalls, rising coastal water, and a deceptive temporary lull if the eye moves directly overhead."
         ]
       },
       { eyebrow: "Safety", title: "A Dramatic Image Does Not Show Every Hazard", body: "A storm can look organized without threatening your location, or look less symmetrical while producing dangerous local impacts. Use official data and local warnings.", bullets: ["Wind and gust forecasts", "Storm surge and coastal flooding", "Rainfall and river flooding", "Tornado and outage risk"] }

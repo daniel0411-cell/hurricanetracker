@@ -42,13 +42,15 @@ const pageRoutes: SitemapRoute[] = [
   { path: "storm/2026-arthur/", lastmod: updated, priority: "0.7", changefreq: "weekly", section: "pages" },
   { path: "storm/2026-bertha/", lastmod: updated, priority: "0.7", changefreq: "weekly", section: "pages" },
   { path: "storm/2026-cristobal/", lastmod: updated, priority: "0.7", changefreq: "weekly", section: "pages" },
-  ...localPreparednessPages.map((page) => ({
-    path: page.kind === "state" ? `state/${page.slug}/preparedness/` : `city/${page.slug}/hurricane-tracker/`,
-    lastmod: page.dateModified ?? updated,
-    priority: page.kind === "state" ? "0.8" : "0.7",
-    changefreq: "monthly",
-    section: "pages" as const
-  })),
+  ...localPreparednessPages
+    .filter((page) => page.kind === "state" && !coastalStates.some((state) => state.slug === page.slug))
+    .map((page) => ({
+      path: `state/${page.slug}/preparedness/`,
+      lastmod: page.dateModified ?? updated,
+      priority: "0.8",
+      changefreq: "monthly",
+      section: "pages" as const
+    })),
   { path: "decision-guide/", lastmod: blogLastMod, priority: "0.8", changefreq: "monthly", section: "pages" },
   { path: "about/", lastmod: updated, priority: "0.8", changefreq: "monthly", section: "pages" },
   { path: "contact/", lastmod: "2026-09-07T00:00:00.000Z", priority: "0.5", changefreq: "yearly", section: "pages" },

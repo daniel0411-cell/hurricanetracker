@@ -47,16 +47,16 @@ const stormNameLinks: Record<string, string> = {
   Isaias: "/hurricane-tracker/storm/isaias/"
 };
 const namedStorms = new Set([...activeNames, ...archivedNames]).size;
-const lastModified = "2026-12-13T00:00:00.000Z";
+const lastModified = "2026-12-30T00:00:00.000Z";
 const feedCheckedAt = feed?.updatedAt ?? feed?.fetchedAt;
 const activeStormNames = storms.map((storm) => storm.name).filter(Boolean);
 const currentAnswer = !feedAvailable
   ? "Current NHC data is temporarily unavailable. Check official NHC advisories and local NWS alerts for current conditions."
   : storms.length ? `The latest NHC Atlantic feed lists ${storms.length} active system${storms.length === 1 ? "" : "s"}${activeStormNames.length ? `: ${activeStormNames.join(", ")}` : ""}.` : "The latest NHC Atlantic feed lists no active Atlantic tropical cyclones.";
-const title = "2026 Hurricane Season Tracker | Dates, Storms & NHC Updates";
+const title = "2026 Atlantic Hurricane Season Summary: 10 Storms & Isaias";
 const description = feedAvailable
-  ? `2026 Atlantic season summary, storm names and current NHC status. Separate NOAA's dated season totals from live conditions. ${storms.length ? `${storms.length} active system${storms.length === 1 ? "" : "s"}.` : "No active Atlantic systems in the verified feed."}`
-  : "2026 Atlantic season summary and storm names. Current NHC status is unavailable; check official advisories and local alerts.";
+  ? `2026 Atlantic hurricane season final summary: 10 named storms, 1 major hurricane (Isaias), low ACE under strong El Niño, storm names, and 2027 outlook context.`
+  : "2026 Atlantic hurricane season summary: 10 named storms, 1 major hurricane (Isaias), storm names, and 2027 outlook context.";
 const verifiedLabel = feedCheckedAt ? new Date(feedCheckedAt).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" }) : "unavailable";
 const faqs = [
   { question: "When is the 2026 hurricane season?", answer: "The Atlantic hurricane season runs from June 1 through November 30. Tropical cyclones can occur outside those dates, so official outlooks remain the source for current conditions." },
