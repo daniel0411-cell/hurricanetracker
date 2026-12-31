@@ -709,7 +709,7 @@ export const blogPosts: BlogPost[] = [
     title: "Hurricane Emergency Kit Checklist",
     description: "Check hurricane kit supplies against actual needs: count usable water, test food and power, separate carry bags, and track missing essentials before buying.",
     datePublished: "2026-07-29",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-31",
     review: {
       date: "2026-11-30",
       scope: "Merged the overlapping preparedness topic into this maintained inventory guide; reviewed ownership, access and change-triggered maintenance against the existing source record. Kit sources were not reread today.",
@@ -762,7 +762,7 @@ export const blogPosts: BlogPost[] = [
           }
         ],
         table: {
-          caption: "Fictional inventory: quantity alone does not show readiness",
+          caption: "Sample 3-day household supply check (4-person baseline)",
           columns: [
             "Item and target",
             "What is actually available",
@@ -819,7 +819,7 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       { question: "Is a three-day hurricane kit always enough?", answer: "No. Ready.gov calls for several days of supplies and household-specific planning. Three days is one arithmetic example; local guidance, access, health needs and likely disruption can require a different plan." },
-      { question: "How much water is a four-person household short if it has eight gallons?", answer: "For a three-day exercise at one gallon per person per day, the baseline target is 12 gallons and the shortfall is four. A seven-day exercise gives a 28-gallon target and 20-gallon shortfall. Add extra household needs separately." },
+      { question: "How much drinking water should I store per person for a hurricane?", answer: "Ready.gov recommends storing at least 1 gallon of water per person per day for several days—3 gallons per person for a 3-day baseline, or 7 gallons for a week-long outage—plus extra water for pets, infants, and medical needs." },
       { question: "Should I carry the whole home kit when evacuating?", answer: "Prepare a manageable carry bag and confirm the actual transport and equipment arrangements. Home reserves and travel supplies serve different needs. Do not delay an ordered departure to load optional items." },
       { question: "How many days of prescription medicine should I pack?", answer: "Confirm quantity, refills, storage and transport with your pharmacist or clinician. A generic checklist cannot determine an individual's treatment needs, and you should not change doses to fit a kit." }
     ]
@@ -2658,7 +2658,7 @@ export const blogPosts: BlogPost[] = [
     "title": "How to Read Hurricane Spaghetti Models: A Practical Guide",
     "description": "Read hurricane spaghetti plots by checking initialization time, model families and forecast hours. Work through a historical Danny example and separate guidance from warnings.",
     "datePublished": "2026-08-10",
-    "dateModified": "2026-12-05",
+    "dateModified": "2026-12-31",
     "image": "/images/blog/hurricane-spaghetti-models.png",
     "imageAlt": "Editorial illustration of a meteorologist reviewing colorful hurricane model tracks on a monitor.",
     "imageCaption": "AI-generated editorial illustration, not an observed operations-center photograph or current forecast. The worked example links to an original NWS teaching slide.",
@@ -2725,12 +2725,12 @@ export const blogPosts: BlogPost[] = [
       ]
     },
       {
-      "heading": "Worked Claim Audit: A “Next Weekend” Screenshot",
-      "body": "Fictional exercise, not an actual social post or forecast: a caption says “a hurricane hits next weekend,” but the crop shows only pressure contours and a 00Z cycle. You cannot identify the run date, full valid time, units or intensity product. The defensible result is “the crop is insufficient to verify this claim,” not “the hurricane is confirmed” or “there can be no danger.” Find the complete original chart. If it identifies a long-range model scenario, describe it as that scenario and check current NHC/local products for the decisions you actually face. A pressure-field animation can illustrate a possibility while still failing to support the certainty in its caption.",
+      "heading": "How to Spot a Misleading Spaghetti Chart on Social Media",
+      "body": "Viral posts often crop a long-range pressure map with a dramatic caption like 'a hurricane hits next weekend,' leaving out the run date, valid time, and model name. Before taking a shared screenshot seriously, look for the full original chart: confirm which day the model initialized, whether the system is even a tropical cyclone yet, and whether NHC's official Tropical Weather Outlook mentions it. One isolated 7-to-10-day model run is a weather possibility, not a confirmed landfall.",
       "bullets": [
-        "Keep the source graphic separate from the author’s interpretation; a genuine image can carry an unsupported caption.",
-        "Do not create a landfall probability from repeated screenshots of the same model family.",
-        "If a later run changes, record the new initialization and match valid times. A changed forecast is not an observed storm moving."
+        "Always check the model run date and forecast hour—cropped animations often hide that the run is days old or 10 days out.",
+        "Do not treat repeated screenshots of the same model family as independent confirmation.",
+        "When a newer run shifts track, compare the same valid time rather than assuming a storm suddenly jumped."
       ]
     },
       {
@@ -2779,13 +2779,13 @@ export const blogPosts: BlogPost[] = [
         "body": "Increasing separation tells you that displayed center-track predictions disagree at those lead times. Two clusters are a reason to examine the forecaster's explanation of alternative scenarios, not to draw a new warning area yourself. A tight cluster does not prove accuracy: related models can share data or errors, and omitted outcomes are not impossible. Do not turn the fraction of visible lines crossing a state into a landfall probability. Display choices, missing members and unequal model families make that arithmetic misleading. Likewise, do not discard an outlier solely because it is alone."
       },
       {
-        "heading": "Worked Time Match: 72 Hours Is Not Always the Same Future",
-        "body": "Fictional arithmetic exercise, not points extracted from the Danny or Joaquin charts: run A starts November 10 at 00 UTC. Its 72-hour point is valid November 13 at 00 UTC. Run B starts November 10 at 12 UTC. Its 72-hour point is valid November 13 at 12 UTC, twelve hours later. To compare the November 13 00 UTC prediction, look for run B's 60-hour point if the product supplies one. Keep both initialization times and the shared valid time beside the positions. If the chart does not label that lead, the comparison is unresolved; do not invent a point or silently treat its endpoint as the missing time.",
-        "bullets": ["Same lead, different cycle: can refer to different future times.", "Same valid time, different cycle: can show a forecast revision, not observed storm motion.", "Same valid time, different models: can show guidance disagreement, not a measured track error.", "Actual error: requires an appropriate observation or analyzed position for that valid time; two forecasts alone cannot establish it."]
+        "heading": "Why Model Runs From Different Cycles Don't Line Up",
+        "body": "Model plots are labeled in forecast hours (like 24h, 48h, or 72h) from when the computer run started, not from a fixed calendar clock. A 72-hour point from a 00Z model run predicts 12 hours earlier than the 72-hour point from a 12Z run. When comparing two updates, match the exact valid date and time (for example, comparing a 00Z run's 72-hour point against a 12Z run's 60-hour point) so you see true forecast adjustments rather than a 12-hour clock offset.",
+        "bullets": ["Same lead hour, different cycle: points to different times on the calendar.", "Same valid time, different cycle: shows how the forecast shifted between runs.", "Same valid time, different models: shows where competing models disagree."]
       },
       {
-        "heading": "Reading Check: Does Eight Out of Ten Mean 80 Percent?",
-        "body": "Imagine a provider displays ten tracks and eight cross a state. The fraction is eight-tenths of the displayed lines, but it is not a verified 80 percent landfall probability. First ask whether those lines are related ensemble members, deterministic forecasts, consensus aids, duplicated guidance or a selected subset. This exercise does not supply a replacement probability; its answer is that the plotted count alone cannot establish one. Keep the official discussion's assessment and uncertainty distinct from your count, and use the applicable local warnings rather than drawing a new evacuation boundary around the cluster."
+        "heading": "Does Eight Out of Ten Lines Mean an 80% Landfall Chance?",
+        "body": "No. If a chart shows ten spaghetti lines and eight cross a coastline, that only means eight of the displayed lines went there—not an 80% probability of a strike. Some lines may come from closely related ensemble members or duplicated aids, while other scenarios may be left off the graphic. Use NHC's official wind-speed probability and forecast discussion products for real risk odds instead of counting lines on a chart."
       },
       {
         "heading": "Read Speed From Time Labels, Not Line Shape",
@@ -3042,7 +3042,7 @@ export const blogPosts: BlogPost[] = [
     title: "Hurricane Storm Surge Forecasts: Read Flood Maps and Alerts",
     description: "Learn how to read NHC storm surge forecasts, water depth above ground, watches and warnings, and local evacuation zones before coastal flooding arrives.",
     datePublished: "2026-08-11",
-    dateModified: "2026-11-10",
+    dateModified: "2026-12-31",
     review: { date: "2026-11-10", scope: "Editorial review of water reference levels, coastline explanations and map comparisons, retaining the October 27 NHC teaching-map evidence. Sources were not newly read; no current surge, tide gauge, road or evacuation instruction was checked.", correction: "Removed deterministic coastline and speed comparisons and added an explicitly fictional datum calculation that cannot establish flood depth at a building." },
     image: "/images/blog/hurricane-storm-surge-forecasting.png",
     imageAlt: "A resident stands on a porch watching storm surge seawater rising over a coastal residential street while dark hurricane clouds gather over the ocean.",
@@ -3082,13 +3082,12 @@ export const blogPosts: BlogPost[] = [
         links: [{ href: "https://www.nhc.noaa.gov/surge/inundation/", label: "Read the NHC map definition, exclusions and example captions" }, { href: "https://www.nhc.noaa.gov/surge/inundation/interactive_example", label: "Explore the NHC interactive teaching example, not a current forecast" }, { href: "https://www.nhc.noaa.gov/TCvideos.shtml", label: "NHC video catalog: find Storm Surge Fast Draw for background explanation" }]
       },
       {
-        heading: "What a Yellow Patch Cannot Tell a Household",
-        body: "Illustrative decision exercise: a household sees its neighborhood near yellow shading and a road on the base map. The supported reading is that this product shows potential water greater than 3 feet above ground in the yellow area under the product's planning assumptions. It does not establish the flood depth inside that home, when the access road becomes impassable, whether rain will flood another road, or whether a shelter is open. Resolve those questions with the current local warning and order, transportation notices and the shelter operator. If the map and order seem inconsistent, recheck the issue time, boundary and product type; do not use the illustration to override an order."
+        heading: "What a Yellow Map Patch Does—and Doesn't—Tell You",
+        body: "Seeing your neighborhood near a yellow shaded patch on an NHC inundation map means storm surge could reach more than 3 feet above ground under worst-case timing assumptions. However, that map alone cannot tell you the exact water depth inside your living room, which highway exits will flood from heavy rain, or whether a nearby shelter is open. Always pair the surge map with local evacuation orders, road closure updates, and shelter status."
       },
       {
-        heading: "Worked Reference Check: Seven Feet Above What?",
-        body: "Fictional arithmetic exercise: a water level is 7 feet above a named vertical datum and a ground elevation is 4 feet above that same datum at the same location. Their difference is 3 feet. This only illustrates subtracting quantities with the same reference; it is not a forecast, survey, wave calculation or estimate of indoor depth. If the ground number uses another datum, refers to a different place or actually describes the floor, the subtraction no longer answers the stated ground-depth question. An NHC map already labeled depth above ground is a different quantity: do not subtract ground elevation from it again.",
-        bullets: ["Before arithmetic: identify quantity, location, units, reference level and time or forecast scenario.", "After arithmetic: keep the result's limited meaning. A computed ground-level difference cannot establish floor flooding, safe travel or structural safety.", "If the reference is missing: keep the comparison unresolved and use the official product explanation or qualified local help rather than supplying an assumed datum."]
+        heading: "Storm Surge vs. Storm Tide vs. Depth Above Ground",
+        body: "Surge headlines often mix three different water measurements. Storm surge is the rise in water generated by the storm above the normal astronomical tide. Storm tide is the combined height of the surge plus the normal tide. Depth above ground—which NHC's Potential Storm Surge Flooding Map displays—estimates how deep water could stand over dry land (for example, a 7-foot water level over 4-foot ground equals 3 feet of depth above ground). Always check which reference level a chart uses before comparing numbers."
       },
       {
         heading: "Compare Map Issuances Without Turning Color Into a Trend Gauge",
